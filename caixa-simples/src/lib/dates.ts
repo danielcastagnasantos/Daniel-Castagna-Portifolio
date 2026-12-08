@@ -67,3 +67,7 @@ export function presetRange(preset: PeriodPreset, today = todayISO()): { from: s
     }
   }
 }
+
+const WEEKDAY = new Intl.DateTimeFormat("pt-BR", { weekday: "long", timeZone: "UTC" });
+/** "2026-12-15" -> "terça-feira" */
+export const diaDaSemana = (iso: string): string => WEEKDAY.format(new Date(`${iso}T00:00:00Z`));

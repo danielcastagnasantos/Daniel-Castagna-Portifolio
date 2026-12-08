@@ -1,15 +1,19 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { CreditCard, Download, Loader2, LogOut, RefreshCw } from "lucide-react";
+import { CreditCard, Download, FileText, Loader2, LogOut, RefreshCw, Wallet } from "lucide-react";
 import { supabase } from "@/lib/supabase";
-import { carregarTudo, temAcesso } from "@/lib/data";
+import { carregarBoletos, carregarTudo, temAcesso } from "@/lib/data";
+import { diasAte } from "@/lib/boleto";
 import { porDia, resumo, saldos } from "@/lib/calc";
 import { toCsv } from "@/lib/csv";
 import { formatBRL } from "@/lib/money";
 import { formatDateBR, presetRange, todayISO, type PeriodPreset } from "@/lib/dates";
-import { FORMA_LABEL, type Lancamento, type Tipo } from "@/lib/types";
+import { FORMA_LABEL, type Boleto, type Lancamento, type Tipo } from "@/lib/types";
 import { Lancar } from "./Lancar";
+import { Boletos } from "./Boletos";
+import { BoletoDetalhe } from "./BoletoDetalhe";
+import { NovoBoleto } from "./NovoBoleto";
 
 const PERIODOS: Array<[string, string, PeriodPreset | "all"]> = [["hoje", "Hoje", "today"], ["semana", "Semana", "week"], ["mes", "Mês", "month"], ["tudo", "Tudo", "all"]];
 const WEEKDAY = new Intl.DateTimeFormat("pt-BR", { weekday: "long", timeZone: "UTC" });
@@ -23,6 +27,11 @@ export function Painel({ email }: { email: string }) {
   const [lancar, setLancar] = useState<{ tipo: Tipo; edit?: Lancamento } | null>(null);
   const [ultimaData, setUltimaData] = useState(todayISO());
   const [aviso, setAviso] = useState("");
+  const [aba, setAba] = useState<"caixa" | "boletos">("caixa");
+  const [boletos, setBoletos] = useState<Boleto[] | null>(null);
+  const [erroBoletos, setErroBoletos] = useState("");
+  const [novoBoleto, setNovoBoleto] = useState(false);
+  const [boletoAberto, setBoletoAberto] = useState<string | null>(null);
 
   const [versao, setVersao] = useState(0);
   const recarregar = useCallback(() => setVersao((v) => v + 1), []);
@@ -33,6 +42,11 @@ export function Painel({ email }: { email: string }) {
         const ok = await temAcesso(email);
         const dados = ok ? await carregarTudo() : [];
         if (vivo) { setAcesso(ok); setRows(dados); setErro(""); }
+        // boletos carregam à parte: se ainda não foram ativados no banco, o caixa continua funcionando
+        if (ok) {
+          try { const b = await carregarBoletos(); if (vivo) { setBoletos(b); setErroBoletos(""); } }
+          catch (e) { if (vivo) { setErroBoletos((e as Error).message); setBoletos((b) => b ?? []); } }
+        }
       } catch (e) { if (vivo) { setErro((e as Error).message); setRows((r) => r ?? []); } }
     })();
     return () => { vivo = false; };
@@ -40,6 +54,9 @@ export function Painel({ email }: { email: string }) {
   useEffect(() => { if (!aviso) return; const t = setTimeout(() => setAviso(""), 4000); return () => clearTimeout(t); }, [aviso]);
 
   const hoje = todayISO();
+  const atencao = useMemo(() => (boletos ?? []).filter((b) => !b.pago_em && diasAte(b.vencimento, hoje) <= 0).length, [boletos, hoje]);
+  const nomesBoletos = useMemo(() => [...new Set((boletos ?? []).map((b) => b.beneficiario).filter((n): n is string => !!n))], [boletos]);
+  const abrirBoleto = boletos?.find((b) => b.id === boletoAberto) ?? null;
   const [p] = PERIODOS.filter(([k]) => k === periodo);
   const faixa = p[2] === "all" ? { from: undefined, to: undefined } : presetRange(p[2], hoje);
   const all = useMemo(() => rows ?? [], [rows]);
@@ -68,12 +85,33 @@ export function Painel({ email }: { email: string }) {
         </div>
       </header>
 
+      {rows !== null && acesso !== false && (
+        <nav aria-label="Seção" className="mb-4 grid grid-cols-2 gap-2">
+          {([["caixa", "Caixa", Wallet], ["boletos", "Boletos", FileText]] as const).map(([k, label, Icon]) => (
+            <button key={k} onClick={() => setAba(k)} aria-current={aba === k ? "page" : undefined}
+              className={cx("relative flex h-14 items-center justify-center gap-2 rounded-2xl border-2 text-lg font-bold", aba === k ? "border-primary bg-primary/10 text-primary" : "border-border text-muted")}>
+              <Icon size={22} aria-hidden />{label}
+              {k === "boletos" && atencao > 0 && <span aria-label={`${atencao} boletos vencidos ou vencendo hoje`} className="absolute -right-1 -top-2 grid min-w-6 place-items-center rounded-full bg-out px-1.5 text-sm font-bold text-white">{atencao}</span>}
+            </button>
+          ))}
+        </nav>
+      )}
+
       {aviso && <p role="status" className="mb-3 rounded-xl bg-in-soft px-3 py-2 text-sm font-medium text-in">{aviso}</p>}
       {erro && <p role="alert" className="mb-3 rounded-xl bg-out-soft px-3 py-2 text-sm text-out">{erro}</p>}
       {acesso === false && <p role="alert" className="mb-3 rounded-xl bg-warn-soft px-3 py-3 text-sm text-warn">Este e-mail ainda não foi liberado para usar o caixa. Peça para quem cuida do sistema liberar <b>{email}</b>.</p>}
       {rows === null && <div className="grid place-items-center py-20 text-muted"><Loader2 className="animate-spin" aria-label="Carregando" /></div>}
 
-      {rows !== null && acesso !== false && (
+      {rows !== null && acesso !== false && aba === "boletos" && (
+        <>
+          <h2 className="text-lg font-bold">Boletos para pagar</h2>
+          {erroBoletos ? <p role="alert" className="mt-3 rounded-2xl bg-warn-soft px-4 py-3 text-base text-warn">{erroBoletos}</p>
+            : boletos === null ? <div className="grid place-items-center py-10 text-muted"><Loader2 className="animate-spin" aria-label="Carregando" /></div>
+            : <Boletos boletos={boletos} hoje={hoje} onAbrir={(b) => setBoletoAberto(b.id)} onNovo={() => setNovoBoleto(true)} />}
+        </>
+      )}
+
+      {rows !== null && acesso !== false && aba === "caixa" && (
         <>
           <section aria-label="Saldo" className="rounded-3xl border-2 border-border bg-surface p-5">
             <p className="text-base font-semibold text-muted">Dinheiro no caixa agora</p>
@@ -138,11 +176,26 @@ export function Painel({ email }: { email: string }) {
 
       {rows !== null && acesso !== false && (
         <div className="safe-bottom fixed inset-x-0 bottom-0 border-t border-border bg-surface/95 px-4 pt-3 backdrop-blur">
-          <div className="mx-auto grid max-w-2xl grid-cols-2 gap-3">
-            <button onClick={() => setLancar({ tipo: "entrada" })} className="h-16 rounded-2xl bg-in text-xl font-bold text-white">+ Entrou</button>
-            <button onClick={() => setLancar({ tipo: "saida" })} className="h-16 rounded-2xl bg-out text-xl font-bold text-white">− Saiu</button>
-          </div>
+          {aba === "caixa" ? (
+            <div className="mx-auto grid max-w-2xl grid-cols-2 gap-3">
+              <button onClick={() => setLancar({ tipo: "entrada" })} className="h-16 rounded-2xl bg-in text-xl font-bold text-white">+ Entrou</button>
+              <button onClick={() => setLancar({ tipo: "saida" })} className="h-16 rounded-2xl bg-out text-xl font-bold text-white">− Saiu</button>
+            </div>
+          ) : (
+            <div className="mx-auto max-w-2xl">
+              <button onClick={() => setNovoBoleto(true)} disabled={!!erroBoletos} className="h-16 w-full rounded-2xl bg-primary text-xl font-bold text-on-primary disabled:opacity-50">+ Foto do boleto</button>
+            </div>
+          )}
         </div>
+      )}
+
+      {novoBoleto && (
+        <NovoBoleto existentes={boletos ?? []} nomesUsados={nomesBoletos} onClose={() => setNovoBoleto(false)}
+          onSaved={(msg) => { setNovoBoleto(false); setAviso(msg); recarregar(); }} onAbrir={(b) => setBoletoAberto(b.id)} />
+      )}
+      {abrirBoleto && (
+        <BoletoDetalhe key={abrirBoleto.id} boleto={abrirBoleto} onClose={() => setBoletoAberto(null)}
+          onChanged={(msg) => { setBoletoAberto(null); setAviso(msg); recarregar(); }} />
       )}
 
       {lancar && (

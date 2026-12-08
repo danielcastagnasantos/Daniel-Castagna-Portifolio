@@ -25,3 +25,21 @@ export const ATALHOS: Record<Tipo, string[]> = {
   entrada: ["Manhã", "Tarde", "Noite", "Dia todo"],
   saida: ["Fornecedor", "Frete", "Pagamento"],
 };
+
+export type FormaPagamento = "dinheiro" | "cartao" | "banco";
+export const PAGO_LABEL: Record<FormaPagamento, string> = { dinheiro: "dinheiro do caixa", cartao: "cartão", banco: "banco / Pix" };
+
+export interface Boleto {
+  id: string;
+  vencimento: string;            // YYYY-MM-DD
+  valor_centavos: number | null; // null = valor em aberto
+  codigo_barras: string;         // 44 dígitos
+  linha_digitavel: string;       // 47 ou 48 dígitos
+  beneficiario: string | null;   // "quem cobra"
+  foto_path: string | null;
+  pago_em: string | null;
+  pago_forma: FormaPagamento | null;
+  pago_valor_centavos: number | null;
+  lancamento_id: string | null;
+  criado_em: string;
+}
