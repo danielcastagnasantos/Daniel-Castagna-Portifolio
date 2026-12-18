@@ -1,0 +1,13 @@
+node_modules
+out
+.remotion
+public/vira/audio/stems
+
+# Conteúdo pago do Método VIRA: só local, nunca no repositório (público)
+fontes/
+public/vira/pages/
+
+# Entregáveis ainda não publicados: só local até o dono decidir publicar
+Vídeos Finalizados/*.mp4
+Vídeos Finalizados/*.png
+Vídeos Finalizados/*.wav
