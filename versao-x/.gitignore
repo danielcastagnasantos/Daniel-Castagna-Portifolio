@@ -11,3 +11,5 @@ public/vira/pages/
 Vídeos Finalizados/*.mp4
 Vídeos Finalizados/*.png
 Vídeos Finalizados/*.wav
+
+__pycache__/
