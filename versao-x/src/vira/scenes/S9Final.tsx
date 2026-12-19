@@ -7,12 +7,19 @@ import { Burst, Flash, GoldGlow, Rings, Shockwave } from "../components/FX";
 const START = T.scenes.s9[0];
 
 /** CENA 09 — tela final: VX, MÉTODO VIRA, LANÇAMENTO, R$ 27 e LINK NA BIO */
-export const S9Final: React.FC = () => {
+/**
+ * Props opcionais (versão com gancho), em segundos relativos ao início da cena:
+ * ctaAt  — o botão entra antes, com "COMECE HOJE" (resposta ao "não deixa pra amanhã");
+ * linkAt — momento em que o botão vira "LINK NA BIO".
+ */
+export const S9Final: React.FC<{ ctaAt?: number; linkAt?: number }> = ({ ctaAt, linkAt }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const abs = (s: number) => f(s - START);
   const priceF = abs(T.marks.price);
-  const linkF = abs(T.marks.linkBio);
+  const labelF = linkAt !== undefined ? f(linkAt) : abs(T.marks.linkBio);
+  const linkF = ctaAt !== undefined ? f(ctaAt) : labelF;
+  const swap = ctaAt !== undefined ? interpolate(frame, [labelF - 4, labelF + 6], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) : 1;
 
   const logo = interpolate(frame, [0, 40], [0, 1], { extrapolateRight: "clamp" });
   const title = interpolate(frame, [6, 30], [0, 1], { extrapolateRight: "clamp", easing: Easing.out(Easing.cubic) });
@@ -127,13 +134,21 @@ export const S9Final: React.FC = () => {
             boxShadow: `0 0 ${30 + 20 * Math.sin(frame / 9)}px rgba(209,181,125,0.45), inset 0 0 24px rgba(209,181,125,0.12)`,
           }}
         >
-          <span style={{ color: C.gold, fontWeight: 900, fontSize: 50, letterSpacing: 6 }}>LINK NA BIO</span>
-          <svg width={40} height={40} viewBox="0 0 40 40">
-            <path d="M20 34 L20 8 M9 18 L20 7 L31 18" stroke={C.gold} strokeWidth={5} fill="none" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
+          {swap < 1 && (
+            <span style={{ position: "absolute", color: C.gold, fontWeight: 900, fontSize: 50, letterSpacing: 6, opacity: 1 - swap, transform: `translateY(${-24 * swap}px)` }}>
+              COMECE HOJE
+            </span>
+          )}
+          <div style={{ display: "flex", alignItems: "center", gap: 18, opacity: swap, transform: `translateY(${24 * (1 - swap)}px)` }}>
+            <span style={{ color: C.gold, fontWeight: 900, fontSize: 50, letterSpacing: 6 }}>LINK NA BIO</span>
+            <svg width={40} height={40} viewBox="0 0 40 40">
+              <path d="M20 34 L20 8 M9 18 L20 7 L31 18" stroke={C.gold} strokeWidth={5} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </div>
         </div>
       )}
       <Shockwave cx={540} cy={1192} at={linkF + 2} maxR={360} dur={30} width={3} />
+      {labelF !== linkF && <Shockwave cx={540} cy={1192} at={labelF + 2} maxR={420} dur={30} width={3} />}
     </AbsoluteFill>
   );
 };

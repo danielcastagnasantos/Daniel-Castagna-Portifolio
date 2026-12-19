@@ -1,20 +1,30 @@
-import React from "react";
+import React, { useMemo } from "react";
 import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
 import { C, FONT, FPS, T } from "../theme";
 
-type Word = { text: string; start: number; end: number; gold: boolean };
+type Word = { text: string; start: number; end: number; gold: boolean; red: boolean };
+
+/** Uma fala: início absoluto (s), palavras [texto, início, fim] relativas, grupos e destaques */
+export type VOLine = {
+  start: number;
+  words: (string | number)[][];
+  groups: number[][];
+  gold: string[];
+  red?: string[];
+};
 type Group = { words: Word[]; start: number; end: number; fade: boolean };
 
 const LEAD = 0.03; // a palavra entra 30 ms antes de ser dita
 
-const buildGroups = (): Group[] => {
+const buildGroups = (lines: VOLine[]): Group[] => {
   const groups: Group[] = [];
-  T.vo.forEach((vo) => {
+  lines.forEach((vo) => {
     const words: Word[] = vo.words.map((w) => ({
       text: w[0] as string,
       start: vo.start + (w[1] as number),
       end: vo.start + (w[2] as number),
-      gold: (vo.gold as string[]).includes(w[0] as string),
+      gold: vo.gold.includes(w[0] as string),
+      red: (vo.red ?? []).includes(w[0] as string),
     }));
     (vo.groups as number[][]).forEach(([a, b]) => {
       const ws = words.slice(a, b);
@@ -37,16 +47,17 @@ const buildGroups = (): Group[] => {
   return groups;
 };
 
-const GROUPS = buildGroups();
+const V1_GROUPS = buildGroups(T.vo as VOLine[]);
 
 /**
  * Legendas no padrão do EP11: Montserrat ExtraBold, branco, palavras-chave douradas,
  * entrada progressiva palavra por palavra, máx. 2 linhas, ~68–75% da altura.
  */
-export const Captions: React.FC = () => {
+export const Captions: React.FC<{ lines?: VOLine[] }> = ({ lines }) => {
   const frame = useCurrentFrame();
+  const groups = useMemo(() => (lines ? buildGroups(lines) : V1_GROUPS), [lines]);
   const t = frame / FPS;
-  const g = GROUPS.find((gr) => t >= gr.start && t < gr.end);
+  const g = groups.find((gr) => t >= gr.start && t < gr.end);
   if (!g) return null;
   const groupOut = g.fade
     ? interpolate(t, [g.end - 0.08, g.end], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })
@@ -84,7 +95,7 @@ export const Captions: React.FC = () => {
               extrapolateLeft: "clamp",
               extrapolateRight: "clamp",
             });
-            const base = w.gold ? C.gold : C.white;
+            const base = w.red ? C.red : w.gold ? C.gold : C.white;
             return (
               <span
                 key={i}

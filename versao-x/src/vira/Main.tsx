@@ -15,13 +15,13 @@ import { S9Final } from "./scenes/S9Final";
 
 loadFonts();
 
-type InT = "none" | "fadeZoom" | "slideUp" | "fade";
-type OutT = "none" | "zoom" | "slideUp" | "fade" | "early";
+export type InT = "none" | "fadeZoom" | "slideUp" | "fade";
+export type OutT = "none" | "zoom" | "slideUp" | "fade" | "early";
 
-const OVER = 10; // frames de sobreposição nas transições
+export const OVER = 10; // frames de sobreposição nas transições
 
 /** Envolve uma cena com entrada/saída e um leve push-in de câmera */
-const Scene: React.FC<{ dur: number; inT: InT; outT: OutT; push?: number; children: React.ReactNode }> = ({
+export const Scene: React.FC<{ dur: number; inT: InT; outT: OutT; push?: number; children: React.ReactNode }> = ({
   dur,
   inT,
   outT,

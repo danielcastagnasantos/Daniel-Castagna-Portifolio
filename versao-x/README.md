@@ -8,6 +8,8 @@ EP11 do Versão X e vira a apresentação do curso em e-book **Método VIRA**.
 | Vídeo final (1080×1920, 60 fps, H.264 + AAC 48 kHz estéreo) | `Vídeos Finalizados/VERSAOX_METODO_VIRA_FINAL.mp4` |
 | Capa | `Vídeos Finalizados/VERSAOX_METODO_VIRA_CAPA.png` |
 | Narração separada | `Vídeos Finalizados/VERSAOX_METODO_VIRA_NARRACAO.wav` |
+| Versão com gancho de venda (34,6 s) | `Vídeos Finalizados/VERSAOX_METODO_VIRA_GANCHO.mp4` |
+| Narração da versão com gancho | `Vídeos Finalizados/VERSAOX_METODO_VIRA_GANCHO_NARRACAO.wav` |
 | Legenda para publicação | `Vídeos Finalizados/VERSAOX_METODO_VIRA_LEGENDA.txt` |
 
 O repositório é público: o vídeo, a capa e a narração **não** são versionados (ficam só
@@ -23,6 +25,8 @@ python3 scripts/extract_pages.py
 python3 scripts/mix_audio.py      # trilha + efeitos + mix (-14 LUFS) -> public/vira/audio/
 npm run studio                    # pré-visualização
 npm run render:vira               # render final -> out/VERSAOX_METODO_VIRA_FINAL.mp4
+python3 scripts/mix_gancho.py     # mix da versão com gancho
+npm run render:gancho             # versão com gancho -> out/VERSAOX_METODO_VIRA_GANCHO.mp4
 npm run capa:vira                 # capa -> out/VERSAOX_METODO_VIRA_CAPA.png
 ```
 
@@ -38,6 +42,10 @@ Se o Chrome do Remotion não puder ser baixado, aponte para um Chrome local:
 - `src/vira/scenes/` — uma cena por arquivo (S1S2 = EP11 → celular, S3 Claude, S4 editor,
   S5 calendário, S6 impacto, S7 e-book 3D, S8 páginas, S9 card final).
 - `src/vira/components/` — fundo, personagem, legendas, logo VX vetorial, e-book 3D, efeitos.
+- `src/vira/gancho/` — composição `VersaoXMetodoViraGancho`: abre com o gancho ("Esse vídeo
+  inteiro foi feito sem eu aparecer"), cena da câmera que trava, reaproveita as cenas 3, 4, 5,
+  7, 8 e 9 (reposicionadas; mesma fala = mesma sincronia) e fecha com "Não deixa pra amanhã".
+  Tempos em `src/vira/timeline_gancho.json`; mix em `scripts/mix_gancho.py`.
 - `src/vira/Capa.tsx` — still `VersaoXMetodoViraCapa`.
 - `scripts/mix_audio.py` — trilha e efeitos sintetizados do zero (originais, livres para
   uso comercial), ducking automático pela voz, áudio original do EP11 nos primeiros 5,15 s,
