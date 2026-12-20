@@ -64,3 +64,18 @@ Tempos das legendas: ElevenLabs Scribe; conferência final da pronúncia com Whi
 ## Paleta
 
 Preto `#070707` · Branco `#F9F9F8` · Dourado `#D1B57D` · Vermelho `#C62539` (só alertas) · Montserrat 800/900.
+
+## "Degraus" (animação original, sem narração)
+
+Placas com insultos jogadas pela multidão viram a escada do personagem.
+Composição `VersaoXDegraus` (1080x1920, 60 fps, 32 s).
+
+```bash
+npm run story:degraus   # gera src/vira/degraus/story.json (tempos, física, câmera)
+npm run mix:degraus     # trilha + efeitos originais -> public/vira/audio/VERSAOX_DEGRAUS_MIX.wav
+npm run render:degraus  # out/VERSAOX_DEGRAUS.mp4
+```
+
+- `src/vira/degraus/rig.tsx` — boneco articulado com poses e cinemática inversa nas pernas
+- `src/vira/degraus/anim.ts` — interpolação de poses, trajetórias balísticas das placas, câmera suavizada (PCHIP)
+- `src/vira/degraus/Degraus.tsx` — cenário, placas, luz dourada, texto final

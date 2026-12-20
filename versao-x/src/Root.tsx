@@ -4,6 +4,8 @@ import { ViraPromo } from "./vira/Main";
 import { ViraCapa } from "./vira/Capa";
 import { ViraGancho } from "./vira/gancho/Gancho";
 import G from "./vira/timeline_gancho.json";
+import { Degraus } from "./vira/degraus/Degraus";
+import D from "./vira/degraus/story.json";
 import { T, f } from "./vira/theme";
 
 export const RemotionRoot: React.FC = () => (
@@ -26,6 +28,16 @@ export const RemotionRoot: React.FC = () => (
       fps={G.fps}
       width={G.width}
       height={G.height}
+      defaultProps={{ withAudio: true }}
+    />
+    {/* "Degraus" — animação original: as placas que jogam nele viram a escada */}
+    <Composition
+      id="VersaoXDegraus"
+      component={Degraus}
+      durationInFrames={Math.round(D.duration * D.fps)}
+      fps={D.fps}
+      width={D.width}
+      height={D.height}
       defaultProps={{ withAudio: true }}
     />
     <Still id="VersaoXMetodoViraCapa" component={ViraCapa} width={T.width} height={T.height} />
