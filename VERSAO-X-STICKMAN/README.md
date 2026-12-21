@@ -17,6 +17,22 @@ A trilha é **original**, sintetizada em código (`src/audio`). A música do ví
 porque não havia autorização de uso. Os efeitos sonoros saem da mesma lista de eventos (`fx.ts`) que move
 a animação, por isso cada impacto, salto, aterrissagem e respingo cai no quadro exato.
 
+## Bastidor — Método VIRA
+
+Vídeo de venda do Método VIRA no formato bastidor do canal (43,5 s, 1080×1920, 60 fps), feito só com a capa
+oficial e as quatro páginas reais do ebook (`public/bastidor/`), o episódio "Transforme as críticas" renderizado
+ao vivo pelo mesmo motor e narração ElevenLabs com legenda palavra a palavra.
+
+| Item | Arquivo |
+| --- | --- |
+| Vídeo final | `vídeos finalizados/VERSAO_X_BASTIDOR_METODO_VIRA.mp4` |
+| Prévia 5 s | `previa/VERSAO_X_BASTIDOR_METODO_VIRA_previa_5s.mp4` |
+| Capa | `capa/VERSAO_X_BASTIDOR_METODO_VIRA_capa.png` |
+| Narração / mix | `public/bastidor/narracao.mp3`, `public/bastidor/mix.wav` |
+
+`npm run render:bastidor`, `npm run preview:bastidor`, `npm run cover:bastidor`. Os tempos de cada palavra
+(para legendas e cortes) ficam em `src/episodes/bastidor-metodo-vira/timing.ts`.
+
 ## Comandos
 
 ```bash

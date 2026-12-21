@@ -7,9 +7,19 @@
       "composicao": "TransformeAsCriticas",
       "estado": "validado",
       "historico": [
-        { "estado": "roteiro", "data": "2026-12-21" },
-        { "estado": "renderizado", "data": "2026-12-21" },
-        { "estado": "validado", "data": "2026-12-21", "nota": "QA físico OK; comparação lado a lado com a referência a cada trecho" }
+        {
+          "estado": "roteiro",
+          "data": "2026-12-21"
+        },
+        {
+          "estado": "renderizado",
+          "data": "2026-12-21"
+        },
+        {
+          "estado": "validado",
+          "data": "2026-12-21",
+          "nota": "QA físico OK; comparação lado a lado com a referência a cada trecho"
+        }
       ],
       "arquivo": "vídeos finalizados/VERSAO_X_TRANSFORME_AS_CRITICAS.mp4",
       "sha256": "5f534ce3481c50745c05badc47efd243b779a261bbe10955187e307df80a7887",
@@ -36,6 +46,68 @@
         "agendado": false,
         "publicado": false,
         "nota": "Aguardando aprovação explícita antes de qualquer envio ou agendamento."
+      }
+    },
+    {
+      "id": "VX-BASTIDOR-VIRA-001",
+      "titulo": "Bastidor do Versão X — Método VIRA",
+      "composicao": "BastidorMetodoVira",
+      "estado": "validado",
+      "historico": [
+        {
+          "estado": "roteiro",
+          "data": "2026-12-21",
+          "nota": "roteiro do pacote enviado pelo usuário"
+        },
+        {
+          "estado": "renderizado",
+          "data": "2026-12-21"
+        },
+        {
+          "estado": "validado",
+          "data": "2026-12-21",
+          "nota": "capa e páginas reais conferidas; 1080x1920 60 fps; legendas sincronizadas"
+        }
+      ],
+      "arquivo": "vídeos finalizados/VERSAO_X_BASTIDOR_METODO_VIRA.mp4",
+      "sha256": "496d619ae27b8995b4fef3903af7d71e113db9b9e814d0e3910f7e4b316efba6",
+      "previa": "previa/VERSAO_X_BASTIDOR_METODO_VIRA_previa_5s.mp4",
+      "capa": "capa/VERSAO_X_BASTIDOR_METODO_VIRA_capa.png",
+      "tecnico": {
+        "resolucao": "1080x1920",
+        "fps": 60,
+        "quadros": 2610,
+        "duracao_s": 43.5,
+        "video": "H.264 High, yuv420p, bt709, CRF 16",
+        "audio": "AAC-LC 48 kHz estéreo 320 kbps",
+        "loudness_lufs": -15.1
+      },
+      "assets_oficiais": [
+        "public/bastidor/capa-metodo-vira.jpg",
+        "public/bastidor/pagina-1-01.png",
+        "public/bastidor/pagina-3-03.png",
+        "public/bastidor/pagina-14-14.png",
+        "public/bastidor/pagina-36-36.png"
+      ],
+      "narracao": {
+        "origem": "ElevenLabs (eleven_v4)",
+        "voz": "Davi - Timbre grave, fala natural (biblioteca, pt-BR)",
+        "voice_id": "hlq7K86mwNAjLpvQ9uMz",
+        "observacao": "não havia voz própria do Versão X salva na conta; trocar se houver voz aprovada"
+      },
+      "trilha": "cama phonk original sintetizada em código + 3 s do áudio do episódio VX-STICKMAN-001",
+      "afirmacoes_conferidas": {
+        "40 páginas": "sumário (fontes 39–40)",
+        "9 módulos": "capa e sumário",
+        "23 prompts": "capa",
+        "plano de 30 dias": "página 36",
+        "R$ 27": "informado pelo usuário no roteiro (não verificável nos arquivos)"
+      },
+      "publicacao": {
+        "aprovado": false,
+        "agendado": false,
+        "publicado": false,
+        "nota": "Pacote pedia postar em 18/12 após 13h com o link novo da Kiwify na bio; essa data já passou — aguardando nova data e confirmação do link. Legenda/comentário/bio estão em roteiro-bastidor-versaox.md, que não veio no pacote."
       }
     }
   ]

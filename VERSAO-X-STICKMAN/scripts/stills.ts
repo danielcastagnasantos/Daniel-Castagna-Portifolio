@@ -5,7 +5,9 @@ import { renderStill, selectComposition, ensureBrowser } from "@remotion/rendere
 import path from "node:path";
 import fs from "node:fs";
 
-const [, , outDir, ...times] = process.argv;
+const [, , outDir, ...rest] = process.argv;
+const compId = rest[0] && !/^[\d.]+$/.test(rest[0]) ? rest.shift()! : "TransformeAsCriticas";
+const times = rest;
 const BROWSER = process.env.REMOTION_BROWSER;
 
 (async () => {
@@ -13,7 +15,7 @@ const BROWSER = process.env.REMOTION_BROWSER;
   if (!BROWSER) await ensureBrowser();
   const serveUrl = await bundle({ entryPoint: path.resolve("src/index.ts") });
   const inputProps = { withAudio: false };
-  const composition = await selectComposition({ serveUrl, id: "TransformeAsCriticas", inputProps, browserExecutable: BROWSER });
+  const composition = await selectComposition({ serveUrl, id: compId, inputProps, browserExecutable: BROWSER });
   for (const ts of times) {
     const frame = Math.min(composition.durationInFrames - 1, Math.round(parseFloat(ts) * 60));
     const output = path.join(outDir, `t_${parseFloat(ts).toFixed(2).padStart(6, "0")}.png`);
