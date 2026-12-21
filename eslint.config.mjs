@@ -15,6 +15,7 @@ const eslintConfig = defineConfig([
     // Subprojeto independente (tem o próprio package.json, lint e testes).
     "caixa-central/**",
     "caixa-simples/**",
+    "VERSAO-X-STICKMAN/**",
   ]),
   {
     // O three.js é uma biblioteca fundamentalmente mutável: animar significa

@@ -1,0 +1,42 @@
+{
+  "canal": "Versão X",
+  "episodios": [
+    {
+      "id": "VX-STICKMAN-001",
+      "titulo": "Transforme as críticas",
+      "composicao": "TransformeAsCriticas",
+      "estado": "validado",
+      "historico": [
+        { "estado": "roteiro", "data": "2026-12-21" },
+        { "estado": "renderizado", "data": "2026-12-21" },
+        { "estado": "validado", "data": "2026-12-21", "nota": "QA físico OK; comparação lado a lado com a referência a cada trecho" }
+      ],
+      "arquivo": "vídeos finalizados/VERSAO_X_TRANSFORME_AS_CRITICAS.mp4",
+      "sha256": "5f534ce3481c50745c05badc47efd243b779a261bbe10955187e307df80a7887",
+      "previa": "previa/VERSAO_X_TRANSFORME_AS_CRITICAS_previa_5s.mp4",
+      "capa": "capa/VERSAO_X_TRANSFORME_AS_CRITICAS_capa.png",
+      "tecnico": {
+        "resolucao": "1080x1920",
+        "fps": 60,
+        "quadros": 1996,
+        "duracao_s": 33.27,
+        "video": "H.264 High, yuv420p, bt709, CRF 16",
+        "audio": "AAC-LC 48 kHz estéreo 320 kbps",
+        "loudness_lufs": -13
+      },
+      "audio": {
+        "origem": "trilha original sintetizada em código (phonk cinematográfico, 120 BPM, drop em 17,25 s)",
+        "referencia_utilizada": false,
+        "motivo": "sem autorização de uso da trilha do vídeo de referência"
+      },
+      "narracao": false,
+      "legendas": false,
+      "publicacao": {
+        "aprovado": false,
+        "agendado": false,
+        "publicado": false,
+        "nota": "Aguardando aprovação explícita antes de qualquer envio ou agendamento."
+      }
+    }
+  ]
+}
