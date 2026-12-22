@@ -124,6 +124,10 @@
         "agendado": false,
         "publicado": false,
         "nota": "Pacote pedia postar em 18/12 após 13h com o link novo da Kiwify na bio; essa data já passou — aguardando nova data e confirmação do link. Legenda/comentário/bio estão em roteiro-bastidor-versaox.md, que não veio no pacote."
+      },
+      "legenda_post": {
+        "arquivo": "vídeos finalizados/VERSAO_X_BASTIDOR_METODO_VIRA_legenda.txt",
+        "nota": "segue a narração; sem preço, link ou promessa de resultado"
       }
     }
   ]
