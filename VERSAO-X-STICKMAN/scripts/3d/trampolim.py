@@ -231,8 +231,11 @@ import time
 for f in range(F0, F1 + 1, STEP):
     out = f"{OUT}/{f:04d}.png"
     if os.path.exists(out): continue
-    for k in (-1, 0, 1):   # chaves vizinhas → borrão de movimento correto
-        pose((f + k) / FPS)
+    cuts = (T_DROP + (T_HIT - T_DROP) * .42, T_UP)
+    seg = lambda x: sum(x >= c for c in cuts)
+    for o in (ball, chain, co): o.animation_data_clear()
+    for k in (-1, 0, 1):   # chaves vizinhas → borrão de movimento correto (sem misturar ângulos no corte)
+        pose((f + k) / FPS if seg((f + k) / FPS) == seg(f / FPS) else f / FPS)
         for o, ch in ((ball, ("location", "rotation_euler")), (chain, ("location",)), (co, ("location", "rotation_quaternion"))):
             for c in ch: o.keyframe_insert(c, frame=f + k)
     t = f / FPS; pose(t)
