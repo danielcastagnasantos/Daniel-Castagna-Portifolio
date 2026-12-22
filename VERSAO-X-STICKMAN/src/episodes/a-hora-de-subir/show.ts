@@ -82,8 +82,10 @@ export class Show {
   private on(...o: THREE.Object3D[]) { for (const x of o) x.visible = true; }
   private look(p: number[], q: number[], fov: number, t: number, hand = 1) {
     let sx = 0, sy = 0; for (const [a, k] of SHAKES) { const h = hit(t, a, 7) * k * 0.07; if (h > 0.0005 && t - a < 1) { sx += h * Math.sin((t - a) * 71); sy += h * Math.cos((t - a) * 83); } }
-    this.cam.fov = fov; this.cam.updateProjectionMatrix(); this.cam.position.set(p[0] + 0.02 * hand * Math.sin(t * 1.3) + sx, p[1] + 0.015 * hand * Math.sin(t * 1.7 + 1) + sy, p[2]); this.cam.up.set(sx * 0.25, 1, 0); this.cam.lookAt(q[0] + sx * 0.6, q[1] + sy * 0.6, q[2]);
+    this.cam.fov = fov; this.cam.updateProjectionMatrix(); this.cam.projectionMatrix.elements[9] -= 2 * this.lift(t); this.cam.projectionMatrixInverse.copy(this.cam.projectionMatrix).invert(); this.cam.position.set(p[0] + 0.02 * hand * Math.sin(t * 1.3) + sx, p[1] + 0.015 * hand * Math.sin(t * 1.7 + 1) + sy, p[2]); this.cam.up.set(sx * 0.25, 1, 0); this.cam.lookAt(q[0] + sx * 0.6, q[1] + sy * 0.6, q[2]);
   }
+  /** sobe a imagem (fração da altura) para a ação não ficar atrás da legenda */
+  private lift(t: number) { const x = wt(41) + 0.02; const T: [number, number][] = [[S.up, 0.02], [S.end, 0.03], [S.low, 0], [wt(76) - 0.05, 0.05], [S.ball, 0.06], [S.chega, 0.055], [S.phone, 0.05], [S.trip, 0.08], [S.shop, 0.08], [x, 0.2], [S.train, 0.1], [S.passing, 0.09], [S.monday, 0.08], [6.46, 0.03], [4.66, 0.06], [1.9, 0.02], [0, 0.04]]; T.sort((a, b) => b[0] - a[0]); const v = T.find(([a]) => t >= a)![1]; return t >= x && t < x + 0.25 ? lerp(0.1, 0.2, k01(t, x, x + 0.25, oc)) : v; }
   private lights(x: number, y: number, z: number, k = 1) { this.key.position.set(x + 2.4, y + 6.5, z + 5.5); this.key.target.position.set(x, y + 0.6, z); this.key.target.updateMatrixWorld(); this.key.intensity = 52 * k; this.shaft.position.x = 0; this.shaft.position.y = y; }
   private pool(x: number, z: number, r: number, k: number) { this.nm.uniforms.pool.value.set(x, z, r, k); }
   private shadow(x: number, z: number, r: number, k: number) { if (this.sc < 4) (this.nm.uniforms.sh.value as THREE.Vector4[])[this.sc++].set(x, z, r, k); }

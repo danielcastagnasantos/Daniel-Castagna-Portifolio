@@ -14,7 +14,7 @@ export class Post {
     const rt = (k: number) => new THREE.WebGLRenderTarget(Math.round(w / k), Math.round(h / k), o);
     this.a = rt(5); this.b = rt(5); this.c = rt(18); this.d = rt(18);
     const m = (fs: string, u: Record<string, unknown>) => new THREE.ShaderMaterial({ depthTest: false, depthWrite: false, vertexShader: VS, fragmentShader: fs, uniforms: Object.fromEntries(Object.entries(u).map(([k, value]) => [k, { value }])) });
-    this.down = m(`uniform sampler2D t; uniform vec2 px; varying vec2 v; void main(){ vec3 s=vec3(0.); for(int i=0;i<3;i++)for(int j=0;j<3;j++){ s+=min(texture2D(t,v+px*(vec2(i,j)-1.)*1.6).rgb,vec3(2.)); } s/=9.; float l=max(s.r,max(s.g,s.b)); gl_FragColor=vec4(s*smoothstep(.3,1.25,l),1.); }`, { t: null, px: new THREE.Vector2(1 / w, 1 / h) });
+    this.down = m(`uniform sampler2D t; uniform vec2 px; varying vec2 v; void main(){ vec3 s=vec3(0.); for(int i=0;i<3;i++)for(int j=0;j<3;j++){ vec3 q=texture2D(t,v+px*(vec2(i,j)-1.)*1.6).rgb; s+=q*min(1.,2./max(1e-4,max(q.r,max(q.g,q.b)))); } s/=9.; float l=max(s.r,max(s.g,s.b)); gl_FragColor=vec4(s*smoothstep(.3,1.25,l),1.); }`, { t: null, px: new THREE.Vector2(1 / w, 1 / h) });
     this.blur = m(`uniform sampler2D t; uniform vec2 d; varying vec2 v; void main(){ vec3 s=texture2D(t,v).rgb*.1633; float w[6]; w[0]=.1531;w[1]=.1225;w[2]=.0918;w[3]=.0510;w[4]=.0; w[5]=.0; for(int i=0;i<4;i++){ vec2 o=d*float(i+1)*1.35; s+=(texture2D(t,v+o).rgb+texture2D(t,v-o).rgb)*w[i]; } gl_FragColor=vec4(s,1.); }`, { t: null, d: new THREE.Vector2() });
     this.comp = m(`uniform sampler2D t,g1,g2; uniform float bloom,time,flash,vig,split; uniform vec3 amb,fcol; uniform float hue; varying vec2 v;
       float h(vec2 p){ return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453); }

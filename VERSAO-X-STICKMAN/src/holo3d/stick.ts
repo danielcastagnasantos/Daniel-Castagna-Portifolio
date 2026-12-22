@@ -30,7 +30,7 @@ export class Stick {
   private skirt?: THREE.Mesh;
   constructor(public kind: Kind, glowTex: THREE.Texture) {
     const hero = kind === "hero"; const critic = kind === "critic";
-    this.mat = new THREE.MeshStandardMaterial({ color: hero ? 0xffffff : critic ? 0x7c7c7c : 0xe9dcc4, roughness: critic ? 0.55 : 0.42, metalness: critic ? 0.15 : 0, emissive: hero ? 0xfffaf0 : critic ? 0x2e2e2e : 0x8a6a34, emissiveIntensity: hero ? 0.1 : critic ? 1 : 0.18 });
+    this.mat = new THREE.MeshStandardMaterial({ color: hero ? 0xffffff : critic ? 0x7c7c7c : 0xe9dcc4, roughness: critic ? 0.55 : 0.42, metalness: critic ? 0.15 : 0, emissive: hero ? 0xfffaf0 : critic ? 0x424242 : 0x8a6a34, emissiveIntensity: hero ? 0.1 : critic ? 1 : 0.18 });
     const cap = new THREE.CapsuleGeometry(1, 1, 6, 16); // esticado em `seg`
     void cap;
     for (const n of ["thL", "thR", "shL", "shR", "uaL", "uaR", "faL", "faR", "sp1", "sp2", "nk"]) { const m = new THREE.Mesh(new THREE.CylinderGeometry(1, 1, 1, 18, 1), this.mat); this.limb[n] = m; this.body.add(m); }

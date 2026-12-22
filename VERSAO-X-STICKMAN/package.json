@@ -22,6 +22,9 @@
     "cover:flecha": "remotion still src/index.ts AnuncioViraFlechaCapa \"capa/VERSAO_X_ANUNCIO_VIRA_FLECHA_capa.png\"",
     "audio:subir": "tsx scripts/render-audio-subir.ts",
     "render:subir": "npm run audio:subir && bash scripts/render-subir.sh out/subir 0 2471 && bash scripts/render-subir.sh out/subir junta",
+    "audio:subir2": "tsx scripts/render-audio-a-hora-de-subir.ts",
+    "render:subir2": "npm run audio:subir2 && bash scripts/render-a-hora-de-subir.sh out/subir2 0 2471 && bash scripts/render-a-hora-de-subir.sh out/subir2 junta",
+    "cover:subir2": "remotion still src/index.ts AHoraDeSubir \"capa/VERSAO_X_A_HORA_DE_SUBIR_v2_capa.png\" --frame=2064 --props='{\"capa\":true}' --gl=swangle",
     "cover:subir": "remotion still src/index.ts VoceTemQueSubir \"capa/VERSAO_X_A_HORA_DE_SUBIR_capa.png\" --frame=2142 --gl=swangle"
   },
   "dependencies": {
