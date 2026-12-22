@@ -15,7 +15,11 @@
     "render:bastidor": "npm run audio:bastidor && remotion render src/index.ts BastidorMetodoVira \"vídeos finalizados/VERSAO_X_BASTIDOR_METODO_VIRA.mp4\" --codec=h264 --crf=16 --audio-codec=aac --audio-bitrate=320k",
     "preview:bastidor": "npm run audio:bastidor && remotion render src/index.ts BastidorPrevia5s \"previa/VERSAO_X_BASTIDOR_METODO_VIRA_previa_5s.mp4\" --codec=h264 --crf=16 --audio-codec=aac --audio-bitrate=320k",
     "cover:bastidor": "remotion still src/index.ts BastidorCapa \"capa/VERSAO_X_BASTIDOR_METODO_VIRA_capa.png\"",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "audio:flecha": "tsx scripts/render-audio-flecha.ts",
+    "preview:flecha": "npm run audio:flecha && remotion render src/index.ts AnuncioViraFlechaPrevia5s \"previa/VERSAO_X_ANUNCIO_VIRA_FLECHA_previa_5s.mp4\" --codec=h264 --crf=16 --audio-codec=aac --audio-bitrate=320k",
+    "render:flecha": "npm run audio:flecha && remotion render src/index.ts AnuncioViraFlecha \"vídeos finalizados/VERSAO_X_ANUNCIO_VIRA_FLECHA.mp4\" --codec=h264 --crf=16 --audio-codec=aac --audio-bitrate=320k",
+    "cover:flecha": "remotion still src/index.ts AnuncioViraFlechaCapa \"capa/VERSAO_X_ANUNCIO_VIRA_FLECHA_capa.png\""
   },
   "dependencies": {
     "@fontsource/anton": "^5.2.6",
