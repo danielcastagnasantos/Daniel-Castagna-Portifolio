@@ -10,6 +10,7 @@
     "preview": "npm run audio && remotion render src/index.ts Previa5s \"previa/VERSAO_X_TRANSFORME_AS_CRITICAS_previa_5s.mp4\" --codec=h264 --crf=16",
     "cover": "remotion still src/index.ts Capa \"capa/VERSAO_X_TRANSFORME_AS_CRITICAS_capa.png\"",
     "render": "npm run audio && remotion render src/index.ts TransformeAsCriticas \"vídeos finalizados/VERSAO_X_TRANSFORME_AS_CRITICAS.mp4\" --codec=h264 --crf=16 --audio-codec=aac --audio-bitrate=320k",
+    "render:efeitos": "npm run audio && ffmpeg -y -i \"vídeos finalizados/VERSAO_X_TRANSFORME_AS_CRITICAS.mp4\" -i public/audio/transforme-as-criticas-efeitos.wav -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 320k -ar 48000 -movflags +faststart -t 33.2667 \"vídeos finalizados/VERSAO_X_TRANSFORME_AS_CRITICAS_SO_EFEITOS.mp4\"",
     "audio:bastidor": "tsx scripts/render-audio-bastidor.ts",
     "render:bastidor": "npm run audio:bastidor && remotion render src/index.ts BastidorMetodoVira \"vídeos finalizados/VERSAO_X_BASTIDOR_METODO_VIRA.mp4\" --codec=h264 --crf=16 --audio-codec=aac --audio-bitrate=320k",
     "preview:bastidor": "npm run audio:bastidor && remotion render src/index.ts BastidorPrevia5s \"previa/VERSAO_X_BASTIDOR_METODO_VIRA_previa_5s.mp4\" --codec=h264 --crf=16 --audio-codec=aac --audio-bitrate=320k",

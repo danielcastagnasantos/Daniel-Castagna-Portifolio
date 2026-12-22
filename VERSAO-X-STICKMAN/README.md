@@ -11,6 +11,7 @@ Cada quadro é desenhado de forma determinística como função do tempo, a 1080
 | Prévia dos 5 primeiros segundos (60 fps) | `previa/VERSAO_X_TRANSFORME_AS_CRITICAS_previa_5s.mp4` |
 | Capa vertical (PNG 1080×1920) | `capa/VERSAO_X_TRANSFORME_AS_CRITICAS_capa.png` |
 | Trilha + efeitos (WAV 48 kHz, gerado) | `public/audio/transforme-as-criticas.wav` |
+| Versão só com efeitos sonoros (sem música) | `vídeos finalizados/VERSAO_X_TRANSFORME_AS_CRITICAS_SO_EFEITOS.mp4` (`npm run render:efeitos`) |
 | Manifesto do episódio | `episodio.json` |
 
 A trilha é **original**, sintetizada em código (`src/audio`). A música do vídeo de referência não foi usada,

@@ -46,7 +46,18 @@
         "agendado": false,
         "publicado": false,
         "nota": "Aguardando aprovação explícita antes de qualquer envio ou agendamento."
-      }
+      },
+      "versoes": [
+        {
+          "nome": "só efeitos sonoros (sem música)",
+          "arquivo": "vídeos finalizados/VERSAO_X_TRANSFORME_AS_CRITICAS_SO_EFEITOS.mp4",
+          "sha256": "aacf321083af8adc452e8c79d13b08c3db0286de23cedb797f448688c9f07943",
+          "audio": "public/audio/transforme-as-criticas-efeitos.wav",
+          "loudness_lufs": -14.1,
+          "data": "2026-12-22",
+          "nota": "mesma imagem do vídeo final (vídeo copiado sem recodificar); áudio = somente o barramento de efeitos"
+        }
+      ]
     },
     {
       "id": "VX-BASTIDOR-VIRA-001",
