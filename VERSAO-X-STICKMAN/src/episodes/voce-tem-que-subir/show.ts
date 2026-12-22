@@ -300,7 +300,7 @@ export class Show {
     this.hero.pose(alive(track([[S.end, H.hero], [land - 0.06, H.crouch], [land + 0.28, H.stand], [wt(96), H.point]], t, 0.3), t), true); this.hero.group.position.y = y; this.hero.group.rotation.y = 0.1;
     if (t > land) { this.nm.uniforms.pulse.value.set(0, 0, t - land, 0.32); this.pop(t, land); this.bm.uniforms.origin.value.set(0, 0.2, 0); this.bm.uniforms.power.value = 3.5; }
     this.nm.uniforms.bright.value = 0.32;
-    const k = spring(t - land - 0.1, 11, 0.45); this.title.g.position.set(0, 2.75, -0.5); this.title.g.scale.setScalar(Math.max(0.001, k * 0.66)); this.title.g.rotation.set(0, 0.16 * Math.sin(u * 0.9), 0); this.each(this.title, "gain", 1.05);
+    const k = spring(t - land - 0.1, 11, 0.62); this.title.g.position.set(0, 2.75, -0.5); this.title.g.scale.setScalar(Math.max(0.001, k * 0.58)); this.title.g.rotation.set(0, 0.16 * Math.sin(u * 0.9), 0); this.each(this.title, "gain", 1.05);
     const z = k01(t, S.end, S.end + 4.6, ease.outCubic); this.look([lerp(0.5, 0, z), lerp(0.8, 1.35, z), lerp(5.2, 6.0, z)], [0, 1.55, 0], 40, t);
   }
 }
