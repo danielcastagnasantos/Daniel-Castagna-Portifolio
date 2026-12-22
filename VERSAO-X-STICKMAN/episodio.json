@@ -164,6 +164,46 @@
         "aprovado": false,
         "agendado": false,
         "publicado": false
+      },
+      "observacao": "Não era o pedido: o usuário queria um post normal do canal, sem anúncio. Substituído por VX-A-HORA-DE-SUBIR-001."
+    },
+    {
+      "id": "VX-A-HORA-DE-SUBIR-001",
+      "titulo": "A hora de subir",
+      "composicao": "VoceTemQueSubir",
+      "estado": "validado",
+      "historico": [
+        {
+          "estado": "roteiro",
+          "data": "2026-12-22",
+          "nota": "post normal, sem produto; formato do vídeo de referência enviado, com roteiro, cenas e trilha próprios"
+        },
+        {
+          "estado": "renderizado",
+          "data": "2026-12-22"
+        },
+        {
+          "estado": "validado",
+          "data": "2026-12-22",
+          "nota": "1080x1920 60 fps, 2472 quadros, 41,2 s, AAC, -15,4 LUFS; cenas, cortes e legendas revisados"
+        }
+      ],
+      "arquivo": "vídeos finalizados/VERSAO_X_A_HORA_DE_SUBIR.mp4",
+      "sha256": "960f1737dc2b4b8ba4f75887fdba3c47a32c2f79f83260256810354895f0c6ed",
+      "previa": "previa/VERSAO_X_A_HORA_DE_SUBIR_previa_5s.mp4",
+      "capa": "capa/VERSAO_X_A_HORA_DE_SUBIR_capa.png",
+      "legenda_post": "vídeos finalizados/VERSAO_X_A_HORA_DE_SUBIR_legenda.txt",
+      "narracao": {
+        "fonte": "ElevenLabs",
+        "voz": "Davi (hlq7K86mwNAjLpvQ9uMz)",
+        "modelo": "eleven_v4",
+        "arquivo": "public/volta/narracao.mp3"
+      },
+      "midia_externa": "malha humana do MakeHuman (CC0); fonte Montserrat (OFL); trilha e efeitos sintetizados no projeto",
+      "publicacao": {
+        "aprovado": false,
+        "agendado": false,
+        "publicado": false
       }
     }
   ]

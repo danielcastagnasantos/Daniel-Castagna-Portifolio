@@ -22,7 +22,7 @@
     "cover:flecha": "remotion still src/index.ts AnuncioViraFlechaCapa \"capa/VERSAO_X_ANUNCIO_VIRA_FLECHA_capa.png\"",
     "audio:subir": "tsx scripts/render-audio-subir.ts",
     "render:subir": "npm run audio:subir && bash scripts/render-subir.sh out/subir 0 2471 && bash scripts/render-subir.sh out/subir junta",
-    "cover:subir": "remotion still src/index.ts VoceTemQueSubir \"capa/VERSAO_X_A_HORA_DE_SUBIR_capa.png\" --frame=2130 --gl=swangle"
+    "cover:subir": "remotion still src/index.ts VoceTemQueSubir \"capa/VERSAO_X_A_HORA_DE_SUBIR_capa.png\" --frame=2142 --gl=swangle"
   },
   "dependencies": {
     "@fontsource/anton": "^5.2.6",
