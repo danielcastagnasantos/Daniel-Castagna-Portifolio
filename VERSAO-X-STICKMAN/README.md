@@ -34,7 +34,15 @@ ao vivo pelo mesmo motor e narração ElevenLabs com legenda palavra a palavra.
 `npm run render:bastidor`, `npm run preview:bastidor`, `npm run cover:bastidor`. Os tempos de cada palavra
 (para legendas e cortes) ficam em `src/episodes/bastidor-metodo-vira/timing.ts`.
 
-## "A hora de subir" (abertura realista + holograma 3D)
+## "A hora de subir" v2 (stickman 3D na identidade do canal)
+
+- Composição: `AHoraDeSubir` · final: `vídeos finalizados/VERSAO_X_A_HORA_DE_SUBIR_v2.mp4` · legenda ao lado.
+- Coreografia: `src/episodes/a-hora-de-subir/show.ts`; cenário, blocos e objetos: `world.ts`; legendas: `timing.ts`.
+- Personagem 3D reutilizável: `src/holo3d/stick.ts` (`hero`, `critic`, `mom`), com poses por direção e rostos.
+- `npm run audio:subir2`, `npm run render:subir2`, `npm run cover:subir2`. Áudio só com narração e efeitos, sem música.
+- Revisão rápida: `npx tsx scripts/3d/lab.ts scripts/3d/lab-subir.ts saida.png 0.3 8 1.7 4.4 35`.
+
+## "A hora de subir" v1, substituída (abertura realista + holograma 3D)
 
 Post normal do canal, sem anúncio, no formato do vídeo de referência enviado em 22/12/2026 (roteiro, cenas e trilha próprios).
 

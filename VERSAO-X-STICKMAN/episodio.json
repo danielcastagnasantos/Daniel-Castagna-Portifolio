@@ -204,6 +204,46 @@
         "aprovado": false,
         "agendado": false,
         "publicado": false
+      },
+      "observacao": "Reprovado pelo usuário no visual (holograma verde fora da identidade). Substituído por VX-A-HORA-DE-SUBIR-002."
+    },
+    {
+      "id": "VX-A-HORA-DE-SUBIR-002",
+      "titulo": "A hora de subir",
+      "composicao": "AHoraDeSubir",
+      "estado": "validado",
+      "historico": [
+        {
+          "estado": "roteiro",
+          "data": "2026-12-22",
+          "nota": "mesma narração, cenas refeitas no universo do canal"
+        },
+        {
+          "estado": "renderizado",
+          "data": "2026-12-22"
+        },
+        {
+          "estado": "validado",
+          "data": "2026-12-22",
+          "nota": "1080x1920 60 fps, 2472 quadros, 41,2 s, AAC, -14,9 LUFS; cenas e legendas revisadas por amostragem"
+        }
+      ],
+      "arquivo": "vídeos finalizados/VERSAO_X_A_HORA_DE_SUBIR_v2.mp4",
+      "sha256": "9833ae614bb63cded3f029812167198dedfaab9bfedca608ce931e4371ecb86c",
+      "previa": "previa/VERSAO_X_A_HORA_DE_SUBIR_v2_previa_5s.mp4",
+      "capa": "capa/VERSAO_X_A_HORA_DE_SUBIR_v2_capa.png",
+      "legenda_post": "vídeos finalizados/VERSAO_X_A_HORA_DE_SUBIR_v2_legenda.txt",
+      "narracao": {
+        "fonte": "ElevenLabs",
+        "voz": "Davi (hlq7K86mwNAjLpvQ9uMz)",
+        "modelo": "eleven_v4",
+        "arquivo": "public/volta/narracao.mp3"
+      },
+      "midia_externa": "nenhuma imagem externa; fontes Anton e Inter (OFL); efeitos sintetizados no projeto, sem música",
+      "publicacao": {
+        "aprovado": false,
+        "agendado": false,
+        "publicado": false
       }
     }
   ]
