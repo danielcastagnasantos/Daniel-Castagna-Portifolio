@@ -114,7 +114,7 @@ export const netMaterial = () =>
 export const pointsMaterial = () =>
   new THREE.ShaderMaterial({
     transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
-    uniforms: { time: { value: 0 }, size: { value: 1 }, gain: { value: 1 }, vel: { value: new THREE.Vector3(0, 0.05, 0) }, box: { value: new THREE.Vector3(8, 6, 8) }, burst: { value: -1 }, origin: { value: new THREE.Vector3() }, power: { value: 2 } },
+    uniforms: { time: { value: 0 }, size: { value: 1 }, gain: { value: 1 }, vel: { value: new THREE.Vector3(0, 0.05, 0) }, box: { value: new THREE.Vector3(8, 6, 8) }, burst: { value: -1 }, origin: { value: new THREE.Vector3() }, power: { value: 2 }, color: { value: new THREE.Vector3(0.55, 1, 0.16) }, round1: { value: 0 } },
     vertexShader: /* glsl */ `
       attribute vec4 seed; uniform float time,size,burst,power; uniform vec3 vel,box,origin; varying float vA;
       void main(){
@@ -130,7 +130,7 @@ export const pointsMaterial = () =>
         gl_PointSize=size*(.4+seed.w*seed.w*1.6)*1920./1920.*14./max(.6,-mv.z);
       }`,
     fragmentShader: /* glsl */ `
-      uniform float gain; varying float vA; void main(){ vec2 q=gl_PointCoord-.5; float r=max(abs(q.x),abs(q.y)); float a=smoothstep(.5,.25,r)*vA*gain; gl_FragColor=vec4(vec3(.55,1.,.16)*a,a); }`,
+      uniform float gain,round1; uniform vec3 color; varying float vA; void main(){ vec2 q=gl_PointCoord-.5; float r=mix(max(abs(q.x),abs(q.y)),length(q),round1); float a=smoothstep(.5,.25,r)*vA*gain; gl_FragColor=vec4(color*a,a); }`,
   });
 
 export const solidRamp = RAMP;

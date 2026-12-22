@@ -6,13 +6,14 @@ import { C, FONT, snap } from "./ui";
 
 export const CAPTION_Y = 1475; // centro da legenda (acima da interface das plataformas)
 
-export const Captions: React.FC<{ t: number }> = ({ t }) => {
-  const line = CAPTIONS.find((l) => t >= l.t0 && t < l.t1);
+type Line = { t0: number; t1: number; big?: boolean; tokens: { text: string; t0: number; t1: number }[] };
+export const Captions: React.FC<{ t: number; lines?: Line[] }> = ({ t, lines = CAPTIONS }) => {
+  const line = lines.find((l) => t >= l.t0 && t < l.t1);
   if (!line) return null;
   const pop = snap(t, line.t0, 22, 0.5);
   const out = clamp((line.t1 - t) / 0.08);
   const chars = line.tokens.reduce((n, k) => n + k.text.length + 1, 0);
-  const size = chars > 26 ? 82 : chars > 18 ? 94 : 108;
+  const size = (line as Line).big ? 200 : chars > 26 ? 82 : chars > 18 ? 94 : 108;
   return (
     <>
     <div

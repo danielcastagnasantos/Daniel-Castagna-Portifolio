@@ -4,6 +4,7 @@ import { TransformeAsCriticas } from "./episodes/transforme-as-criticas/Episode"
 import { DURATION_FRAMES, FPS } from "./episodes/transforme-as-criticas/layout";
 import { COVER_CAM, COVER_TIME } from "./episodes/transforme-as-criticas/cover";
 import { Bastidor } from "./episodes/bastidor-metodo-vira/Bastidor";
+import { AHoraDeSubir } from "./episodes/a-hora-de-subir/AHoraDeSubir";
 import { VoceTemQueSubir } from "./episodes/voce-tem-que-subir/VoceTemQueSubir";
 import { DURATION_FRAMES as SUBIR_FRAMES, FPS as SUBIR_FPS } from "./episodes/voce-tem-que-subir/timing";
 import { AnuncioFlecha } from "./episodes/anuncio-vira-flecha/AnuncioFlecha";
@@ -62,6 +63,8 @@ export const RemotionRoot: React.FC = () => (
       height={1920}
       defaultProps={{ withAudio: false, stillTime: 38.6, noCaptions: true }}
     />
+    <Composition id="AHoraDeSubir" component={AHoraDeSubir} durationInFrames={SUBIR_FRAMES} fps={SUBIR_FPS} width={1080} height={1920} defaultProps={{}} />
+    <Composition id="AHoraDeSubirPrevia5s" component={AHoraDeSubir} durationInFrames={5 * SUBIR_FPS} fps={SUBIR_FPS} width={1080} height={1920} defaultProps={{ from: 32.6 }} />
     <Composition id="VoceTemQueSubir" component={VoceTemQueSubir} durationInFrames={SUBIR_FRAMES} fps={SUBIR_FPS} width={1080} height={1920} defaultProps={{}} />
     <Composition id="VoceTemQueSubirPrevia5s" component={VoceTemQueSubir} durationInFrames={5 * SUBIR_FPS} fps={SUBIR_FPS} width={1080} height={1920} defaultProps={{ from: 32.6 }} />
     <Composition
