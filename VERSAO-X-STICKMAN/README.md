@@ -34,6 +34,18 @@ ao vivo pelo mesmo motor e narração ElevenLabs com legenda palavra a palavra.
 `npm run render:bastidor`, `npm run preview:bastidor`, `npm run cover:bastidor`. Os tempos de cada palavra
 (para legendas e cortes) ficam em `src/episodes/bastidor-metodo-vira/timing.ts`.
 
+## "A hora de subir" (abertura realista + holograma 3D)
+
+Post normal do canal, sem anúncio, no formato do vídeo de referência enviado em 22/12/2026 (roteiro, cenas e trilha próprios).
+
+- Composição: `VoceTemQueSubir` · final: `vídeos finalizados/VERSAO_X_A_HORA_DE_SUBIR.mp4` · legenda ao lado.
+- Tempos, legendas e cortes: `src/episodes/voce-tem-que-subir/timing.ts`; cenas: `show.ts`.
+- Kit 3D reutilizável em `src/holo3d/`: `human.ts` (pessoa com ossos, poses por direção), `materials.ts` (holograma, rede elástica, partículas), `post.ts` (brilho), `poses.ts`.
+- Pessoas: malha base do MakeHuman (CC0), convertida por `scripts/3d/build-human.py` para `public/holo/`.
+- Abertura: `scripts/3d/trampolim.py` (Blender/Cycles via `pip install bpy`), quadros montados em `public/volta/abertura.mp4`.
+- Revisão rápida de quadros sem Remotion: `npx tsx scripts/3d/lab.ts scripts/3d/lab-volta.ts saida.png 0.3 8 10 12 14`.
+- `npm run audio:subir`, `npm run render:subir`, `npm run cover:subir`. Sem GPU o render 3D leva cerca de uma hora; `scripts/render-subir.sh <pasta> <de> <até>` faz por blocos.
+
 ## Comandos
 
 ```bash
