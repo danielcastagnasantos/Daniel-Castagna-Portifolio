@@ -1,0 +1,41 @@
+{
+  "name": "topbrasil-anuncio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "studio": "remotion studio",
+    "placas": "node ferramentas/render/placas.mjs",
+    "videos": "node ferramentas/render/videos.mjs",
+    "quadros": "node ferramentas/render/quadros.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.2",
+    "@fontsource-variable/manrope": "^5.3.2",
+    "@react-three/fiber": "^9.8.2",
+    "@remotion/bundler": "^4.0.551",
+    "@remotion/cli": "^4.0.551",
+    "@remotion/media-utils": "^4.0.551",
+    "@remotion/paths": "^4.0.551",
+    "@remotion/renderer": "^4.0.551",
+    "@remotion/three": "^4.0.551",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4",
+    "remotion": "^4.0.551",
+    "simple-icons": "^16.41.0",
+    "three": "^0.185.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.185.4",
+    "esbuild": "^0.28.2",
+    "typescript": "^6.0.3"
+  }
+}
