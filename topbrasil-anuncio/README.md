@@ -33,6 +33,7 @@ O Studio calcula os veículos ao vivo, com menos amostras por quadro. Depois de 
 npm run placas                  # planos 3D em sequência de imagens (demora; retoma de onde parou)
 npm run videos                  # as três versões + capa em "Vídeos finalizados"
 npm run videos -- --versoes=a   # só uma versão
+npm run videos -- --trabalho=out/blocos   # guarda os trechos: se for interrompido, continua de onde parou
 npm run quadros -- --id=TopBrasil-Thays-Emocional --t=1,5,12,20   # folha de contato para revisão
 ```
 
