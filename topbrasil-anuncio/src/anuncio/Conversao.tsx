@@ -18,12 +18,14 @@ export const Passagem: React.FC = () => {
   if (t < 6.4) return null;
   const cam = camJuntos(Math.min(t + OBTURADOR / 2, 7.3)), // mesmo instante do 3D: o meio da exposição
      px = (x: number, y: number) => { const p = projetar(cam, noChao(x, y)); return `${p.x.toFixed(2)} ${p.y.toFixed(2)}`; };
-  const cor = passo(t, 6.86, 7.16, bezier(0.5, 0, 0.7, 1)), traco = passo(t, 6.45, 6.85) * (1 - passo(t, 7.1, 7.2));
+  const cor = passo(t, 6.86, 7.16, bezier(0.5, 0, 0.7, 1)), traco = passo(t, 6.45, 6.85) * (1 - passo(t, 6.98, 7.08));
   const d = `M${contornoSimbolo.map(([x, y]) => px(x, y)).join("L")}Z` + [1, -1].map((s) => `M${Array.from({ length: 48 }, (_, i) => { const a = (i / 48) * 2 * Math.PI; return px(Math.cos(a) * SIMBOLO.raio, s * SIMBOLO.dist + Math.sin(a) * SIMBOLO.raio); }).join("L")}Z`).join("");
   const c = projetar(cam, noChao(0, 0)), escala = (q: number) => Math.exp(2.75 * passo(q, 7.08, 7.46, bezier(0.6, 0, 0.86, 0.62)));
   const obt = 0.5 / 60, ks = Array.from({ length: CAMADAS }, (_, i) => escala(t + obt * (i / (CAMADAS - 1) - 0.5))).sort((a, b) => b - a), parado = ks[0] - ks[CAMADAS - 1] < 1e-3;
   return (
     <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
+      {/* o estúdio apaga enquanto o símbolo enche: quando ele avança, só existe a marca */}
+      <rect width={1080} height={1920} fill="#000" opacity={passo(t, 6.96, 7.16)} />
       <g fill={COR.laranja} fillOpacity={cor}>
         {(parado ? ks.slice(0, 1) : ks).map((k, i) => <path key={i} d={d} opacity={parado ? 1 : 1 / (CAMADAS - i)} transform={`translate(${c.x} ${c.y}) scale(${k}) translate(${-c.x} ${-c.y})`} />)}
       </g>

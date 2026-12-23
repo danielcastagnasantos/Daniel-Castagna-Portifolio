@@ -73,7 +73,7 @@ vec3 formaLuz(int i, vec3 P) {
 }
 `;
 
-/** Brilho suave atrás dos veículos. O piso reflete o mesmo halo, então o horizonte não aparece. */
+/** Brilho suave atrás dos veículos. O piso reflete o mesmo halo e, como ele fica a uma distância finita, o horizonte não aparece. */
 export const haloGLSL = /* glsl */ `
 uniform vec4 uFundo[3]; uniform vec3 uFundoCor[3];
 vec3 halo(vec3 P, vec3 D) {
@@ -84,6 +84,17 @@ vec3 halo(vec3 P, vec3 D) {
     c += uFundoCor[i] * exp(-d * d * 1.6);
   }
   return c;
+}
+/** Raio que encontra o piso a tp metros: o brilho que está antes do piso chega direto; o que está depois, só pelo reflexo. */
+void haloPiso(vec3 C, vec3 D, float tp, out vec3 direto, out vec3 refletido) {
+  direto = vec3(0.); refletido = vec3(0.);
+  vec3 De = vec3(D.x, -D.y, D.z);
+  for (int i = 0; i < 3; i++) {
+    float w = uFundo[i].w; if (w <= 0.) continue;
+    vec3 q = uFundo[i].xyz - C, qe = vec3(q.x, uFundo[i].y + C.y, q.z);
+    float t = max(dot(q, D), 0.), te = max(dot(qe, De), 0.), d = length(q - D * t) / w, de = length(qe - De * te) / w, antes = .5 + .5 * tanh(1.52 * (tp - te) / w);
+    direto += uFundoCor[i] * exp(-d * d * 1.6) * antes; refletido += uFundoCor[i] * exp(-de * de * 1.6) * (1. - antes);
+  }
 }
 `;
 
@@ -184,14 +195,18 @@ ${linhaGLSL}
 
 float ruido(vec3 p) { p = fract(p * vec3(.1031, .1030, .0973)); p += dot(p, p.yxz + 33.33); return fract((p.x + p.y) * p.z); }
 
+/** Abre o lóbulo do reflexo conforme a curvatura que cabe no pixel: chanfro fino vira um fio de luz contínuo em vez de faiscar. */
+float abre(float lob, float curva) { return sqrt(lob * lob + curva); }
+
 void main() {
+  vec3 N = normalize(vN), dNx = dFdx(N), dNy = dFdy(N); float curva = min(.8 * (dot(dNx, dNx) + dot(dNy, dNy)), .8);
   float frenteOnda = 0.;
   if (uOnda.w > .5) { float d = uOnda.z - distance(vP.xz, uOnda.xy); if (d < 0.) discard; frenteOnda = exp(-d * 26.) + .05 * exp(-d * 5.); }
   vec3 V = uCam - vP; float dist = length(V); V /= dist;
-  vec3 N = normalize(vN);
   float nv = dot(N, V);
   if (nv < 0.) { N = normalize(N - V * (nv * 1.6 - .02)); nv = dot(N, V); }
-  vec3 base = vCor.rgb * vCor.rgb; vec4 m = vMat; int g = int(m.w * 12.75 + .5);
+  // triângulos quase de perfil extrapolam a interpolação: sem o limite, um único pixel vira um clarão de um quadro
+  vec4 tom = clamp(vCor, 0., 1.), m = clamp(vMat, 0., 1.); vec3 base = tom.rgb * tom.rgb; int g = int(m.w * 12.75 + .5);
   float marca = 0.;
 #ifdef COM_MAPA
   if (g == 9) {
@@ -221,7 +236,7 @@ void main() {
     N = normalize(N + rad * dn); nv = max(dot(N, V), .001); g = 0;
   }
 #endif
-  float pint = vCor.a;
+  float pint = tom.a;
   if (pint > .5) { base = mix(uTinta, uTintaB, pow(1. - nv, 2.5)); m.xyz = uTintaMat.xyz; }
   float rug = max(m.x, .03), metal = m.y, verniz = m.z;
   vec3 R = reflect(-V, N);
@@ -251,16 +266,16 @@ void main() {
   vec3 cor = (E + extra) * base * (1. - metal);
 
   // --- especular da base (metal, plástico, flocos da pintura)
-  float lob = 1.35 * rug * rug + .004;
+  float lob0 = 1.35 * rug * rug + .004, lob = abre(lob0, curva), fino = abre(.006, curva);
   float visR = clamp(vVis.w + dot(vVis.xyz, R), 0., 1.); visR = mix(visR, vis0, min(rug * 1.2, .8)); visR = pow(visR, 1. + .8 * (1. - rug));
   vec3 F0 = mix(vec3(.04), base, metal);
   vec3 Fr = F0 + (max(vec3(1. - rug), F0) - F0) * pow(1. - nv, 5.);
   vec3 Lr = reflexoLuzes(vP, R, lob);
 #ifdef COM_LINHA
 #ifdef LENTE
-  vec2 rl = reflexoLinha(vP, R, .006, .006);
+  vec2 rl = reflexoLinha(vP, R, fino, fino) * (.006 / fino);      // a linha é estreita: reflexo mais aberto, mais fraco
 #else
-  vec2 rl = reflexoLinha(vP, R, lob, .008);
+  float medio = abre(.008, curva); vec2 rl = reflexoLinha(vP, R, lob, medio) * vec2(lob0 / lob, .008 / medio);
 #endif
   Lr += uLinhaCor * rl.x * (.35 + .65 * metal);
 #endif
@@ -275,7 +290,7 @@ void main() {
   if (verniz > .01) {
     float Fc = .04 + .96 * pow(1. - nv, 5.);
     float vc = clamp(vVis.w + dot(vVis.xyz, R), 0., 1.); vc = smoothstep(.12, .62, vc);
-    vec3 Lc = reflexoLuzes(vP, R, .006) + uAmb * (R.y > 0. ? 1. : .4);
+    vec3 Lc = reflexoLuzes(vP, R, fino) + uAmb * (R.y > 0. ? 1. : .4);
 #ifdef COM_LINHA
     Lc += uLinhaCor * rl.y * 1.6;
 #endif
@@ -293,7 +308,7 @@ void main() {
   cor *= some;
 #ifdef LENTE
   float Fl = .04 + .96 * pow(1. - nv, 5.);
-  vec3 Ll = reflexoLuzes(vP, R, .004);
+  vec3 Ll = reflexoLuzes(vP, R, abre(.004, curva));
 #ifdef COM_LINHA
   Ll += uLinhaCor * rl.x;
 #endif
@@ -358,7 +373,7 @@ void main() {
   float som = 1. - smoothstep(uPiso.w * .45, uPiso.w, distance(vP.xz, uCentro));
   vec3 R = vec3(-V.x, V.y, -V.z);
   float Fh = uPiso.x + (1. - uPiso.x) * pow(1. - max(V.y, 0.), 5.), F = Fh * (1. - uPiso.y * .5) * uForca;
-  vec3 h = halo(vec3(uCam.x, -uCam.y, uCam.z), R) * Fh;
+  vec3 ha, h; haloPiso(uCam, D, -uCam.y / D.y, ha, h); h *= Fh;
   if (som <= 0.) { refl = vec4(h, 0.); difu = vec4(0.); return; }
   vec3 L = reflexoLuzes(vP, R, 1.35 * uPiso.y * uPiso.y + .02);
 #ifdef COM_LINHA

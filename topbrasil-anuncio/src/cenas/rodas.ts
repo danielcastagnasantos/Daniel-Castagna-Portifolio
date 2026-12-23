@@ -32,11 +32,14 @@ export const trilhoRodas = (t: number) => {
   return k;
 };
 
-/** Anel de luz em volta da roda, no plano dela; nunca atravessa o piso. */
-export const anel = (c: V3, r: number, z: number, de = 0, ate = 1, brilho = 1, n = 72): [number, number, number, number][] =>
+/** Folga entre o anel de luz e o pneu. Embaixo ela some aos poucos: o anel pousa no piso no mesmo ponto que a roda. */
+export const FOLGA = 0.075;
+export const folga = (a: number) => 1 + FOLGA * (1 - ((1 - Math.sin(a)) / 2) ** 4);
+/** Anel de luz em volta da roda (raio r), no plano dela. */
+export const anel = (c: V3, r: number, z: number, brilho = 1, n = 96): [number, number, number, number][] =>
   Array.from({ length: n + 1 }, (_, i) => {
-    const k = i / n, a = Math.PI * 2 * mix(de, ate, k) - Math.PI / 2;
-    return [c[0] + Math.cos(a) * r, Math.max(0.006, c[1] + Math.sin(a) * r), c[2] + z, brilho];
+    const a = Math.PI * 2 * (i / n) - Math.PI / 2, f = r * folga(a);
+    return [c[0] + Math.cos(a) * f, Math.max(0.006, c[1] + Math.sin(a) * f), c[2] + z, brilho];
   });
 
 export const FOV_RODAS = 34;
@@ -57,7 +60,7 @@ export const rodas = (t: number): EstadoCena => {
     veiculos: { [nome]: estado },
     piso: { ...PISO, centro: [0, 0], alcance: 12, vaza: 1 },
     fundo: [{ pos: [-6, 1.2, -8], raio: 7, cor: [0.02, 0.0213, 0.025] }],
-    linha: { pontos: anel(v.c, v.r * 1.075, v.z, 0, 1, 1 + 1.6 * pulso(u, 0.05, 0.05, 0.14)), cor: [LARANJA[0] * 5, LARANJA[1] * 5, LARANJA[2] * 5], espessura: 0.022 * v.r, piso: 0.7 },
+    linha: { pontos: anel(v.c, v.r, v.z, 1 + 1.6 * pulso(u, 0.05, 0.05, 0.14)), cor: [LARANJA[0] * 5, LARANJA[1] * 5, LARANJA[2] * 5], espessura: 0.022 * v.r, piso: 0.7 },
     lente: { bloom: 0.07, grao: 0.012 },
   };
 };

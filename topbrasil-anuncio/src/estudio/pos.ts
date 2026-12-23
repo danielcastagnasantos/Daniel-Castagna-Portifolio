@@ -30,8 +30,8 @@ precision highp float; in vec2 vT; uniform mat4 uInv; uniform vec3 uCam; out vec
 ${haloGLSL}
 void main() {
   vec4 a = uInv * vec4(vT * 2. - 1., 1., 1.); vec3 D = normalize(a.xyz / a.w - uCam);
-  vec3 O = uCam; if (D.y < 0.) { O.y = -O.y; D.y = -D.y; }   // abaixo do horizonte, além do piso modelado: o mesmo halo espelhado
-  saida = vec4(halo(O, D), 0.);
+  if (D.y >= 0.) { saida = vec4(halo(uCam, D), 0.); return; }
+  vec3 a2, b; haloPiso(uCam, D, uCam.y / max(-D.y, 1e-5), a2, b); saida = vec4(a2 + b, 0.);
 }
 `;
 

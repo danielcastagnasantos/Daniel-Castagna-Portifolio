@@ -2,6 +2,6 @@ node_modules/
 out/
 # quadros 3D renderizados (alguns GB); recrie com: npm run placas
 public/placas/
-public/placas-previa/
+public/placas-*/
 __pycache__/
 *.pyc

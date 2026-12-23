@@ -6,7 +6,7 @@
 import type { EstadoCena, V3 } from "../estudio/tipos";
 import type { NomeVeiculo } from "../estudio/nucleo";
 import { acesos, assenta, bezier, camRoda, contornoSimbolo, cruza, estudio, LARANJA, misturaCam, mix, passo, PISO, pulso, rad, raioSimbolo, SIMBOLO, TINTA, trilho, type Camera } from "./base";
-import { FOV_RODAS, RODA, trilhoRodas } from "./rodas";
+import { FOLGA, folga, FOV_RODAS, RODA, trilhoRodas } from "./rodas";
 
 const AZ = 62;
 const dir: V3 = [Math.cos(rad(AZ)), 0, -Math.sin(rad(AZ))]; // direita da tela
@@ -36,12 +36,12 @@ const onda = (t: number): [number, number, number] => {
 const linhaGrupo = (t: number): { pontos: P4[]; guia: P4[] } => {
   const cai = passo(t, 0, 0.3, bezier(0.4, 0, 0.7, 1)), abre = passo(t, 0.08, 1.35, assenta), vira = passo(t, 1.45, 2.35, cruza);
   const w = RODA.caminhao, psi = cai * Math.PI * 0.5;
-  const r0 = w.r * 1.075, R = mix(r0, LADO * 0.46, abre);
+  const r0 = w.r * (1 + FOLGA), R = mix(r0, LADO * 0.46, abre);
   const cx = mix(w.c[0], CENTRO[0], abre), cz = mix(w.c[2] + w.z, CENTRO[1], abre), cy = (w.c[1] / r0) * R * Math.cos(psi); // tomba inteiro, apoiado no chão
   const giro = rad(AZ) * abre;
   const ponto = (a: number): V3 => {
     // base do anel: do plano da roda para o plano do chão, já orientado como o símbolo
-    const r = mix(R, raioSimbolo(a) * LADO, vira), x = Math.cos(a) * r, y = Math.sin(a) * r;
+    const r = mix(R * mix(folga(a) / (1 + FOLGA), 1, cai), raioSimbolo(a) * LADO, vira), x = Math.cos(a) * r, y = Math.sin(a) * r;
     const ex: V3 = [Math.cos(giro), 0, -Math.sin(giro)], ez: V3 = [Math.sin(giro), 0, Math.cos(giro)];
     return [cx + ex[0] * x - ez[0] * y * Math.sin(psi), Math.max(0.008, cy + y * Math.cos(psi)), cz + ex[2] * x - ez[2] * y * Math.sin(psi)];
   };
