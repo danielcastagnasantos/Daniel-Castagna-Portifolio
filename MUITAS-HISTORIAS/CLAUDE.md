@@ -25,8 +25,8 @@ Canal de histórias curtas de ficção em animação 2D vertical. **Independente
 | expressão facial | `src/config/expressoes.ts` |
 | rig, mãos, pernas, capa | `src/characters/` |
 | cenários / objetos / efeitos | `src/environments/`, `src/props/`, `src/effects/` |
-| ordem e corte dos planos | `src/episodes/EP01/planos.ts` |
-| sons e curva da trilha | `episodes/EP01/som.json` |
+| ordem e corte dos planos | `src/episodes/EPxx/planos.ts` |
+| sons e curva da trilha | `episodes/EPxx/som.json` |
 
 ## Convenções técnicas
 - Tempo é sempre em **segundos absolutos do episódio** (`T`); os cortes casam com `palavras.json`.
@@ -43,6 +43,15 @@ Canal de histórias curtas de ficção em animação 2D vertical. **Independente
 - **Poder do Léo**: bolha quase transparente de alcance fixo que anda com ele. O que está dentro perde o poder; o que está fora continua. Vale para todos os planos.
 - **Datas**: 17 anos em 2026, foto de 14/03/2015 aos 6 (11 anos antes).
 - Falas adaptadas do roteiro entregue estão em `narracao.txt` palavra por palavra.
+
+## Decisões do EP02
+- **Orelha é personagem fixo**: vira-lata caramelo, uma orelha em pé e outra caída, coleira vermelha com medalha dourada. Come tudo, é inteligente demais e age como dono da casa. Rig em `src/characters/Orelha.tsx`.
+- **Regra do poder**: `corpo` some; coleira, `item`, óculos e coroa nunca. O vulto a 20% (`VULTO`) existe para o público acompanhar a ação.
+- **Nome**: no EP01 a casinha do cachorro diz "PIPOCO". Do EP02 em diante ele se chama Orelha (`Quintal nome="ORELHA"`).
+- **Vozes**: narrador e Léo = "Micael"; pensamento do Orelha = "Sergio Funny" (ElevenLabs v4). Nenhuma voz clonada.
+- **Trilha**: duas músicas originais, `ep02_malandra` e `ep02_forro` (só na perseguição). Sem risada artificial.
+- **Mixagem**: `som.json` aceita `duracao`, `corte`, `musicas` (várias, com `inicio`) e `vozes` (falas fora da narração).
+- **Entrega**: CRF 22, para ficar abaixo do limite de 100 MB por arquivo do GitHub.
 
 ## Segurança
 Chaves de API nunca entram no repositório. Nada é publicado automaticamente em rede social.

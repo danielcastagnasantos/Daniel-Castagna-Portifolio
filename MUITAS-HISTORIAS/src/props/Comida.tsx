@@ -1,0 +1,31 @@
+import React from 'react';
+import { COR } from '../config/tema';
+import { osc, rand } from '../animations/anim';
+const S = { stroke: COR.linha, strokeWidth: 7, strokeLinejoin: 'round' as const, strokeLinecap: 'round' as const };
+type T = { x?: number; y?: number; s?: number; rot?: number };
+const G: React.FC<T & { children: React.ReactNode }> = ({ x = 0, y = 0, s = 1, rot = 0, children }) => <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`}>{children}</g>;
+
+/** Costela gigante. Centro = ponto da mordida (meio da peça). Largura ≈ 460. */
+export const Costela: React.FC<T & { brilho?: number }> = ({ brilho = 0, ...g }) => (
+  <G {...g}>
+    {[-168, -100, -32, 36, 104, 172].map((x, i) => <g key={i} transform={`translate(${x} ${i % 5 ? 0 : 6}) rotate(${(i - 2.5) * 2.4})`}><path d="M0 -60 L0 -146" stroke={COR.linha} strokeWidth={46} strokeLinecap="round" /><path d="M0 -60 L0 -146" stroke="#FFF3D9" strokeWidth={32} strokeLinecap="round" /><path d="M-13 -152 a14 14 0 0 1 13 -12 a14 14 0 0 1 14 12" fill="#FFF3D9" {...S} strokeWidth={6} /><path d="M-7 -140 L-7 -80" stroke="#fff" strokeWidth={6} strokeLinecap="round" /></g>)}
+    <path d="M-226 -40 C-232 -92 -190 -104 -150 -96 C-110 -108 -70 -92 -32 -100 C10 -108 50 -92 90 -100 C140 -108 200 -100 224 -58 C246 -14 236 48 190 66 C120 88 -100 92 -176 72 C-226 58 -222 8 -226 -40 Z" fill="#A4452B" {...S} strokeWidth={9} />
+    <path d="M-206 -34 C-206 -74 -176 -84 -146 -76 C-100 -88 -66 -72 -30 -80 C20 -88 50 -72 90 -80 C140 -88 186 -76 204 -46 C160 -52 100 -40 40 -48 C-30 -56 -120 -34 -206 -34 Z" fill="#D9713F" />
+    <path d="M-180 20 q40 -16 84 -2 M-60 34 q50 -18 100 -4 M70 10 q50 -14 100 0 M-120 54 q40 -10 80 0" stroke="#6E2417" strokeWidth={9} fill="none" strokeLinecap="round" />
+    <path d="M-150 -58 q30 -12 58 -4 M20 -62 q30 -10 52 -4" stroke="#FFD9A8" strokeWidth={10} fill="none" strokeLinecap="round" opacity={0.85} />
+    {brilho > 0 && <path d="M0 -40 L10 -10 L40 0 L10 10 L0 40 L-10 10 L-40 0 L-10 -10 Z" transform={`translate(170 -70) scale(${brilho})`} fill="#fff" />}
+  </G>
+);
+/** Fatia de picanha dobrada em C, com a capa de gordura. ~150 de largura */
+export const Picanha: React.FC<T> = (g) => <G {...g}><path d="M-74 26 C-86 -40 -40 -70 6 -66 C58 -62 88 -22 74 30 C60 54 20 48 6 34 C-12 50 -60 58 -74 26 Z" fill="#A9402B" {...S} strokeWidth={8} /><path d="M-74 26 C-86 -40 -40 -70 6 -66 C58 -62 88 -22 74 30 C70 -14 46 -38 4 -40 C-38 -42 -62 -14 -74 26 Z" fill="#FFE3AE" {...S} strokeWidth={6} /><path d="M-42 20 C-36 -6 -14 -14 4 -14 C26 -14 44 0 46 22" stroke="#E27A55" strokeWidth={11} fill="none" strokeLinecap="round" /><path d="M-24 28 q24 -16 50 0" stroke="#6E2417" strokeWidth={7} fill="none" strokeLinecap="round" /></G>;
+/** Espeto vertical (ponta para cima, cabo embaixo). `n` fatias restantes de 4. */
+export const EspetoPicanha: React.FC<T & { n?: number; some?: number }> = ({ n = 4, some = 0, ...g }) => <G {...g}><path d="M0 40 L0 -640 L10 -668 L10 40 Z" fill="#C9CEDB" {...S} strokeWidth={7} /><path d="M4 30 L4 150" stroke={COR.linha} strokeWidth={40} strokeLinecap="round" /><path d="M4 30 L4 150" stroke="#7A4526" strokeWidth={26} strokeLinecap="round" />{[0, 1, 2, 3].map((i) => i < n ? <Picanha key={i} x={4} y={-120 - i * 136} rot={90} s={i === n - 1 ? 1 - some : 1} /> : null)}</G>;
+/** Uma linguiça */
+export const Linguica: React.FC<T> = (g) => <G {...g}><path d="M-62 -6 C-60 -34 60 -34 62 -6 C64 26 -64 26 -62 -6 Z" fill="#C9502F" {...S} /><path d="M-40 -14 q34 -12 66 -4" stroke="#F0A070" strokeWidth={8} fill="none" strokeLinecap="round" /><path d="M-20 -22 l10 34 M14 -22 l10 34" stroke="#7E2716" strokeWidth={6} strokeLinecap="round" /></G>;
+/** Fieira de linguiças: ponto por função */
+export const Fieira: React.FC<{ n: number; pos: (i: number) => [number, number, number]; s?: number }> = ({ n, pos, s = 1 }) => { const P = Array.from({ length: n }, (_, i) => pos(i)); return <g>{P.map((p, i) => i > 0 && <path key={i} d={`M${P[i - 1][0]} ${P[i - 1][1]} L${p[0]} ${p[1]}`} stroke={COR.linha} strokeWidth={12} />)}{P.map((p, i) => <Linguica key={'l' + i} x={p[0]} y={p[1]} rot={p[2]} s={s} />)}</g>; };
+/** Coração de galinha no palito */
+export const Coracaozinho: React.FC<T & { tem?: number }> = ({ tem = 1, ...g }) => <G {...g}><path d="M0 90 L0 -110" stroke={COR.linha} strokeWidth={16} strokeLinecap="round" /><path d="M0 90 L0 -110" stroke="#E8C790" strokeWidth={7} strokeLinecap="round" />{tem > 0.02 && <g transform={`translate(0 -40) scale(${tem})`}><path d="M0 46 C-60 14 -58 -40 -26 -44 C-10 -46 0 -32 0 -26 C0 -32 12 -48 30 -42 C62 -32 54 16 0 46 Z" fill="#9C3527" {...S} /><path d="M-30 -20 q4 -12 16 -10" stroke="#F0A08C" strokeWidth={8} fill="none" strokeLinecap="round" /></g>}</G>;
+/** Tigela de vinagrete. `cheio` 1..0 */
+export const Vinagrete: React.FC<T & { cheio?: number; t?: number }> = ({ cheio = 1, t = 0, ...g }) => <G {...g}><ellipse cx={0} cy={-40} rx={150} ry={36} fill="#E9F3F6" {...S} strokeWidth={8} />{cheio > 0.03 && <g transform={`translate(0 ${(1 - cheio) * 22}) scale(${0.8 + cheio * 0.2} ${cheio})`}><path d="M-134 -42 C-120 -78 -60 -92 0 -90 C60 -92 120 -78 134 -42 C90 -14 -90 -14 -134 -42 Z" fill="#E8523C" />{Array.from({ length: 26 }, (_, i) => <rect key={i} x={-10} y={-9} width={20} height={18} rx={4} transform={`translate(${(rand(i) - 0.5) * 220} ${-52 - rand(i + 7) * 28 * (1 - Math.abs(rand(i) - 0.5) * 1.4) + osc(t, 1, 1.5, rand(i))}) rotate(${rand(i + 3) * 90})`} fill={['#5FBF5A', '#FFF6E6', '#F0705A', '#3E9A46', '#FFD36B'][i % 5]} stroke={COR.linha} strokeWidth={3.5} />)}</g>}<path d="M-150 -40 C-140 40 -80 66 0 66 C80 66 140 40 150 -40 C90 4 -90 4 -150 -40 Z" fill="#fff" {...S} strokeWidth={8} /><path d="M-118 6 C-60 34 60 34 118 6" stroke="#7FC8F2" strokeWidth={13} fill="none" strokeLinecap="round" /><path d="M-60 66 L-52 82 L52 82 L60 66 Z" fill="#DCE8EE" {...S} /></G>;
+export const Prato: React.FC<T & { com?: 'carne' | 'arroz' | 'nada' }> = ({ com = 'carne', ...g }) => <G {...g}><ellipse rx={98} ry={26} fill="#fff" {...S} /><ellipse cy={-3} rx={66} ry={15} fill="#EDEAF3" />{com === 'carne' && <Picanha y={-22} s={0.62} />}{com === 'arroz' && <><path d="M-46 -6 C-40 -46 34 -50 42 -6 Z" fill="#FFFDF2" {...S} strokeWidth={5} /><path d="M20 -8 C28 -30 60 -26 62 -6 Z" fill="#5B2A1E" {...S} strokeWidth={5} /></>}</G>;

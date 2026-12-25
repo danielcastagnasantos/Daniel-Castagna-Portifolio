@@ -1,0 +1,51 @@
+import { Plano } from '../../transitions/LinhaDoTempo';
+import * as B1 from './cenas/bloco1';
+import * as B2 from './cenas/bloco2';
+import * as B3 from './cenas/bloco3';
+import * as B4 from './cenas/bloco4';
+export const DURACAO = 103.9;
+/** Montagem do episódio 02: início de cada plano em segundos e como ele entra. */
+export const PLANOS: Plano[] = [
+  { id: 'gancho', a: 0, C: B1.Gancho },
+  { id: 'obra', a: 3.7, C: B1.Obra },
+  { id: 'nome', a: 6.12, C: B1.Nome, entra: 'chicote' },
+  { id: 'heroi', a: 7.42, C: B1.Heroi, entra: 'flash' },
+  { id: 'lambe-pata', a: 11.8, C: B1.LambePata },
+  { id: 'banho', a: 13.05, C: B1.Banho, entra: 'chicote' },
+  { id: 'finge', a: 16.82, C: B1.Finge },
+  { id: 'busca-rua', a: 18.58, C: B1.BuscaRua, entra: 'chicote' },
+  { id: 'busca-cama', a: 19.34, C: B1.BuscaCama },
+  { id: 'tres-horas', a: 20.08, C: B1.TresHoras },
+  { id: 'sofa', a: 20.72, C: B1.Sofazinho },
+  { id: 'descobre', a: 23.86, C: B1.Descobre },
+  { id: 'chegada', a: 27.22, C: B1.Chegada, entra: 'chicote' },
+  { id: 'janela', a: 30.08, C: B1.NaJanela },
+  { id: 'entrada', a: 32.12, C: B2.Entrada },
+  { id: 'garcom', a: 34.58, C: B2.Garcom1 },
+  { id: 'relato', a: 37.12, C: B2.Relato },
+  { id: 'linguicas', a: 40.12, C: B2.Linguicas, entra: 'chicote' },
+  { id: 'coracao', a: 42.12, C: B2.Coracao, entra: 'chicote' },
+  { id: 'vinagrete', a: 43.52, C: B2.VinagreteFlutua, entra: 'chicote' },
+  { id: 'costela', a: 46.74, C: B2.CostelaAnda },
+  { id: 'eu-sabia', a: 51.22, C: B2.EuSabia },
+  { id: 'grito', a: 53.02, C: B2.Grito, entra: 'flash' },
+  { id: 'arranca', a: 55.14, C: B3.Arranca },
+  { id: 'travelling', a: 56.52, C: B3.Travelling, entra: 'chicoteE' },
+  { id: 'invisivel', a: 57.92, C: B3.ModoInvisivel },
+  { id: 'costela-nao', a: 59.88, C: B3.ACostelaNao },
+  { id: 'segurancas', a: 61.46, C: B3.Segurancas },
+  { id: 'pai-voando', a: 63.08, C: B3.PaiVoando },
+  { id: 'mae-le', a: 65.42, C: B3.MaeTenta },
+  { id: 'mente', a: 67.36, C: B3.MenteDoOrelha, entra: 'flash' },
+  { id: 'trenzinho', a: 75.06, C: B3.Trenzinho, entra: 'chicoteE' },
+  { id: 'captura', a: 77.38, C: B4.Captura },
+  { id: 'fichado', a: 78.64, C: B4.Fichado },
+  { id: 'conta', a: 79.86, C: B4.AConta },
+  { id: 'infarto', a: 82.44, C: B4.Infarto },
+  { id: 'castigo', a: 84.92, C: B4.Castigo },
+  { id: 'madrugada', a: 90.52, C: B4.Madrugada },
+  { id: 'campainha', a: 92.12, C: B4.Campainha },
+  { id: 'entrega', a: 94.84, C: B4.Entrega },
+  { id: 'observacao', a: 97.18, C: B4.Observacao },
+  { id: 'final', a: 101.36, C: B4.Final },
+];

@@ -11,6 +11,9 @@
     "render": "npm run audio && node scripts/render.mjs",
     "previa": "node scripts/render.mjs --ate 8 --saida videos-finalizados/EP01_Preview.mp4",
     "capa": "node scripts/quadros.mjs EP01-Capa 0 capas 1 png",
+    "audio:ep02": "python3 scripts/mixar.py EP02",
+    "render:ep02": "npm run audio:ep02 && node scripts/render.mjs --comp EP02 --crf 22 --audio assets/audio/EP02_mix.wav --saida videos-finalizados/EP02_Orelha_FINAL.mp4",
+    "capa:ep02": "node scripts/quadros.mjs EP02-Capa 0 .tmp/capa 1 png && cp .tmp/capa/EP02-Capa-000.png videos-finalizados/EP02_Orelha_Capa.png",
     "varrer": "node scripts/varrer.mjs",
     "validar": "scripts/validar.sh"
   },

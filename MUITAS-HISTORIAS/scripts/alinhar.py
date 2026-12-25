@@ -2,7 +2,7 @@
 import json,sys,re,difflib,unicodedata,numpy as np,soundfile as sf
 EP=sys.argv[1]; N=f'episodes/{EP}/narracao'
 nz=lambda s:re.sub(r'[^a-z0-9]','',unicodedata.normalize('NFD',s.lower()).encode('ascii','ignore').decode())
-num={'8':'oito','17':'dezessete','100':'cem','6':'seis'}
+num={'15':'quinze','40':'quarenta','3':'tres','2':'dois','8':'oito','17':'dezessete','100':'cem','6':'seis'}
 W=json.load(open(f'{N}/whisper.json')); rot=[l.split() for l in open(f'episodes/{EP}/roteiro/narracao.txt') if l.strip()]
 A=[(t,li) for li,l in enumerate(rot) for t in l]; a=[nz(t) for t,_ in A]; b=[num.get(nz(w['t']),nz(w['t'])) for w in W]
 T=[None]*len(A)

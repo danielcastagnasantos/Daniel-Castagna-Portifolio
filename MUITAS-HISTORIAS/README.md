@@ -25,6 +25,13 @@ npm run varrer    # procura erros e quadros idênticos em todo o episódio
 npm run validar   # mede formato, 60 fps reais, volume e silêncio do vídeo final
 ```
 
+Episódio 02:
+```bash
+npm run render:ep02   # mixagem + render final
+npm run capa:ep02     # capa em videos-finalizados
+npm run validar -- videos-finalizados/EP02_Orelha_FINAL.mp4
+```
+
 ## Pastas
 - `src/characters` rig articulado reutilizável · `src/config` elenco, expressões e tema · `src/animations` easing, molas, caminhada
 - `src/environments`, `src/props`, `src/effects`, `src/camera`, `src/transitions`, `src/subtitles` biblioteca de cena
@@ -38,6 +45,12 @@ npm run validar   # mede formato, 60 fps reais, volume e silêncio do vídeo fin
   olhar={[0.6, 0]} p={{ maoD: [200, -60], formaD: 'aponta', cabRot: 6 }} />
 ```
 Personagem novo é uma linha em `src/config/personagens.ts`.
+
+O Orelha tem rig próprio, com quatro vistas (`sentado`, `lado`, `empe`, `barriga`):
+```tsx
+<Orelha t={T} x={540} y={1500} vista="lado" expr="sapeca" corpo={0.2} item={<Costela />} />
+```
+`corpo` é a visibilidade do corpo. Coleira e objetos continuam visíveis em qualquer valor. Expressões em `src/config/expressoesOrelha.ts`.
 
 ## Criar o próximo episódio
 Veja `episodes/_MODELO/COMO-CRIAR.md`. As próximas histórias estão em `episodes/PROXIMOS.md`.

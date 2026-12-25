@@ -32,7 +32,7 @@ export const Cozinha: React.FC = memo(() => (
 export const Lustre: React.FC<{ t: number; x?: number; y?: number }> = ({ t, x = 540, y = 220 }) => <g transform={`translate(${x} -400) rotate(${osc(t, 0.25, 1.4)})`}><path d={`M0 0 L0 ${y + 400}`} {...S} strokeWidth={9} /><path d={`M-110 ${y + 480} C-100 ${y + 400} 100 ${y + 400} 110 ${y + 480} Z`} fill="#F0483E" {...S} /><ellipse cx={0} cy={y + 484} rx={46} ry={20} fill="#FFF1A8" /></g>;
 
 /** Quintal com varal e casinha. Chão em y=1240. */
-export const Quintal: React.FC<{ t: number }> = ({ t }) => (
+export const Quintal: React.FC<{ t: number; nome?: string }> = ({ t, nome = 'PIPOCO' }) => (
   <g>
     <rect x={-700} y={700} width={2500} height={560} fill="#C97F4A" />
     {Array.from({ length: 23 }, (_, i) => <path key={i} d={`M${-700 + i * 112} 1250 L${-700 + i * 112} 720 L${-648 + i * 112} 672 L${-596 + i * 112} 720 L${-596 + i * 112} 1250 Z`} fill={i % 3 ? '#DB935B' : '#D0864F'} {...S} strokeWidth={6} />)}
@@ -43,7 +43,7 @@ export const Quintal: React.FC<{ t: number }> = ({ t }) => (
     <path d="M-700 1240 C-300 1210 200 1262 540 1236 C900 1212 1400 1260 1800 1236 L1800 1300 L-700 1300 Z" fill="#8ED16F" /><path d="M-700 1240 C-300 1210 200 1262 540 1236 C900 1212 1400 1260 1800 1236" fill="none" {...S} />
     <path d="M-700 1560 C-200 1500 400 1620 1000 1540 C1400 1500 1600 1560 1800 1540 L1800 2400 L-700 2400 Z" fill="#7CC25E" />
     {[[60, 1330], [260, 1450], [880, 1340], [1010, 1500], [160, 1640], [760, 1700], [480, 1330], [-180, 1420], [1240, 1400]].map(([x, y], i) => <g key={i}><path d={`M${x - 20} ${y} l-10 -30 M${x} ${y} l2 -40 M${x + 20} ${y} l14 -28`} stroke="#4C9A44" strokeWidth={9} strokeLinecap="round" />{i % 3 === 0 && <g transform={`translate(${x + 60} ${y - 10})`}>{[0, 72, 144, 216, 288].map((a) => <ellipse key={a} cx={0} cy={-13} rx={9} ry={13} fill="#fff" transform={`rotate(${a})`} />)}<circle r={8} fill={COR.amarelo} /></g>}</g>)}
-    <g transform="translate(60 1290)"><path d="M-170 0 L-170 -190 L150 -190 L150 0 Z" fill="#5C7CFA" {...S} /><path d="M-210 -180 L-10 -340 L190 -180 Z" fill="#F0483E" {...S} /><path d="M-70 0 L-70 -80 C-70 -150 50 -150 50 -80 L50 0 Z" fill="#2A2044" {...S} /><rect x={-82} y={-240} width={144} height={46} rx={10} fill="#FFF6E2" {...S} strokeWidth={5} /><text x={-10} y={-205} textAnchor="middle" fontFamily="Poppins" fontWeight={800} fontSize={32} fill={COR.linha}>PIPOCO</text></g>
+    <g transform="translate(60 1290)"><path d="M-170 0 L-170 -190 L150 -190 L150 0 Z" fill="#5C7CFA" {...S} /><path d="M-210 -180 L-10 -340 L190 -180 Z" fill="#F0483E" {...S} /><path d="M-70 0 L-70 -80 C-70 -150 50 -150 50 -80 L50 0 Z" fill="#2A2044" {...S} /><rect x={-82} y={-240} width={144} height={46} rx={10} fill="#FFF6E2" {...S} strokeWidth={5} /><text x={-10} y={-205} textAnchor="middle" fontFamily="Poppins" fontWeight={800} fontSize={32} fill={COR.linha}>{nome}</text></g>
   </g>
 );
 /** Pátio da escola (lembranças). Chão em y=1200 */
