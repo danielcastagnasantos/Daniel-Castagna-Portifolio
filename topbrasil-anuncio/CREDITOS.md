@@ -22,13 +22,14 @@ Alterações feitas: emblemas e nomes de fabricantes removidos, materiais refeit
 ## Áudio
 
 - **Narração**: ElevenLabs, voz Bianca (`9LwXyqQB0mUwtLRsS227`), modelo `eleven_multilingual_v2`. O uso comercial segue o plano da conta em que foi gerada.
+- **Narração do anúncio do Daniel**: ElevenLabs, voz Mateus (`PKoLMZQNTkKzc8W7Fy4P`), modelo `eleven_v4`.
 - **Efeitos sonoros**: gerados no ElevenLabs (faróis, passagens, sons mecânicos, impacto) e sintetizados em `ferramentas/audio`.
-- **Trilha**: composição original deste projeto, escrita e sintetizada em `ferramentas/audio/trilha.py`. Não usa samples nem obras de terceiros.
+- **Trilha**: composição original deste projeto, escrita e sintetizada em `ferramentas/audio/trilha.py` (campanha Top Brasil) e `ferramentas/audio/daniel.py` (anúncio do Daniel). Não usa samples nem obras de terceiros.
 
 ## Marca, fonte e símbolos
 
 - **Logomarca Top Brasil**: arquivos enviados pelo anunciante. Os contornos vieram dos pixels do original (`ferramentas/marca/vetorizar.py`), sem fonte substituta.
-- **Tipografia**: Inter, SIL Open Font License 1.1 (`public/fontes/inter-LICENCA.txt`).
+- **Tipografia**: Inter, SIL Open Font License 1.1 (`public/fontes/inter-LICENCA.txt`). No anúncio do Daniel, Space Grotesk, também SIL OFL 1.1 (`public/fontes/space-grotesk-LICENCA.txt`).
 - **Símbolo do WhatsApp**: marca registrada da Meta, desenho oficial via Simple Icons. Diretrizes: https://about.meta.com/brand/resources/whatsapp/whatsapp-brand
 
 ## Software

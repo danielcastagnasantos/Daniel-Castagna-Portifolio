@@ -37,6 +37,17 @@ npm run videos -- --trabalho=out/blocos   # guarda os trechos: se for interrompi
 npm run quadros -- --id=TopBrasil-Thays-Emocional --t=1,5,12,20   # folha de contato para revisão
 ```
 
+### Anúncio do Daniel (serviço de criação de vídeos)
+
+Cenas em `src/daniel`; contato, cores e tempos ficam em `src/daniel/base.tsx`. Resultado em "Anúncio Daniel Castagna".
+
+```bash
+npm run placas -- --planos=malha --de=48 --ate=186   # malha 3D
+npm run placas -- --planos=abre,vitrine              # abertura e vitrine
+python3 ferramentas/audio/daniel.py                  # narração, trilha e master
+npm run daniel                                       # Instagram, WhatsApp e capa
+```
+
 Mudou só texto, telefone ou áudio? As placas 3D continuam valendo: rode apenas `npm run videos`.
 
 Em computador com placa de vídeo o 3D sai muito mais rápido. Sem ela, veja as variáveis no topo de `ferramentas/render/comum.mjs`.

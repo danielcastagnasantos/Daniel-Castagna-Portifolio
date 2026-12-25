@@ -4,6 +4,7 @@ import { capa } from "./capa";
 import { detalhes } from "./detalhes";
 import { ganchoA, ganchoB, ganchoC } from "./ganchos";
 import { juntos } from "./juntos";
+import { abre, vitrine } from "../daniel/cenas3d";
 import { rodas } from "./rodas";
 
 /** Planos 3D do filme. Cada um é renderizado uma vez e reaproveitado nas três versões. */
@@ -15,4 +16,7 @@ export const PLANOS: Record<string, { cena: Cena; dur: number; modelos: NomeVeic
   juntos: { cena: juntos, dur: 7.4, modelos: ["bike", "moto", "carro", "caminhao"] },
   capa: { cena: capa, dur: 1 / 60, modelos: ["bike", "moto", "carro", "caminhao"] },
   rodas: { cena: rodas, dur: 4.8, modelos: ["bike", "moto", "carro", "caminhao"] },
+  // anúncio do Daniel (src/daniel)
+  abre: { cena: abre, dur: 2.4, modelos: ["moto", "carro", "caminhao"] },
+  vitrine: { cena: vitrine, dur: 4.2, modelos: ["bike", "moto", "carro", "caminhao"] },
 };

@@ -599,6 +599,30 @@ export class Estudio {
     this.passar(this.mTela.final, op.destino ?? null, true);
   }
 
+  private aresta: { linhas: THREE.LineSegments[]; chao: THREE.Scene; anel: THREE.Line; preto: THREE.MeshBasicMaterial } | null = null;
+  /** A mesma cena em malha: arestas do modelo, vistas pela mesma câmera do quadro final. */
+  malha(cena: Cena, t: number, op: { w: number; h: number }) {
+    const e = cena(t + OBTURADOR / 2), { gl, cam } = this;
+    if (!this.aresta) {
+      const traco = (cor: number, op: number) => new THREE.LineBasicMaterial({ color: cor, transparent: true, opacity: op, depthWrite: false, blending: THREE.AdditiveBlending });
+      const forte = traco(0xd9c0ff, 1), fraco = traco(0x8b4dff, 0.6), linhas: THREE.LineSegments[] = [];
+      for (const m of this.modelos.values()) for (const g of [m.espelho]) {
+        const malhas: THREE.Mesh[] = []; g.traverse((o) => { if ((o as THREE.Mesh).isMesh) malhas.push(o as THREE.Mesh); });
+        for (const x of malhas) for (const [geo, mat] of [[new THREE.EdgesGeometry(x.geometry, 32), forte], [new THREE.WireframeGeometry(x.geometry), fraco]] as const) { const l = new THREE.LineSegments(geo, mat); l.layers.set(1); l.frustumCulled = false; x.add(l); linhas.push(l); }
+      }
+      const chao = new THREE.Scene(), grade = new THREE.GridHelper(60, 60, 0x7c3aed, 0x7c3aed); (grade.material as THREE.LineBasicMaterial).copy(traco(0x8b4dff, 0.85)); chao.add(grade);
+      const anel = new THREE.Line(new THREE.BufferGeometry(), traco(0xe3ccff, 1)); anel.frustumCulled = false; chao.add(anel);
+      this.aresta = { linhas, chao, anel, preto: new THREE.MeshBasicMaterial({ color: 0x06030c, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: 1.5, polygonOffsetUnits: 2 }) };
+    }
+    const a = this.aresta;
+    this.aplicarVeiculos(e, 1); this.mirar(e.camera, op.w, op.h);
+    if (e.linha) a.anel.geometry.setAttribute("position", new THREE.Float32BufferAttribute([0, 0.012, 0.024, 0.036, 0.048].flatMap((y) => e.linha!.pontos.flatMap((p) => [p[0], y, p[2]])), 3));
+    gl.setRenderTarget(null); gl.setClearColor(0x050308, 1); gl.clear(true, true, false);
+    gl.render(a.chao, cam);
+    this.cEspelho.overrideMaterial = a.preto; cam.layers.set(0); gl.render(this.cEspelho, cam);
+    this.cEspelho.overrideMaterial = null; cam.layers.set(1); gl.render(this.cEspelho, cam); cam.layers.set(0);
+  }
+
   liberar() {
     Object.values(this.rt).forEach((r) => r.dispose());
     Object.values(this.mTela).forEach((m) => m.dispose());

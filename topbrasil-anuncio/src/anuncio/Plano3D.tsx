@@ -10,7 +10,7 @@ import { staticFile, useCurrentFrame, useDelayRender, useRemotionEnvironment, us
 import { PLANOS } from "../cenas";
 import { Estudio } from "../estudio/nucleo";
 
-const Quadro: React.FC<{ plano: string; amostras: number }> = ({ plano, amostras }) => {
+const Quadro: React.FC<{ plano: string; amostras: number; malha?: boolean }> = ({ plano, amostras, malha }) => {
   const gl = useThree((s) => s.gl), quadro = useCurrentFrame(), { fps } = useVideoConfig();
   const estudio = useMemo(() => new Estudio(gl), [gl]);
   const { delayRender, continueRender, cancelRender } = useDelayRender();
@@ -20,7 +20,7 @@ const Quadro: React.FC<{ plano: string; amostras: number }> = ({ plano, amostras
     Promise.all(PLANOS[plano].modelos.map((m) => estudio.carregar(m, staticFile(`modelos/${m}.glb`)))).then(() => setPronto(true), cancelRender);
     return () => estudio.liberar();
   }, [estudio, plano, cancelRender]);
-  const desenhar = () => estudio.quadro(PLANOS[plano].cena, quadro / fps, { w: gl.domElement.width, h: gl.domElement.height, amostras });
+  const desenhar = () => malha ? estudio.malha(PLANOS[plano].cena, quadro / fps, { w: gl.domElement.width, h: gl.domElement.height }) : estudio.quadro(PLANOS[plano].cena, quadro / fps, { w: gl.domElement.width, h: gl.domElement.height, amostras });
   // prioridade 1: o R3F entrega o controle do render
   useFrame(() => { if (pronto) desenhar(); }, 1);
   useEffect(() => {
@@ -32,11 +32,11 @@ const Quadro: React.FC<{ plano: string; amostras: number }> = ({ plano, amostras
   return null;
 };
 
-export const Plano3D: React.FC<{ plano: string; amostras?: number; escala?: number }> = ({ plano, amostras }) => {
+export const Plano3D: React.FC<{ plano: string; amostras?: number; escala?: number; malha?: boolean }> = ({ plano, amostras, malha }) => {
   const { width, height } = useVideoConfig(), { isRendering } = useRemotionEnvironment();
   return (
     <ThreeCanvas width={width} height={height} linear flat dpr={1} gl={{ antialias: false, alpha: false, preserveDrawingBuffer: true, powerPreference: "high-performance" }} style={{ background: "#000" }}>
-      <Quadro plano={plano} amostras={amostras ?? (isRendering ? 10 : 3)} />
+      <Quadro plano={plano} malha={malha} amostras={amostras ?? (isRendering ? 10 : 3)} />
     </ThreeCanvas>
   );
 };
