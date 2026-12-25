@@ -8,6 +8,19 @@ Canal de histórias curtas de ficção em animação 2D vertical. **Independente
 - Etiqueta amarela torta com sombra roxa para rótulos. Pouco texto fora da legenda.
 - Proibido: emoji no lugar de personagem, imagem parada com zoom, fotorrealismo, 3D, copiar quadros ou voz de outro criador.
 
+## Regra permanente: áudio-assinatura
+Pedido do dono do projeto em 25/12/2026. Vale para **todos os vídeos** feitos daqui em diante (EP01 a EP04 são anteriores) e prevalece sobre as decisões de trilha dos episódios antigos.
+1. O arquivo é `assets/audio/assinatura.m4a`, item fixo de produção como personagens e cenários. Nunca gere um vídeo sem ele.
+2. A velocidade acompanha o tema: rápida, caótica ou comédia acelerada 1,15x a 1,35x; história normal 0,95x a 1,1x; mistério, suspense ou drama 0,8x a 0,95x. Ajuste o tom junto se precisar, para não soar robótico nem distorcido, e mantenha a qualidade.
+3. Presente do início ao fim ou nos trechos que fizerem sentido, sem cobrir a narração: abaixa quando há fala e sobe nos momentos sem fala.
+4. Sincronize cortes e animações com as batidas e os momentos fortes sempre que possível.
+5. Na entrega, diga em uma linha a velocidade usada e o porquê.
+6. **Se o arquivo não estiver no projeto, pare e peça.** Nunca substitua por som parecido.
+
+Ficha do áudio: 60,0 s, AAC 44,1 kHz estéreo, −14,1 LUFS. Cerca de 96 BPM (batida a cada 0,64 s; primeira em ~0,67 s). Mais calmo até ~21 s, sobe aos poucos e fica forte de ~30 s ao fim. É cantado em inglês, então a voz da música disputa com a narração: abaixe mais do que uma trilha instrumental. Em vídeo com mais de 60 s ÷ velocidade, repita na batida ou escolha trechos. Ao mudar a velocidade, divida os tempos das batidas por ela.
+
+O arquivo está no `.gitignore` porque é música de terceiros e o repositório é público. Só o envie ao GitHub se o dono do projeto autorizar.
+
 ## Regras de direção (skill em `scripts/SKILL-diretor.md`)
 1. Plano escrito antes do código (`episodes/EPxx/roteiro/plano_de_direcao.md`): movimento, luz, câmera e som por plano.
 2. Nada linear em gesto. Use `E.back`, `E.outExpo`, `mola`, `eco`. Antecipe todo gesto grande.
