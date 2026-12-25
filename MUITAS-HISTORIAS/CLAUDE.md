@@ -35,6 +35,7 @@ Canal de histórias curtas de ficção em animação 2D vertical. **Independente
 - Mão erguida com o cotovelo cruzando o rosto: use `cotE`/`cotD` negativo.
 - `brilhoOlhos` é exclusivo de quem está usando poder (Gravitus).
 - Nunca rode dois scripts que empacotam (`render.mjs`, `quadros.mjs`) no mesmo instante com o cache vazio: o webpack disputa o arquivo.
+- Irmãos com a mesma `key` deixam o desenho antigo por baixo no render contínuo, e isso **não aparece** nas folhas de `quadros.mjs`. Rode `npm run chaves -- EPxx` antes do render final e confira quadros tirados do MP4.
 - Vídeo de 60 quadros reais. Não interpole de 30.
 
 ## Decisões do EP01

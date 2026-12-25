@@ -18,7 +18,8 @@
     "render:ep03": "npm run audio:ep03 && node scripts/render.mjs --comp EP03 --crf 22 --audio assets/audio/EP03_mix.wav --saida videos-finalizados/EP03_Vida_Secreta_do_Orelha_FINAL.mp4",
     "capa:ep03": "node scripts/quadros.mjs EP03-Capa 0 .tmp/capa 1 png && cp .tmp/capa/EP03-Capa-000.png videos-finalizados/EP03_Vida_Secreta_do_Orelha_Capa.png",
     "varrer": "node scripts/varrer.mjs",
-    "validar": "scripts/validar.sh"
+    "validar": "scripts/validar.sh",
+    "chaves": "node scripts/chaves.mjs"
   },
   "dependencies": {
     "@remotion/bundler": "^4.0.551",

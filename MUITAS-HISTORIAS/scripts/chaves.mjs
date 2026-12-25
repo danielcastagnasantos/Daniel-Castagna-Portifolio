@@ -1,0 +1,12 @@
+// Acusa irmãos com a mesma `key`: no render contínuo o React deixa o desenho antigo por baixo (não aparece em quadro solto).
+// uso: node scripts/chaves.mjs [EP01] [passo em quadros=6]
+import { build } from 'esbuild'; import path from 'node:path'; import fs from 'node:fs';
+const EP = process.argv[2] ?? 'EP01', passo = +(process.argv[3] ?? 6); fs.mkdirSync('.tmp', { recursive: true });
+fs.writeFileSync('.tmp/jsxrt.mjs', `import * as J from 'react/jsx-runtime'; export const Fragment = J.Fragment; export const achados = (globalThis.__ach ??= new Map());
+const nome = (t) => typeof t === 'string' ? t : t?.displayName || t?.name || 'Fragment';
+const ver = (arr, pai) => { const v = new Set(); for (const c of arr) { if (Array.isArray(c)) { ver(c, pai); continue; } const k = c?.key; if (k == null) continue; if (v.has(k)) { const m = '<' + nome(pai) + '> key=' + k + ' em <' + nome(c.type) + '>'; if (!achados.has(m)) achados.set(m, { t: globalThis.__T, dono: new Error().stack.split('\\n').slice(4, 6).map((s) => s.trim().split(' ')[1]).join(' < ') }); } v.add(k); } };
+export const jsx = (t, p, k) => { if (Array.isArray(p?.children)) ver(p.children, t); return J.jsx(t, p, k); }; export const jsxs = (t, p, k) => { ver(p.children, t); return J.jsxs(t, p, k); };`);
+fs.writeFileSync(`.tmp/c${EP}.tsx`, `import React from 'react'; import {renderToStaticMarkup as r} from 'react-dom/server'; import {LinhaDoTempo} from '../src/transitions/LinhaDoTempo'; import {PLANOS,DURACAO} from '../src/episodes/${EP}/planos'; export const q=(T:number)=>r(<LinhaDoTempo planos={PLANOS} T={T}/>); export {DURACAO};`);
+await build({ entryPoints: [`.tmp/c${EP}.tsx`], bundle: true, platform: 'node', format: 'esm', outfile: `.tmp/c${EP}.mjs`, external: ['react', 'react-dom', 'react-dom/server', 'remotion', 'react/jsx-runtime'], jsx: 'automatic', logLevel: 'error', plugins: [{ name: 'jsx', setup(b) { b.onResolve({ filter: /^react\/jsx-runtime$/ }, (a) => a.importer.endsWith('jsxrt.mjs') ? { path: a.path, external: true } : { path: path.resolve('.tmp/jsxrt.mjs') }); } }] });
+const m = await import(path.resolve(`.tmp/c${EP}.mjs`)); for (let f = 0; f < m.DURACAO * 60; f += passo) { globalThis.__T = f / 60; m.q(f / 60); }
+const a = globalThis.__ach ?? new Map(); console.log(`${EP}: ${a.size} chaves repetidas`); for (const [k, v] of a) console.log(' ', v.t.toFixed(2), k, '|', v.dono); process.exit(a.size ? 1 : 0);

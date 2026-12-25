@@ -69,10 +69,10 @@ const Cabeca: React.FC<{ q: PropsOrelha; e: ExprO; parte: 'corpo' | 'objetos'; v
   const olho = (lado: -1 | 1) => {
     const ab0 = lado > 0 && e.abreD !== undefined ? e.abreD : e.abre; const ab = ab0 * pis;
     const cx = lado * 52 + ex + (v > 0 ? (lado > 0 ? 6 * v : 8 * v) : 0), cy = -26; const rx = 40 * (v * lado > 0 ? 1 - Math.abs(v) * 0.14 : 1), ry = Math.max(0.1, 45 * ab);
-    if (ab < 0.16) return <path key={lado} d={`M${cx - 34} ${cy + 6} q34 ${ab0 < 0.1 ? -30 : 22} 68 0`} fill="none" {...S} strokeWidth={9} />;
+    if (ab < 0.16) return <path key={`f${lado}`} d={`M${cx - 34} ${cy + 6} q34 ${ab0 < 0.1 ? -30 : 22} 68 0`} fill="none" {...S} strokeWidth={9} />;
     const px = cx + ol[0] * 17, py = cy + ol[1] * 16 * Math.min(1, ab), rp = 27 * Math.min(1.36, e.pup);
     return (
-      <g key={lado}>
+      <g key={`o${lado}`}>
         <clipPath id={`${id}${lado + 1}`}><ellipse cx={cx} cy={cy} rx={rx} ry={ry} /></clipPath>
         <ellipse cx={cx} cy={cy} rx={rx} ry={ry} fill="#fff" />
         <g clipPath={`url(#${id}${lado + 1})`}>
@@ -85,7 +85,7 @@ const Cabeca: React.FC<{ q: PropsOrelha; e: ExprO; parte: 'corpo' | 'objetos'; v
       </g>
     );
   };
-  const sob = (lado: -1 | 1) => { const [h, a] = lado < 0 ? e.sE : e.sD; const cx = lado * 52 + ex; return <path key={lado} d="M-26 0 Q0 -13 26 0" fill="none" stroke={C3} strokeWidth={15} strokeLinecap="round" transform={`translate(${cx} ${-86 - h}) rotate(${-lado * a})`} />; };
+  const sob = (lado: -1 | 1) => { const [h, a] = lado < 0 ? e.sE : e.sD; const cx = lado * 52 + ex; return <path key={`s${lado}`} d="M-26 0 Q0 -13 26 0" fill="none" stroke={C3} strokeWidth={15} strokeLinecap="round" transform={`translate(${cx} ${-86 - h}) rotate(${-lado * a})`} />; };
   const ling = clamp(e.lingua ?? 0, 0, 1.2);
   const lingua = (yy: number, w = 24) => ling > 0.05 && <g transform={`translate(${mx + 2} ${my + yy}) rotate(${osc(t, 2.2, 4)})`}><path d={`M${-w} 0 L${-w} ${46 * ling} a${w} ${w} 0 0 0 ${w * 2} 0 L${w} 0 Z`} fill={COR.lingua} {...S} strokeWidth={6} /><path d={`M0 4 L0 ${44 * ling}`} stroke="#C94A52" strokeWidth={5} strokeLinecap="round" /></g>;
   const fech = `M${mx} ${my - 14} L${mx} ${my} M${mx - 34} ${my - 2} Q${mx - 16} ${my + 20} ${mx} ${my} Q${mx + 16} ${my + 20} ${mx + 34} ${my - 2}`;
