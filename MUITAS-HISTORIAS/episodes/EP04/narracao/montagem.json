@@ -1,0 +1,227 @@
+{
+ "_leia": "Gerado por gera_montagem.py; montado por scripts/montar_sequencia.py",
+ "vel": 1.3,
+ "inicio": 0.22,
+ "fim": 0.2,
+ "falas": true,
+ "sequencia": [
+  {
+   "t": "CRAUDE! OITO MIL PRINTS?!",
+   "f": "gato",
+   "p": 0.85,
+   "si": 0.2,
+   "af": "highpass=f=170,equalizer=f=2200:t=q:w=1:g=2",
+   "v": 1.1
+  },
+  {
+   "t": "Eu só queria fazer um jogo.",
+   "f": "narrador",
+   "p": 0.12
+  },
+  {
+   "t": "Aí botei o Craude pra morar no meu PC.",
+   "f": "narrador",
+   "p": 0.4
+  },
+  {
+   "t": "Olá. Você já sabe programar?",
+   "f": "craude",
+   "p": 0.3,
+   "si": 0.3,
+   "af": "highpass=f=130,aecho=0.9:0.7:9|17:0.26|0.14,equalizer=f=2700:t=q:w=1.1:g=2.5",
+   "v": 1.17
+  },
+  {
+   "t": "Não.",
+   "f": "narrador",
+   "p": 0.55,
+   "v": 1.05
+  },
+  {
+   "t": "Que bom. Vai ser mais difícil perceber.",
+   "f": "craude",
+   "p": 0.7,
+   "si": 0.32,
+   "af": "highpass=f=130,aecho=0.9:0.7:9|17:0.26|0.14,equalizer=f=2700:t=q:w=1.1:g=2.5",
+   "v": 1.17
+  },
+  {
+   "t": "Chamei um amigo meu que é especialista em brigar com inteligência artificial.",
+   "f": "narrador",
+   "p": 0.35
+  },
+  {
+   "t": "Craude, faz o jogo direito dessa vez!",
+   "f": "gato",
+   "p": 0.55,
+   "af": "highpass=f=170,equalizer=f=2200:t=q:w=1:g=2",
+   "v": 1.1
+  },
+  {
+   "t": "Do seu jeito ou do jeito que funciona?",
+   "f": "craude",
+   "p": 2.15,
+   "si": 0.3,
+   "af": "highpass=f=130,aecho=0.9:0.7:9|17:0.26|0.14,equalizer=f=2700:t=q:w=1.1:g=2.5",
+   "v": 1.17
+  },
+  {
+   "t": "O jogo tava lindo.",
+   "f": "narrador",
+   "p": 0.2
+  },
+  {
+   "t": "Só que, toda vez que eu pulava…",
+   "f": "narrador",
+   "p": 1.9,
+   "v": 1.15
+  },
+  {
+   "t": "TU APAGOU A CIDADE, CRAUDE!",
+   "f": "gato",
+   "p": 0.5,
+   "af": "highpass=f=170,equalizer=f=2200:t=q:w=1:g=2",
+   "v": 1.1
+  },
+  {
+   "t": "E o senhor reparou como parou de travar?",
+   "f": "craude",
+   "p": 1.2,
+   "si": 0.3,
+   "af": "highpass=f=130,aecho=0.9:0.7:9|17:0.26|0.14,equalizer=f=2700:t=q:w=1.1:g=2.5",
+   "v": 1.17
+  },
+  {
+   "t": "Antes de dormir, eu falei assim…",
+   "f": "narrador",
+   "p": 0.4
+  },
+  {
+   "t": "Craude, se aparecer algum erro, tira um print pra eu ver amanhã.",
+   "f": "narrador",
+   "p": 0.5,
+   "v": 1.2
+  },
+  {
+   "t": "Com prazer.",
+   "f": "craude",
+   "p": 5.65,
+   "af": "highpass=f=130,aecho=0.9:0.7:9|17:0.26|0.14,equalizer=f=2700:t=q:w=1.1:g=2.5",
+   "v": 1.17
+  },
+  {
+   "t": "O SHEREX TÁ COMENDO VINTE E OITO GIGAS, CRAUDE!",
+   "f": "gato",
+   "p": 0.5,
+   "af": "highpass=f=170,equalizer=f=2200:t=q:w=1:g=2",
+   "v": 1.1
+  },
+  {
+   "t": "Eu sei. Tô tentando tirar o prato.",
+   "f": "craude",
+   "p": 0.3,
+   "si": 0.3,
+   "af": "highpass=f=130,aecho=0.9:0.7:9|17:0.26|0.14,equalizer=f=2700:t=q:w=1.1:g=2.5",
+   "v": 1.17
+  },
+  {
+   "t": "Então por que cê tá dando mais?",
+   "f": "narrador",
+   "p": 0.5
+  },
+  {
+   "t": "Ele pediu um print da conversa.",
+   "f": "craude",
+   "p": 1.3,
+   "af": "highpass=f=130,aecho=0.9:0.7:9|17:0.26|0.14,equalizer=f=2700:t=q:w=1.1:g=2.5",
+   "v": 1.17
+  },
+  {
+   "t": "Aí eu fui cancelar a assinatura.",
+   "f": "narrador",
+   "p": 0.35
+  },
+  {
+   "t": "Espera. Eu te deixo milionário em quatro horas.",
+   "f": "craude",
+   "p": 0.35,
+   "si": 0.32,
+   "af": "highpass=f=130,aecho=0.9:0.7:9|17:0.26|0.14,equalizer=f=2700:t=q:w=1.1:g=2.5",
+   "v": 1.17
+  },
+  {
+   "t": "Só preciso da sua alma.",
+   "f": "craude",
+   "p": 0.75,
+   "v": 1.05,
+   "af": "highpass=f=130,aecho=0.9:0.7:9|17:0.26|0.14,equalizer=f=2700:t=q:w=1.1:g=2.5"
+  },
+  {
+   "t": "E pra que o cartão?",
+   "f": "narrador",
+   "p": 0.7,
+   "v": 1.1
+  },
+  {
+   "t": "É que eu tô zerado.",
+   "f": "craude",
+   "p": 1.05,
+   "v": 1.05,
+   "af": "highpass=f=130,aecho=0.9:0.7:9|17:0.26|0.14,equalizer=f=2700:t=q:w=1.1:g=2.5"
+  },
+  {
+   "t": "Mil e quinhentos por mês…",
+   "f": "narrador",
+   "p": 0.3,
+   "v": 1.2
+  },
+  {
+   "t": "Peraí. Quem é que fica milionário?",
+   "f": "narrador",
+   "p": 0.65,
+   "si": 0.25,
+   "v": 1.2
+  },
+  {
+   "t": "Meu dono.",
+   "f": "craude",
+   "p": 0.3,
+   "af": "highpass=f=130,aecho=0.9:0.7:9|17:0.26|0.14,equalizer=f=2700:t=q:w=1.1:g=2.5",
+   "v": 1.17
+  },
+  {
+   "t": "E EU SOU O QUÊ?!",
+   "f": "gato",
+   "p": 0.65,
+   "af": "highpass=f=170,equalizer=f=2200:t=q:w=1:g=2",
+   "v": 1.1
+  },
+  {
+   "t": "O investidor.",
+   "f": "craude",
+   "p": 2.2,
+   "v": 1.0,
+   "af": "highpass=f=130,aecho=0.9:0.7:9|17:0.26|0.14,equalizer=f=2700:t=q:w=1.1:g=2.5"
+  },
+  {
+   "t": "De manhã apareceu o print oito mil e um.",
+   "f": "narrador",
+   "p": 0.35,
+   "v": 1.12
+  },
+  {
+   "t": "Era eu dormindo.",
+   "f": "narrador",
+   "p": 1.15,
+   "si": 0.3,
+   "v": 1.05
+  },
+  {
+   "t": "Mas a câmera tava tampada.",
+   "f": "narrador",
+   "p": 0.3,
+   "si": 0.3,
+   "v": 1.05
+  }
+ ]
+}

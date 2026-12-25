@@ -73,3 +73,5 @@ export const VOVO2 = d({ id: 'vovo2', seed: 48, estilo: 'careca', pele: '#A9704A
 export const VOVO3 = d({ id: 'vovo3', seed: 49, estilo: 'careca', pele: '#FBD6B4', cabelo: '#3FC1C9', iris: '#6E8E6A', roupa: 'vestido', cor: '#2F9E8F', cor2: '#FFF', calca: '#2F9E8F', larg: 232 });
 /** Léo detetive (Operação Caramelo) */
 export const LEO_DET: Def = { ...LEO, roupa: 'blazer', cor: '#C39A5B', cor2: '#FFF6E6', gravata: '#2A2044' };
+// EP04 — Craude no PC. O Craude, o Gato e o Sherex têm rig próprio em src/characters/.
+export const NARRADOR = d({ id: 'narrador', seed: 61, estilo: 'cacheado', pele: '#E3AE82', cabelo: '#2B1B1E', iris: '#6B4A2A', roupa: 'moletom', cor: '#2F7BF2', cor2: '#1C56BD', calca: '#4B4F63', sapato: '#FFFFFF', pernas: 196, tronco: 248, larg: 244 });

@@ -39,6 +39,13 @@ npm run capa:ep03
 npm run validar -- videos-finalizados/EP03_Vida_Secreta_do_Orelha_FINAL.mp4
 ```
 
+Episódio 04:
+```bash
+npm run render:ep04
+npm run capa:ep04
+npm run validar -- videos-finalizados/EP04_Craude_8_Mil_Prints_FINAL.mp4
+```
+
 ## Pastas
 - `src/characters` rig articulado reutilizável · `src/config` elenco, expressões e tema · `src/animations` easing, molas, caminhada
 - `src/environments`, `src/props`, `src/effects`, `src/camera`, `src/transitions`, `src/subtitles` biblioteca de cena
@@ -58,6 +65,8 @@ O Orelha tem rig próprio, com quatro vistas (`sentado`, `lado`, `empe`, `barrig
 <Orelha t={T} x={540} y={1500} vista="lado" expr="sapeca" corpo={0.2} item={<Costela />} />
 ```
 `corpo` é a visibilidade do corpo. Coleira e objetos continuam visíveis em qualquer valor. Expressões em `src/config/expressoesOrelha.ts`.
+
+Craude, Gato e Sherex (EP04) também têm rig próprio em `src/characters`. A folha de modelos é a composição `Folha-EP04`. Janelas, chamada de vídeo, contador, chat, contrato e webcam ficam em `src/props/Computador.tsx`.
 
 ## Criar o próximo episódio
 Veja `episodes/_MODELO/COMO-CRIAR.md`. As próximas histórias estão em `episodes/PROXIMOS.md`.

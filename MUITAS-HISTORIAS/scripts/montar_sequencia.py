@@ -79,6 +79,11 @@ for q in C.get('coros',[]):
 sf.write(f'{D}/m.wav',o,R)
 subprocess.run(['ffmpeg','-v','error','-y','-i',f'{D}/m.wav','-af','highpass=f=75,acompressor=threshold=-20dB:ratio=3:attack=6:release=120:makeup=3,equalizer=f=3200:t=q:w=1.2:g=2,loudnorm=I=-15:TP=-1.5:LRA=9','-ac','1','-ar',str(R),f'{N}/{EP}_Narracao_seca.wav'],check=True)
 for p,q in zip(pal,pal[1:]): p['b']=min(p['b'],max(q['a'],p['a']+.05))
+if C.get('falas'):  # falas separadas: uma por arquivo, já com o tratamento de cada personagem
+    F=f'{N}/falas'; os.makedirs(F,exist_ok=True)
+    for q,((t,s),c) in enumerate(zip(clips,C['sequencia'])):
+        ff_=s*.89/max(np.abs(s).max(),1e-9); e=np.where(np.abs(ff_)>.004)[0]; sf.write(f'{D}/f.wav',ff_[:e[-1]+2400],R)
+        subprocess.run(['ffmpeg','-v','error','-y','-i',f'{D}/f.wav','-b:a','192k',f"{F}/{q+1:02d}_{c['f']}_{t:05.2f}s.mp3"],check=True)
 json.dump(pal,open(f'src/episodes/{EP}/palavras.json','w'),ensure_ascii=False,indent=0)
 y,_=sf.read(f'{N}/{EP}_Narracao_seca.wav'); h=R//60; n=len(y)//h; r=np.array([np.sqrt((y[max(0,i*h-h//2):i*h+h*3//2]**2).mean()) for i in range(n)]); r=np.clip(r/np.percentile(r,96),0,1)**.8
 json.dump([round(float(x),2) for x in r],open(f'src/episodes/{EP}/envelope.json','w'))

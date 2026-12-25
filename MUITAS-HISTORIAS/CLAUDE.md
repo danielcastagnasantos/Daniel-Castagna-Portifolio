@@ -63,5 +63,16 @@ Canal de histórias curtas de ficção em animação 2D vertical. **Independente
 - **Mixagem**: `som.json` aceita `voz_fx` (`eco` e `grave`), somados por cima da voz original para não perder clareza.
 - **Pós-créditos**: preto de ~1 s e uma cena curta sem fala, com corte seco no fim.
 
+## Decisões do EP04
+- **Independente**: não usa Léo, Orelha nem o condomínio. Narrador próprio (`NARRADOR`, moletom azul, mora sozinho). Craude, Gato e Sherex têm rig em `src/characters/`. Paródia fictícia: não imitar pessoa real, nem marca ou interface existente.
+- **Comédia**: o Gato grita, o Craude responde com meio segundo de "processando" (`pensa`) e educação crescente, e o Sherex aparece no fundo e maior a cada cena antes de virar assunto.
+- **Mapa do quarto** (`src/environments/Quarto.tsx`): vista A = guarda-roupa à esquerda, mesa à direita; vista B = da tela para o narrador, guarda-roupa no alto à direita; print 8.001 = de cima do guarda-roupa, cabeceira à direita, luar pela esquerda.
+- **Fita da webcam**: uma peça só (`Webcam`), igual em todos os planos. Nunca dar destaque antes do final.
+- **Janelas em cascata**: no máximo 16 desenhadas, recicladas por `key`; quem conta até 8.000 é o `Contador`.
+- **O jogo** é desenhado a 12 quadros por segundo de propósito até o pouso. O resto do vídeo é 60.
+- **A pata do Gato não ergue um dedo sozinho**: parece gesto ofensivo.
+- **Vozes** (ElevenLabs, nenhuma clonada): narrador = "Micael"; Gato = "Zel"; Craude = "Pedro", com filtro sintético leve.
+- **Trilha original**: `ep04_craude`, `ep04_banquete` e `ep04_contrato`. Depois do clique final não há som.
+
 ## Segurança
 Chaves de API nunca entram no repositório. Nada é publicado automaticamente em rede social.
