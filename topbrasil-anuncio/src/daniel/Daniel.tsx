@@ -39,9 +39,9 @@ export const DanielCapa: React.FC = () => (
       <Img src={staticFile("placas/malha-p/0066.png")} style={{ position: "absolute", width: 1080, filter: "blur(9px) brightness(1.7)", mixBlendMode: "screen", opacity: 0.8 }} />
     </AbsoluteFill>
     <AbsoluteFill style={{ clipPath: `polygon(${COSTURA(-3)[0]}, ${COSTURA(3)[0]}, ${COSTURA(3)[1]}, ${COSTURA(-3)[1]})`, background: "#EFE4FF" }} />
-    <AbsoluteFill style={{ background: "linear-gradient(180deg, #050505 0%, rgba(5,5,5,.94) 28%, rgba(5,5,5,0) 40%, rgba(5,5,5,0) 74%, rgba(5,5,5,.96) 84%)" }} />
+    <AbsoluteFill style={{ background: "linear-gradient(180deg, #050505 0%, rgba(5,5,5,.94) 28%, rgba(5,5,5,0) 40%, rgba(5,5,5,0) 74%, rgba(5,5,5,.97) 81%)" }} />
     <div style={{ ...txt, position: "absolute", left: 0, right: 0, top: 220, textAlign: "center", fontSize: 128 }}>Nenhum desses<br />veículos foi<br /><span style={{ color: LILAS }}>filmado.</span></div>
-    <div style={{ ...txt, position: "absolute", left: 0, right: 0, top: 1500, textAlign: "center", fontSize: 58, fontWeight: 500, letterSpacing: "-0.035em" }}>Vídeos de anúncio para a sua marca</div>
-    <div style={{ position: "absolute", left: 0, right: 0, top: 1584, display: "flex", justifyContent: "center", alignItems: "center", gap: 22 }}><WhatsApp tam={82} /><span style={{ ...txt, fontSize: 92, letterSpacing: "-0.05em" }}>{CONTATO.whatsapp}</span></div>
+    <div style={{ ...txt, position: "absolute", left: 0, right: 0, top: 1566, textAlign: "center", fontSize: 58, fontWeight: 500, letterSpacing: "-0.035em" }}>Vídeos de anúncio para a sua marca</div>
+    <div style={{ position: "absolute", left: 0, right: 0, top: 1650, display: "flex", justifyContent: "center", alignItems: "center", gap: 22 }}><WhatsApp tam={82} /><span style={{ ...txt, fontSize: 92, letterSpacing: "-0.05em" }}>{CONTATO.whatsapp}</span></div>
   </AbsoluteFill>
 );
