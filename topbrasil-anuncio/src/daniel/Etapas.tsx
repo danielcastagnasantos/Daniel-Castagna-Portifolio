@@ -25,7 +25,7 @@ export const Etapas: React.FC = () => {
   return (
     <AbsoluteFill style={{ background: "radial-gradient(90% 50% at 50% 55%, #150A2B, #050505 100%)", overflow: "hidden" }}>
       {junta < 1 && faixas.map((x, i) => {
-        const k = passo(t, x.em - 0.08, x.em + 0.55, assenta), y = 268 + i * 312, luz = pulso(t, x.em + 0.05, 0.08, 0.35);
+        const k = passo(t, x.em - 0.08, x.em + 0.55, assenta), y = 338 + i * 312, luz = pulso(t, x.em + 0.05, 0.08, 0.35);
         if (t < x.em - 0.1) return null;
         return (
           <div key={x.nome} style={{ position: "absolute", left: X, top: mix(y, 900, junta), width: W, opacity: 1 - passo(junta, 0.45, 1), transform: `scale(${mix(1, 0.8, junta)})` }}>
@@ -35,12 +35,12 @@ export const Etapas: React.FC = () => {
         );
       })}
       {/* agulha de reprodução */}
-      <div style={{ position: "absolute", left: agulha - 2.5, top: 236, width: 5, height: 1240, borderRadius: 3, background: "#fff", boxShadow: "0 0 26px rgba(185,138,255,.95)", opacity: passo(t, 0.05, 0.25) * (1 - passo(junta, 0, 0.35)) }}><div style={{ position: "absolute", left: -13, top: -14, width: 31, height: 31, borderRadius: "50%", background: "#fff" }} /></div>
-      <Frase tam={118} y={262} linhas={[[{ s: "Você recebe", t: v(4, 0) }], [{ s: "pronto pra postar.", t: v(4, 2), cor: LILAS }]]} />
+      <div style={{ position: "absolute", left: agulha - 2.5, top: 306, width: 5, height: 1240, borderRadius: 3, background: "#fff", boxShadow: "0 0 26px rgba(185,138,255,.95)", opacity: passo(t, 0.05, 0.25) * (1 - passo(junta, 0, 0.35)) }}><div style={{ position: "absolute", left: -13, top: -14, width: 31, height: 31, borderRadius: "50%", background: "#fff" }} /></div>
+      <Frase tam={118} y={330} linhas={[[{ s: "Você recebe", t: v(4, 0) }], [{ s: "pronto pra postar.", t: v(4, 2), cor: LILAS }]]} />
       {t > fecha && pecas.map(([src, nome, icone], i) => {
         const de = fecha + 0.12 + i * 0.09, k = passo(t, de, de + 0.75, assenta), w = 300, meio = i === 1;
         return (
-          <div key={nome} style={{ position: "absolute", left: 72 + i * 318, top: meio ? 640 : 690, width: w, opacity: passo(t, de, de + 0.16), transform: `translateY(${(1 - k) * 380}px) rotate(${(i - 1) * mix(9, 0, k)}deg)` }}>
+          <div key={nome} style={{ position: "absolute", left: 72 + i * 318, top: meio ? 740 : 790, width: w, opacity: passo(t, de, de + 0.16), transform: `translateY(${(1 - k) * 380}px) rotate(${(i - 1) * mix(9, 0, k)}deg)` }}>
             <div style={{ width: w, height: 533, borderRadius: 34, overflow: "hidden", position: "relative", boxShadow: "0 40px 90px rgba(0,0,0,.6), 0 0 0 3px rgba(255,255,255,.14)" }}><Img src={staticFile(src)} style={{ width: "100%" }} /></div>
             <div style={{ ...txt, marginTop: 28, display: "flex", gap: 13, justifyContent: "center", alignItems: "center", fontSize: 46, fontWeight: 600, letterSpacing: "-0.035em", opacity: passo(t, f + i * 0.08, f + 0.2 + i * 0.08) }}>{icone && <svg width={42} height={42} viewBox="0 0 24 24"><path d={icone} fill="#fff" /></svg>}{nome}</div>
           </div>

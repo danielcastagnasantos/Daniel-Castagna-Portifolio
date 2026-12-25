@@ -7,6 +7,7 @@
  * microinclinação do piso (brilho acetinado). Nada disso é filtro aplicado
  * depois: é o mesmo princípio de uma câmera real.
  */
+import { CENTRO } from "../cenas/juntos";
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
@@ -610,7 +611,12 @@ export class Estudio {
         const malhas: THREE.Mesh[] = []; g.traverse((o) => { if ((o as THREE.Mesh).isMesh) malhas.push(o as THREE.Mesh); });
         for (const x of malhas) for (const [geo, mat] of [[new THREE.EdgesGeometry(x.geometry, 32), forte], [new THREE.WireframeGeometry(x.geometry), fraco]] as const) { const l = new THREE.LineSegments(geo, mat); l.layers.set(1); l.frustumCulled = false; x.add(l); linhas.push(l); }
       }
-      const chao = new THREE.Scene(), grade = new THREE.GridHelper(60, 60, 0x7c3aed, 0x7c3aed); (grade.material as THREE.LineBasicMaterial).copy(traco(0x8b4dff, 0.85)); chao.add(grade);
+      // grade em trechos curtos, só em volta dos veículos e sumindo com a distância
+      const chao = new THREE.Scene(), pos: number[] = [], cor: number[] = [], [cx, cz] = CENTRO, R = 9, base = new THREE.Color(0x8b4dff);
+      const ponto = (x: number, z: number) => { const f = Math.max(0, 1 - Math.hypot(x, z) / R) ** 0.8; pos.push(cx + x, 0, cz + z); cor.push(base.r * f, base.g * f, base.b * f); };
+      for (let i = -R; i <= R; i++) for (let j = -R; j < R; j += 0.5) { if (Math.hypot(i, j) >= R && Math.hypot(i, j + 0.5) >= R) continue; ponto(i, j); ponto(i, j + 0.5); ponto(j, i); ponto(j + 0.5, i); }
+      const gg = new THREE.BufferGeometry(); gg.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); gg.setAttribute("color", new THREE.Float32BufferAttribute(cor, 3));
+      const mg = traco(0xffffff, 1); mg.vertexColors = true; const grade = new THREE.LineSegments(gg, mg); grade.frustumCulled = false; chao.add(grade);
       const anel = new THREE.Line(new THREE.BufferGeometry(), traco(0xe3ccff, 1)); anel.frustumCulled = false; chao.add(anel);
       this.aresta = { linhas, chao, anel, preto: new THREE.MeshBasicMaterial({ color: 0x06030c, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: 1.5, polygonOffsetUnits: 2 }) };
     }
