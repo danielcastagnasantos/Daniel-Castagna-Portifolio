@@ -40,7 +40,7 @@ export const Mao: C = ({ T }) => {
         {[[180, BIA], [380, CAIO], [720, NINA], [910, TOM]].map(([x, d], i) => { const b = ramp(u, g + 0.18 + i * 0.05, g + 0.34 + i * 0.05, 'out'); const D = d as Def; return <Personagem key={i} d={D} t={T} x={x as number} y={1560 + (i % 2) * 60 - b * 60 * ramp(u, 1.7, 2.1, 'in')} s={0.6} expr={[[0, 'medo'], [32.3, 'desespero']]} olhar={[(540 - (x as number)) / 500, -0.8]} p={{ inclina: b * (i < 2 ? -10 : 10), maoE: [mix(-60, -170, b), mix(90, 0, b)], maoD: [mix(60, 170, b), mix(90, 0, b)], formaE: 'aberta', formaD: 'aberta' }} />; })}
       </Camada>
       <Tinta cor="#E9CCFF" o={u > g ? 0.75 * Math.exp(-14 * (u - g)) : 0} />
-      <Onomatopeia txt="VUOOOM!" x={540} y={1240} t={u} t0={g + 0.06} dur={0.62} tam={168} cor="#E3B8FF" />
+      <Onomatopeia txt="VUOOOM!" x={540} y={1050} t={u} t0={g + 0.06} dur={0.62} tam={136} cor="#E3B8FF" />
       <Vinheta o={0.5} cor={NOITE} />
     </Palco>
   );

@@ -12,7 +12,7 @@ npm run studio                                         # editar vendo ao vivo
 
 ## Renderizar o episódio de novo
 ```bash
-python3 scripts/mixar.py EP01 && node scripts/render.mjs
+npm run render        # = python3 scripts/mixar.py EP01 && node scripts/render.mjs
 ```
 Sai em `videos-finalizados/EP01_Superpoderes_FINAL.mp4`. Outras saídas:
 ```bash
@@ -20,6 +20,8 @@ node scripts/render.mjs --ate 8 --saida episodes/EP01/previews/EP01_Preview.mp4 
 node scripts/quadros.mjs EP01-Capa 0 capas 1 png                                  # capa
 scripts/folha.sh 1,2,3,4 revisao.jpg 4                                            # folha de contato
 python3 scripts/legendas_srt.py EP01                                              # .srt
+npm run varrer    # procura erros e quadros idênticos em todo o episódio
+npm run validar   # mede formato, 60 fps reais, volume e silêncio do vídeo final
 ```
 
 ## Pastas

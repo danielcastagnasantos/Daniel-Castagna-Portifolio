@@ -5,7 +5,14 @@
   "description": "Muitas Histórias — sistema reutilizável de episódios em cartoon 2D vetorial (Remotion)",
   "scripts": {
     "studio": "remotion studio src/index.ts",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "audio": "python3 scripts/mixar.py EP01",
+    "legendas": "python3 scripts/legendas_srt.py EP01",
+    "render": "npm run audio && node scripts/render.mjs",
+    "previa": "node scripts/render.mjs --ate 8 --saida episodes/EP01/previews/previa.mp4",
+    "capa": "node scripts/quadros.mjs EP01-Capa 0 capas 1 png",
+    "varrer": "node scripts/varrer.mjs",
+    "validar": "scripts/validar.sh"
   },
   "dependencies": {
     "@remotion/bundler": "^4.0.551",
@@ -18,6 +25,7 @@
   "devDependencies": {
     "@types/node": "^22.20.8",
     "@types/react": "^19.3.4",
-    "typescript": "^5.9.3"
+    "typescript": "^5.9.3",
+    "esbuild": "^0.28.1"
   }
 }
