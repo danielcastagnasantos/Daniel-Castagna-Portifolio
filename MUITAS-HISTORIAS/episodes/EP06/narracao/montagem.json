@@ -10,11 +10,20 @@
  ],
  "sequencia": [
   {
-   "t": "Essa semana, eu já morri onze vezes.",
-   "f": "narrador",
-   "p": 0.62,
-   "si": 0.1,
-   "v": 1.3
+   "t": "Essa semana, eu já morri",
+   "f": "narrador_onze",
+   "p": 0.12,
+   "si": 0.08,
+   "v": 1.4,
+   "ate": 1.8
+  },
+  {
+   "t": "onze vezes.",
+   "f": "narrador_onze",
+   "p": 0.4,
+   "v": 1.25,
+   "junta": true,
+   "ate": 3.6
   },
   {
    "t": "E hoje é terça.",

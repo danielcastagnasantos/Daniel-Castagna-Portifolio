@@ -14,6 +14,8 @@ Medido em `videos-finalizados/EP06_Nao_Consegue_Morrer_FINAL.mp4`.
 
 **Áudio-assinatura.** 1,25x na comédia; 0,85x na chegada da Morte, no "Ih…", em "Se eu ganho… você fica" e na confissão (67 a 80 s). O tom não foi alterado. Silêncio de propósito em "A minha VÓ?!" e depois de "BATI!".
 
-**Clareza da fala.** Transcrição automática do arquivo final: 167 de 172 palavras iguais ao roteiro; as diferenças são grafias ("onze" → "11", "vó" → "avó") e duas falas rápidas ("Encosta", "Tenta por"), que têm legenda.
+**Clareza da fala.** Transcrição automática do arquivo final: 157 de 172 palavras iguais ao roteiro; as diferenças são grafias ("onze" → "11", "vó" → "avó") e duas falas rápidas ("Encosta", "Tenta por"), que têm legenda.
 
 **Revisão visual.** Folhas de contato antes do render e um quadro por segundo do arquivo final. 57 quadros do MP4 comparados com os mesmos quadros desenhados do zero: no pior caso, 0,24% dos pixels mudam de forma visível. Chaves repetidas: 0. A avaliação foi feita por quadros, medições e transcrição, não assistindo em tempo real.
+
+**Corrigido depois da entrega.** O dono do projeto ouviu "quinze" em "eu já morri onze vezes", embora a voz dissesse "onze". Um efeito "pop" soava colado antes da vogal e a tomada começava com um estalo, o que parecia um "qu". A frase foi regravada com um respiro antes de "onze" e o efeito saiu. A transcrição automática não tinha acusado o problema. Só os primeiros 4,35 s de imagem foram refeitos; do quadro 261 em diante o vídeo é idêntico ao anterior.
