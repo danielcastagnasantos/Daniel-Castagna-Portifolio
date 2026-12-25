@@ -34,6 +34,10 @@ export interface PropsOrelha {
   oculos?: number; // 0 = nos olhos, >0 = levantado (px); undefined = sem óculos
   coroa?: boolean; capa?: number; capaCor?: string;
   semPisca?: boolean; sombra?: boolean; coleiraSolta?: number; mastiga?: number; /** abertura da boca 0..1 quando fala */ fala?: number; tremor?: number; luz?: { cor: string; o: number };
+  /** chapéu, touca, óculos de natação: espaço da cabeça, nunca some */
+  acess?: React.ReactNode;
+  /** gravata, roupão: presa à coleira (0,0 = medalha), nunca some */
+  pescoco?: React.ReactNode;
 }
 const misturaO = (a: ExprO, b: ExprO, u: number): ExprO => {
   const m = (p: number | undefined, q: number | undefined, d = 0) => mix(p ?? d, q ?? d, u);
@@ -57,6 +61,7 @@ const Cabeca: React.FC<{ q: PropsOrelha; e: ExprO; parte: 'corpo' | 'objetos'; v
     <g>
       {q.oculos !== undefined && <g transform={`translate(${ex} ${-24 - q.oculos}) rotate(${-q.oculos * 0.05})`}><path d="M-112 -8 L112 -8" {...S} strokeWidth={13} /><path d="M-104 -26 L-6 -26 C-2 22 -18 40 -56 40 C-96 40 -108 14 -104 -26 Z M104 -26 L6 -26 C2 22 18 40 56 40 C96 40 108 14 104 -26 Z" fill="#1B1630" {...S} strokeWidth={8} /><path d="M-88 -12 L-60 22 M-70 -14 L-48 12 M24 -12 L52 22 M42 -14 L64 12" stroke="#fff" strokeOpacity={0.5} strokeWidth={8} strokeLinecap="round" /></g>}
       {q.coroa && <g transform={`translate(${ex * 0.4 + 8} -112) rotate(${6 + osc(t, 0.8, 3)})`}><path d="M-78 0 L-92 -92 L-44 -46 L0 -118 L44 -46 L92 -92 L78 0 Q0 22 -78 0 Z" fill={COR.amareloForte} {...S} strokeWidth={8} /><path d="M-72 -14 Q0 8 72 -14" fill="none" stroke="#E0A020" strokeWidth={9} />{[[-92, -96], [0, -122], [92, -96]].map(([a, b], i) => <circle key={i} cx={a} cy={b} r={13} fill={i === 1 ? COR.vermelho : COR.ciano} {...S} strokeWidth={6} />)}<path d="M-14 -34 q14 -24 28 0 q-6 20 -14 24 q-8 -4 -14 -24 Z" fill={COR.vermelho} {...S} strokeWidth={5} /></g>}
+      {q.acess && <g transform={`translate(${ex * 0.6} 0)`}>{q.acess}</g>}
       {q.item && <g transform={`translate(${mx * 1.1} ${my + 74})`}>{q.item}</g>}
     </g>
   );
@@ -119,16 +124,19 @@ const Cabeca: React.FC<{ q: PropsOrelha; e: ExprO; parte: 'corpo' | 'objetos'; v
 };
 const Tubo: React.FC<{ a: P2; b: P2; c: P2; w: number; cor: string }> = ({ a, b, c, w, cor }) => { const p = `M${a[0]} ${a[1]} Q${c[0]} ${c[1]} ${b[0]} ${b[1]}`; return <g fill="none" strokeLinecap="round"><path d={p} stroke={COR.linha} strokeWidth={w + 14} /><path d={p} stroke={cor} strokeWidth={w} /></g>; };
 const Patinha: React.FC<{ x: number; y: number; r?: number; s?: number }> = ({ x, y, r = 0, s = 1 }) => <g transform={`translate(${x} ${y}) rotate(${r}) scale(${s})`}><path d="M-34 0 C-38 -30 -16 -38 4 -38 C28 -38 44 -24 42 0 C40 10 -30 10 -34 0 Z" fill={C2} {...S} strokeWidth={6} /><path d="M6 -10 L6 2 M22 -10 L22 1" {...S} strokeWidth={5} /></g>;
-const Coleira: React.FC<{ t: number; w?: number; visivel: number; bal?: number }> = ({ t, w = 78, visivel, bal = 0 }) => (
+const Coleira: React.FC<{ t: number; w?: number; visivel: number; bal?: number; extra?: React.ReactNode }> = ({ t, w = 78, visivel, bal = 0, extra }) => (
   <g>
     {visivel < 0.95 && <path d={`M${-w} -6 C${-w} -34 ${w} -34 ${w} -6`} fill="none" stroke={COR.linha} strokeWidth={34} opacity={1 - visivel} strokeLinecap="round" />}
     {visivel < 0.95 && <path d={`M${-w} -6 C${-w} -34 ${w} -34 ${w} -6`} fill="none" stroke="#9E1F2C" strokeWidth={22} opacity={1 - visivel} strokeLinecap="round" />}
     <path d={`M${-w} -4 C${-w * 0.8} 34 ${w * 0.8} 34 ${w} -4`} fill="none" stroke={COR.linha} strokeWidth={38} strokeLinecap="round" />
     <path d={`M${-w} -4 C${-w * 0.8} 34 ${w * 0.8} 34 ${w} -4`} fill="none" stroke="#E5364A" strokeWidth={24} strokeLinecap="round" />
     {[-0.6, 0.6].map((k) => <circle key={k} cx={k * w} cy={16} r={6} fill={COR.amarelo} />)}
-    <g transform={`translate(0 40) rotate(${osc(t, 2.6, 9) + bal})`}><circle cy={22} r={27} fill={COR.amareloForte} {...S} /><text y={34} textAnchor="middle" fontFamily="Poppins" fontWeight={900} fontSize={34} fill="#B8741A">O</text><path d="M-14 8 q8 -10 18 -8" stroke="#fff" strokeWidth={6} fill="none" strokeLinecap="round" /></g>
+    {extra && <g transform={`translate(0 34) rotate(${bal})`}>{extra}</g>}
+    {!extra && <g transform={`translate(0 40) rotate(${osc(t, 2.6, 9) + bal})`}><circle cy={22} r={27} fill={COR.amareloForte} {...S} /><text y={34} textAnchor="middle" fontFamily="Poppins" fontWeight={900} fontSize={34} fill="#B8741A">O</text><path d="M-14 8 q8 -10 18 -8" stroke="#fff" strokeWidth={6} fill="none" strokeLinecap="round" /></g>}
   </g>
 );
+/** Só a cabeça (para montagens como o Orelha musculoso). */
+export const CabecaOrelha: React.FC<PropsOrelha> = (q) => { const e = resolve(q.expr ?? 'neutro', q.t); const tr = `translate(${q.x ?? 0} ${q.y ?? 0}) rotate(${(q.cabRot ?? 0) + ruido(q.t * 0.6, 33) * 2}) scale(${q.s ?? 1})`; return <g transform={tr}><g opacity={q.corpo ?? 1}><Cabeca q={q} e={e} parte="corpo" vira={q.vira ?? 0} /></g><Cabeca q={q} e={e} parte="objetos" vira={q.vira ?? 0} /></g>; };
 
 export const Orelha: React.FC<PropsOrelha> = (q) => {
   const { t, x = 0, y = 0, s = 1, rot = 0, flip, vista = 'sentado', corpo = 1, pulo = 0, sombra = true, tremor = 0, barriga = 0 } = q;
@@ -168,7 +176,7 @@ export const Orelha: React.FC<PropsOrelha> = (q) => {
           {perna(-118, p[1], C1, true)}{perna(118, p[3], C1, false)}
         </g>
         <g transform={`translate(0 ${bob}) rotate(${pitch} 0 -140)`}>
-          <g transform={`translate(134 ${-178 - cs}) rotate(6) scale(.92)`}><Coleira t={t} w={78} visivel={corpo} bal={anda ? -g * 30 : 0} /></g>
+          <g transform={`translate(134 ${-178 - cs}) rotate(6) scale(.92)`}><Coleira t={t} w={78} visivel={corpo} extra={q.pescoco} bal={anda ? -g * 30 : 0} /></g>
           {cab(158, -270 - g * 6, g * 4, 0.94, q.vira ?? 0.82)}
         </g>
       </>
@@ -189,7 +197,7 @@ export const Orelha: React.FC<PropsOrelha> = (q) => {
           <Tubo a={[-R * 0.72, -R * 0.9]} b={[-R * 0.36, -R * 1.02 + resp * 6]} c={[-R * 0.7, -R * 1.2]} w={38} cor={C1} /><Patinha x={-R * 0.3} y={-R * 0.96 + resp * 6} r={6} s={0.86} />
           <Tubo a={[R * 0.84, -R * 0.6]} b={[R * 1.26 + bal, -R * 0.92]} c={[R * 1.14, -R * 0.56]} w={42} cor={C1} /><Patinha x={R * 1.3 + bal} y={-R * 0.98} r={-50} s={0.95} />
         </g>
-        <g transform={`translate(${-R * 1.0} -96) rotate(-34) scale(.95)`}><Coleira t={t} w={80} visivel={corpo} /></g>
+        <g transform={`translate(${-R * 1.0} -96) rotate(-34) scale(.95)`}><Coleira t={t} w={80} visivel={corpo} extra={q.pescoco} /></g>
         {cab(-R * 1.36, -138, -20, 0.98, q.vira ?? 0.1)}
       </>
     );
@@ -206,7 +214,7 @@ export const Orelha: React.FC<PropsOrelha> = (q) => {
           <g transform={`translate(0 -60) scale(${sx * w} ${sq}) translate(0 60)`}><path d="M-84 -90 C-100 -180 -70 -286 0 -286 C70 -286 100 -180 84 -90 C78 -46 -78 -46 -84 -90 Z" fill={C1} {...S} /><path d="M-52 -92 C-64 -170 -40 -262 0 -262 C40 -262 64 -170 52 -92 C44 -60 -44 -60 -52 -92 Z" fill={C2} /></g>
         </g>
         {cab(0, -372 - (sq - 1) * 160, 0, 0.98, q.vira ?? 0)}
-        <g transform={`translate(0 ${-276 - (sq - 1) * 110 - cs}) scale(.86)`}><Coleira t={t} w={76} visivel={corpo} /></g>
+        <g transform={`translate(0 ${-276 - (sq - 1) * 110 - cs}) scale(.86)`}><Coleira t={t} w={76} visivel={corpo} extra={q.pescoco} /></g>
         <g opacity={corpo}>
           <Tubo a={[-66, -246]} b={mE} c={[(-66 + mE[0]) / 2 - 46, (-246 + mE[1]) / 2 + 14]} w={38} cor={C1} /><Patinha x={mE[0]} y={mE[1] + 14} s={0.84} />
           <Tubo a={[66, -246]} b={mD} c={[(66 + mD[0]) / 2 + 46, (-246 + mD[1]) / 2 + 14]} w={38} cor={C1} /><g transform={`translate(${mD[0]} ${mD[1] + 14}) scale(-1 1)`}><Patinha x={0} y={0} s={0.84} /></g>
@@ -229,9 +237,9 @@ export const Orelha: React.FC<PropsOrelha> = (q) => {
           {pD[1] > -60 && pata(1, pD)}
         </g>
         {/* com objeto na boca, a coleira passa para trás da cabeça */}
-        {q.item && <g transform={`translate(0 ${-246 * sq - cs}) scale(.95)`}><Coleira t={t} w={80} visivel={corpo} /></g>}
+        {q.item && <g transform={`translate(0 ${-246 * sq - cs}) scale(.95)`}><Coleira t={t} w={80} visivel={corpo} extra={q.pescoco} /></g>}
         {cab(0, -346 * sq, 0, 1, q.vira ?? 0)}
-        {!q.item && <g transform={`translate(0 ${-246 * sq - cs}) scale(.95)`}><Coleira t={t} w={80} visivel={corpo} /></g>}
+        {!q.item && <g transform={`translate(0 ${-246 * sq - cs}) scale(.95)`}><Coleira t={t} w={80} visivel={corpo} extra={q.pescoco} /></g>}
         {pD[1] <= -60 && <g opacity={corpo}>{pata(1, pD)}</g>}
         {q.itemPata && <g transform={`translate(${42 + pD[0]} ${-30 + pD[1]})`}>{q.itemPata}</g>}
       </>

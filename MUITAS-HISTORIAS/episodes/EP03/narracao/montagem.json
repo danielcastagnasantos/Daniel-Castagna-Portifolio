@@ -1,0 +1,461 @@
+{
+ "_leia": "Gerado por gera_montagem.py; montado por scripts/montar_sequencia.py",
+ "vel": 1.35,
+ "fim": 0.2,
+ "sequencia": [
+  {
+   "t": "Eu descobri que meu cachorro tinha outras cinco famílias.",
+   "f": "leo1",
+   "p": 0.14
+  },
+  {
+   "t": "E sabe como eu descobri?",
+   "f": "leo1",
+   "p": 0.22
+  },
+  {
+   "t": "Eu fui convidado pro aniversário dele.",
+   "f": "leo1",
+   "p": 0.36
+  },
+  {
+   "t": "COMO CONVIDADO.",
+   "f": "leo1",
+   "p": 0.55,
+   "v": 1.12,
+   "g": 2
+  },
+  {
+   "t": "Tudo começou quando minha vizinha, dona Márcia, me chamou pra uma festinha.",
+   "f": "leo1",
+   "p": 0.12
+  },
+  {
+   "t": "Era aniversário do cachorro dela.",
+   "f": "leo1",
+   "p": 0.2
+  },
+  {
+   "t": "Um tal de Roberto.",
+   "f": "leo1",
+   "p": 0.28
+  },
+  {
+   "t": "Quando eu cheguei, tinha balão, bolo, decoração, lembrancinha…",
+   "f": "leo1",
+   "p": 0.16,
+   "v": 1.42
+  },
+  {
+   "t": "E sentado na cadeira principal…",
+   "f": "leo1",
+   "p": 0.34
+  },
+  {
+   "t": "Tava o Orelha.",
+   "f": "leo1",
+   "p": 0.5,
+   "v": 1.1
+  },
+  {
+   "t": "DE GRAVATA.",
+   "f": "leo1",
+   "p": 0.42,
+   "v": 1.05,
+   "graves": -9
+  },
+  {
+   "t": "Eu olhei pra ele.",
+   "f": "leo1",
+   "p": 0.34
+  },
+  {
+   "t": "Ele olhou pra mim.",
+   "f": "leo1",
+   "p": 0.55
+  },
+  {
+   "t": "E aquele filho da mãe simplesmente fingiu que não me conhecia.",
+   "f": "leo1",
+   "p": 0.22
+  },
+  {
+   "t": "“Que deselegante.”",
+   "f": "edna",
+   "p": 0.2,
+   "v": 1.2
+  },
+  {
+   "t": "Eu falei: “ORELHA?”",
+   "f": "leo1",
+   "p": 0.3
+  },
+  {
+   "t": "Ele virou a cara.",
+   "f": "leo1",
+   "p": 0.24
+  },
+  {
+   "t": "A dona Márcia falou:",
+   "f": "leo1",
+   "p": 0.08
+  },
+  {
+   "t": "“Roberto, dá a patinha pro moço.”",
+   "f": "marcia",
+   "p": 0.3,
+   "v": 1.2
+  },
+  {
+   "t": "E ELE DEU.",
+   "f": "leo1",
+   "p": 0.2,
+   "v": 1.02
+  },
+  {
+   "t": "PRO MOÇO, CARA.",
+   "f": "leo1",
+   "p": 0.18,
+   "v": 1.05
+  },
+  {
+   "t": "Eu criei esse cachorro desde pequeno!",
+   "f": "leo1",
+   "p": 0.26
+  },
+  {
+   "t": "Na mesma hora, mandei uma foto dele no grupo do condomínio.",
+   "f": "leo1",
+   "p": 0.12
+  },
+  {
+   "t": "“Alguém conhece esse cachorro?”",
+   "f": "leo1",
+   "p": 0.3
+  },
+  {
+   "t": "Em menos de dez segundos, cinco pessoas começaram a digitar.",
+   "f": "leo1",
+   "p": 0.18
+  },
+  {
+   "t": "“Mãe… eu tô com medo.”",
+   "f": "leo_enfase",
+   "p": 0.3,
+   "v": 1.25,
+   "g": 3
+  },
+  {
+   "t": "Uma falou:",
+   "f": "leo1",
+   "p": 0.06
+  },
+  {
+   "t": "“Esse é o meu Thor.”",
+   "f": "bianca",
+   "p": 0.12,
+   "v": 1.15
+  },
+  {
+   "t": "Outra:",
+   "f": "leo1",
+   "p": 0.05
+  },
+  {
+   "t": "“Meu Deus, o Paçoca!”",
+   "f": "bianca",
+   "p": 0.18,
+   "v": 1.2,
+   "pitch": 1.2
+  },
+  {
+   "t": "Um senhor de 74 anos respondeu:",
+   "f": "leo1",
+   "p": 0.1
+  },
+  {
+   "t": "“Esse aí é o Alexandre.",
+   "f": "joaquim",
+   "p": 0.08,
+   "v": 1.2
+  },
+  {
+   "t": "Ele mora comigo desde 2022.”",
+   "f": "joaquim",
+   "p": 0.36,
+   "v": 1.22
+  },
+  {
+   "t": "ALEXANDRE?",
+   "f": "leo1",
+   "p": 0.55,
+   "v": 1.0,
+   "af": "aecho=0.9:0.8:170|340|510:0.5|0.3|0.16"
+  },
+  {
+   "t": "QUEM COLOCA ALEXANDRE NUM CACHORRO?",
+   "f": "leo1",
+   "p": 0.4,
+   "v": 1.2
+  },
+  {
+   "t": "Resolvi investigar.",
+   "f": "leo2",
+   "p": 0.34,
+   "v": 1.15
+  },
+  {
+   "t": "Descobri que ele tomava café da manhã na casa da dona Márcia.",
+   "f": "leo2",
+   "p": 0.12
+  },
+  {
+   "t": "Almoçava na casa do seu Joaquim.",
+   "f": "leo2",
+   "p": 0.12
+  },
+  {
+   "t": "Fazia acompanhamento nutricional com uma veterinária.",
+   "f": "leo2",
+   "p": 0.2
+  },
+  {
+   "t": "E toda quarta-feira…",
+   "f": "leo2",
+   "p": 0.34,
+   "v": 1.2
+  },
+  {
+   "t": "Fazia",
+   "f": "leo2",
+   "p": 0.12,
+   "v": 1.1
+  },
+  {
+   "t": "HIDROGINÁSTICA.",
+   "f": "leo_enfase",
+   "p": 0.75,
+   "v": 1.08,
+   "junta": true
+  },
+  {
+   "t": "Enquanto isso, eu tava parcelando a ração dele em quatro vezes.",
+   "f": "leo2",
+   "p": 0.5,
+   "v": 1.24
+  },
+  {
+   "t": "Quando minha mãe chegou, pedi pra ela usar o poder de ler pensamentos.",
+   "f": "leo2",
+   "p": 0.12
+  },
+  {
+   "t": "Ela colocou a mão na cabeça dele.",
+   "f": "leo2",
+   "p": 0.2
+  },
+  {
+   "t": "Ficou em silêncio.",
+   "f": "leo2",
+   "p": 0.42
+  },
+  {
+   "t": "Olhou pra mim e falou:",
+   "f": "leo2",
+   "p": 0.1
+  },
+  {
+   "t": "“Filho… ele tá preocupado.”",
+   "f": "mae",
+   "p": 0.2,
+   "v": 1.2
+  },
+  {
+   "t": "“Com o quê, mãe?”",
+   "f": "leo2",
+   "p": 0.3
+  },
+  {
+   "t": "“Porque já são quatro e meia…”",
+   "f": "mae",
+   "p": 0.36,
+   "v": 1.2
+  },
+  {
+   "t": "“E às cinco ele tem outro aniversário.”",
+   "f": "mae",
+   "p": 0.42,
+   "v": 1.22
+  },
+  {
+   "t": "Naquele momento, o Orelha ficou invisível e saiu correndo.",
+   "f": "leo2",
+   "p": 0.12
+  },
+  {
+   "t": "Eu fui atrás dele.",
+   "f": "leo2",
+   "p": 0.12
+  },
+  {
+   "t": "Atravessei duas ruas.",
+   "f": "leo2",
+   "p": 0.12
+  },
+  {
+   "t": "Subi uma escada.",
+   "f": "leo2",
+   "p": 0.12
+  },
+  {
+   "t": "Abri a porta de uma casa.",
+   "f": "leo2",
+   "p": 0.2
+  },
+  {
+   "t": "E encontrei uma festa inteira gritando:",
+   "f": "leo2",
+   "p": 0.12
+  },
+  {
+   "t": "“PARABÉNS, ALEXANDRE!”",
+   "f": "joaquim",
+   "p": 0.7,
+   "v": 1.1
+  },
+  {
+   "t": "Mas o pior ainda tava por vir.",
+   "f": "leo2",
+   "p": 0.24
+  },
+  {
+   "t": "Quando cheguei em casa, encontrei um bilhete em cima da mesa.",
+   "f": "leo2",
+   "p": 0.25
+  },
+  {
+   "t": "“Fui morar com o seu Joaquim.",
+   "f": "orelha",
+   "p": 0.1,
+   "v": 1.25,
+   "pitch": 1.26,
+   "af": "aecho=0.8:0.7:60|110:0.3|0.18"
+  },
+  {
+   "t": "Ele tem ar-condicionado.”",
+   "f": "orelha",
+   "p": 0.35,
+   "v": 1.22,
+   "pitch": 1.26,
+   "af": "aecho=0.8:0.7:60|110:0.3|0.18"
+  },
+  {
+   "t": "“É verdade esse bilete.”",
+   "f": "orelha",
+   "p": 0.4,
+   "v": 1.05,
+   "pitch": 1.26,
+   "af": "aecho=0.8:0.7:60|110:0.3|0.18"
+  },
+  {
+   "t": "Assinado…",
+   "f": "leo2",
+   "p": 0.5,
+   "v": 1.0
+  },
+  {
+   "t": "Orelha.",
+   "f": "leo2",
+   "p": 0.5,
+   "v": 1.0
+  }
+ ],
+ "coros": [
+  {
+   "linha": 56,
+   "dur": 1.75,
+   "vozes": [
+    [
+     "marcia",
+     4.75,
+     6.64,
+     1,
+     0.02,
+     -3
+    ],
+    [
+     "marcia",
+     4.75,
+     6.64,
+     0.94,
+     0.09,
+     -7
+    ],
+    [
+     "edna",
+     5.9,
+     7.76,
+     1,
+     0.05,
+     -3
+    ],
+    [
+     "edna",
+     5.9,
+     7.76,
+     1.1,
+     0.01,
+     -7
+    ],
+    [
+     "bianca",
+     6.84,
+     8.64,
+     1.12,
+     0,
+     -3
+    ],
+    [
+     "bianca",
+     6.84,
+     8.64,
+     0.9,
+     0.07,
+     -7
+    ],
+    [
+     "mae",
+     10.1,
+     11.84,
+     0.93,
+     0.04,
+     -3
+    ],
+    [
+     "mae",
+     10.1,
+     11.84,
+     1.15,
+     0.1,
+     -7
+    ],
+    [
+     "orelha",
+     9.0,
+     10.96,
+     1.1,
+     0.06,
+     -3
+    ],
+    [
+     "orelha",
+     9.0,
+     10.96,
+     0.88,
+     0.03,
+     -7
+    ]
+   ]
+  }
+ ]
+}

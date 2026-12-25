@@ -32,13 +32,15 @@ export const Cozinha: React.FC = memo(() => (
 export const Lustre: React.FC<{ t: number; x?: number; y?: number }> = ({ t, x = 540, y = 220 }) => <g transform={`translate(${x} -400) rotate(${osc(t, 0.25, 1.4)})`}><path d={`M0 0 L0 ${y + 400}`} {...S} strokeWidth={9} /><path d={`M-110 ${y + 480} C-100 ${y + 400} 100 ${y + 400} 110 ${y + 480} Z`} fill="#F0483E" {...S} /><ellipse cx={0} cy={y + 484} rx={46} ry={20} fill="#FFF1A8" /></g>;
 
 /** Quintal com varal e casinha. Chão em y=1240. */
-export const Quintal: React.FC<{ t: number; nome?: string }> = ({ t, nome = 'PIPOCO' }) => (
+export const Quintal: React.FC<{ t: number; nome?: string; varal?: boolean }> = ({ t, nome = 'PIPOCO', varal = true }) => (
   <g>
     <rect x={-700} y={700} width={2500} height={560} fill="#C97F4A" />
     {Array.from({ length: 23 }, (_, i) => <path key={i} d={`M${-700 + i * 112} 1250 L${-700 + i * 112} 720 L${-648 + i * 112} 672 L${-596 + i * 112} 720 L${-596 + i * 112} 1250 Z`} fill={i % 3 ? '#DB935B' : '#D0864F'} {...S} strokeWidth={6} />)}
     <rect x={-700} y={800} width={2500} height={34} fill="#B5683F" {...S} strokeWidth={5} /><rect x={-700} y={1090} width={2500} height={34} fill="#B5683F" {...S} strokeWidth={5} />
+    {varal && <g>
     <path d={`M-200 430 Q500 ${560 + osc(t, 0.3, 8)} 1300 420`} fill="none" {...S} strokeWidth={6} />
     {[[60, '#7FC8F2', 0], [300, '#FFC42E', 1], [560, '#EE6C8A', 0], [800, '#4FBF67', 2]].map(([x, c, k], i) => { const yy = 430 + Math.sin(((+x + 200) / 1500) * Math.PI) * 62; const w = osc(t, 0.45, 5, i * 0.21); return <g key={i} transform={`translate(${x} ${yy}) rotate(${w})`}>{k === 2 ? <path d="M-40 0 L40 0 L54 180 L14 180 L0 70 L-14 180 L-54 180 Z" fill={c as string} {...S} /> : k === 1 ? <path d="M-60 0 L60 0 L112 60 L78 96 L60 80 L60 190 L-60 190 L-60 80 L-78 96 L-112 60 Z" fill={c as string} {...S} /> : <path d={`M-90 0 L90 0 L96 160 q-48 ${20 + w * 3} -96 0 q-48 ${-20 - w * 3} -96 0 Z`} fill={c as string} {...S} />}<path d="M-46 -14 L-46 16 M46 -14 L46 16" stroke={COR.amarelo} strokeWidth={12} strokeLinecap="round" /></g>; })}
+    </g>}
     <rect x={-700} y={1240} width={2500} height={1200} fill="#8ED16F" />
     <path d="M-700 1240 C-300 1210 200 1262 540 1236 C900 1212 1400 1260 1800 1236 L1800 1300 L-700 1300 Z" fill="#8ED16F" /><path d="M-700 1240 C-300 1210 200 1262 540 1236 C900 1212 1400 1260 1800 1236" fill="none" {...S} />
     <path d="M-700 1560 C-200 1500 400 1620 1000 1540 C1400 1500 1600 1560 1800 1540 L1800 2400 L-700 2400 Z" fill="#7CC25E" />

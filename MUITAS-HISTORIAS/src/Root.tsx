@@ -6,14 +6,19 @@ import { CapaEP01 } from './episodes/EP01/Capa';
 import { DURACAO } from './episodes/EP01/planos';
 import { CapaEP02 } from './episodes/EP02/Capa';
 import { EP02 } from './episodes/EP02/Episodio';
+import { CapaEP03 } from './episodes/EP03/Capa';
+import { EP03 } from './episodes/EP03/Episodio';
 import { DURACAO as DUR02 } from './episodes/EP02/planos';
+import { DURACAO as DUR03 } from './episodes/EP03/planos';
 import { FolhaElenco, FolhaExpressoes, FolhaPoses, FolhaOrelha, FolhaChurras } from './Folhas';
 export const Root: React.FC = () => (
   <>
     <Composition id="EP01" component={EP01} width={L} height={A} fps={FPS} durationInFrames={Math.round(DURACAO * FPS)} defaultProps={{ som: false, legendas: true }} />
     <Still id="EP01-Capa" component={CapaEP01} width={L} height={A} />
     <Composition id="EP02" component={EP02} width={L} height={A} fps={FPS} durationInFrames={Math.round(DUR02 * FPS)} defaultProps={{ som: false, legendas: true }} />
+    <Composition id="EP03" component={EP03} width={L} height={A} fps={FPS} durationInFrames={Math.round(DUR03 * FPS)} defaultProps={{ som: false, legendas: true }} />
     <Still id="EP02-Capa" component={CapaEP02} width={L} height={A} />
+    <Still id="EP03-Capa" component={CapaEP03} width={L} height={A} />
     <Still id="Folha-Expressoes" component={FolhaExpressoes} width={1920} height={1480} />
     <Still id="Folha-Poses" component={FolhaPoses} width={1920} height={1480} />
     <Still id="Folha-Elenco" component={FolhaElenco} width={1920} height={1480} />

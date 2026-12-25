@@ -62,6 +62,10 @@ export interface PropsPers {
   capaAlt?: number; // 1 = comprimento normal; menor quando está sentado no chão
   faixa?: string; // faixa com texto (ex.: MAIS INÚTIL)
   congelado?: boolean;
+  /** acessório no espaço da cabeça (centro do rosto = 0,0; topo ≈ -160) */
+  chapeu?: React.ReactNode;
+  /** crachá, colar ou faixa no espaço do tronco (0,0 = meio do peito) */
+  peito?: React.ReactNode;
 }
 
 export const resolveExpr = (expr: NomeExpr | LinhaExpr, t: number): Expr => {
@@ -172,6 +176,7 @@ const Roupa: React.FC<{ d: Def; H: number; ws: number; wb: number; costas: boole
         {d.id === 'voador' && <path d="M-46 -40 L46 -40 L46 -8 C46 26 20 44 0 54 C-20 44 -46 26 -46 -8 Z M-14 -20 L10 -20 L0 -2 L16 -2 L-10 32 L-4 6 L-20 6 Z" transform={`translate(${dx} ${-H * 0.52})`} fill={d.cor2} fillRule="evenodd" {...S} strokeWidth={6} />}
         {d.id === 'forte' && <path d="M-60 0 h120 M-60 -24 v48 M-42 -32 v64 M60 -24 v48 M42 -32 v64" transform={`translate(${dx} ${-H * 0.52})`} stroke={d.cor2} strokeWidth={14} strokeLinecap="round" />}
         {d.id === 'seg' && <g><rect x={dx - 122} y={-H * 0.62} width={244} height={58} rx={8} fill="#FFD93B" {...S} strokeWidth={6} /><text x={flip ? -dx : dx} transform={flip ? 'scale(-1 1)' : undefined} y={-H * 0.62 + 41} textAnchor="middle" fontFamily="Poppins" fontWeight={900} fontSize={35} fill={COR.linha}>SEGURANÇA</text></g>}
+        {d.id === 'thor' && <path d="M-60 0 h120 M-60 -24 v48 M-42 -32 v64 M60 -24 v48 M42 -32 v64" transform={`translate(${dx} ${-H * 0.5}) scale(.8)`} stroke={d.cor2} strokeWidth={14} strokeLinecap="round" />}
         {d.id === 'entregador' && <text x={dx} y={-H * 0.46} textAnchor="middle" fontFamily="Poppins" fontWeight={900} fontSize={36} fill="#fff">JÁ VAI!</text>}
         {d.id === 'bia' && <path d="M0 -34 C16 -10 38 -6 36 16 C34 40 10 42 0 30 C-10 42 -34 40 -36 16 C-38 -6 -16 -10 0 -34 Z" transform={`translate(${dx} ${-H * 0.5})`} fill={d.cor2} {...S} strokeWidth={5} />}
         {d.id === 'caio' && <><rect x={-wb * 0.98} y={-H * 0.5} width={wb * 1.96} height={34} fill="#fff" opacity={0.92} /><text x={dx} y={-H * 0.5 + 28} textAnchor="middle" fontFamily="Poppins" fontWeight={900} fontSize={30} fill={d.cor}>07</text></>}
@@ -256,6 +261,7 @@ export const Personagem: React.FC<PropsPers> = (q) => {
   const cabeca = (
     <g transform={`translate(${cx} ${cy}) rotate(${cabRot} 0 90) scale(${d.cab})`}>
       <Cabeca d={d} e={e} t={t} pisca={pis} olhar={ol} vira={vira} fala={fala} balanco={balanco} costas={costas} brilhoOlhos={brilhoOlhos} lagrima={lagrima} luz={luzRosto} />
+      {q.chapeu && <g transform={`translate(${vira * 10} 0)`}>{q.chapeu}</g>}
     </g>
   );
   const onda = (k: number) => osc(t, 0.55, 1, k) * vida;
@@ -280,6 +286,7 @@ export const Personagem: React.FC<PropsPers> = (q) => {
         {d.roupa === 'vilao' && !costas && <path d={`M${-ws * 0.86} ${-H + 24} L${-ws * 1.22} ${-H - 150} C${-ws * 0.7} ${-H - 96} ${ws * 0.7} ${-H - 96} ${ws * 1.22} ${-H - 150} L${ws * 0.86} ${-H + 24} Z`} fill="#8B3DFF" stroke={COR.linha} strokeWidth={TRACO} strokeLinejoin="round" />}
         {d.saia && <path d={`M${-wb + 6} -22 L${wb - 6} -22 L${wb + 22} 86 Q0 104 ${-wb - 22} 86 Z`} fill={d.calca} stroke={COR.linha} strokeWidth={TRACO} strokeLinejoin="round" />}
         <Roupa d={d} H={H} ws={ws} wb={wb} costas={costas} dx={vira * 22} cordao={cordao} id={id} faixa={faixa} flip={flip} />
+        {q.peito && <g transform={`translate(${vira * 22} ${-H * 0.56}) scale(${flip ? -1 : 1} 1)`}>{q.peito}</g>}
         {d.roupa === 'vilao' && !costas && <g fill="#8B3DFF" stroke={COR.linha} strokeWidth={TRACO}><path d={`M${-ws + 58} ${-H + 4} C${-ws + 10} ${-H - 40} ${-ws - 60} ${-H - 10} ${-ws - 52} ${-H + 76} C${-ws - 20} ${-H + 50} ${-ws + 20} ${-H + 44} ${-ws + 58} ${-H + 52} Z`} /><path d={`M${ws - 58} ${-H + 4} C${ws - 10} ${-H - 40} ${ws + 60} ${-H - 10} ${ws + 52} ${-H + 76} C${ws + 20} ${-H + 50} ${ws - 20} ${-H + 44} ${ws - 58} ${-H + 52} Z`} /></g>}
         {d.mochila && costas && <g><rect x={-ws * 0.72} y={-H + 34} width={ws * 1.44} height={H * 0.74} rx={36} fill={d.mochila} stroke={COR.linha} strokeWidth={TRACO} /><rect x={-ws * 0.48} y={-H * 0.52} width={ws * 0.96} height={H * 0.3} rx={18} fill={escurece(d.mochila, 0.85)} stroke={COR.linha} strokeWidth={6} /></g>}
         {!p.naFrente && !atrasE && capas(-1)}

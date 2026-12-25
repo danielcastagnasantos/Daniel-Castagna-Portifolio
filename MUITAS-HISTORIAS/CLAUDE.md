@@ -53,5 +53,14 @@ Canal de histórias curtas de ficção em animação 2D vertical. **Independente
 - **Mixagem**: `som.json` aceita `duracao`, `corte`, `musicas` (várias, com `inicio`) e `vozes` (falas fora da narração).
 - **Entrega**: CRF 22, para ficar abaixo do limite de 100 MB por arquivo do GitHub.
 
+## Decisões do EP03
+- **Vida dupla do Orelha**: Roberto (dona Márcia), Thor (Bianca, 104), Paçoca (Sofia, 201), Alexandre (seu Joaquim, 101) e Cléber (a veterinária). Os donos são personagens fixos do Condomínio Flor do Ipê. O vizinho Cláudio, 302, nunca acha quem parou na vaga dele.
+- **Memes**: sempre recriados como situação, com os nossos personagens. Nada de vídeo, foto, logotipo ou áudio de terceiros. Uma piada principal por plano, com respiro sem fala depois da palavra-chave.
+- **Acessórios do Orelha**: `acess` (cabeça) e `pescoco` (gravata) nunca somem. Na fuga, quem corre é a gravata.
+- **Personagem**: `chapeu` e `peito` são espaços para adereços. A letra do bilhete é a Gochi Hand (licença OFL em `assets/fonts`).
+- **Vozes** (ElevenLabs, nenhuma clonada): Léo e narrador = "Micael"; mãe = "Marilita"; Orelha = "Sergio Funny"; demais donos = "Edna", "Manoel Lopes", "Bianca" e "Prister".
+- **Mixagem**: `som.json` aceita `voz_fx` (`eco` e `grave`), somados por cima da voz original para não perder clareza.
+- **Pós-créditos**: preto de ~1 s e uma cena curta sem fala, com corte seco no fim.
+
 ## Segurança
 Chaves de API nunca entram no repositório. Nada é publicado automaticamente em rede social.

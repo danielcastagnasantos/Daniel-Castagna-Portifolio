@@ -8,6 +8,13 @@ db=lambda x: 10**(x/20)
 def filt(x,f,b): return sosfiltfilt(butter(2,f,b,fs=R,output='sos'),x,axis=0)
 nar,_=sf.read(f'episodes/{EP}/narracao/{EP}_Narracao_seca.wav'); v=np.zeros(N); v[:min(N,len(nar))]=nar[:N]
 v*=db(-15.2-pyln.Meter(R).integrated_loudness(v))
+# --- efeitos na voz: ['eco',a,b,atraso,repetições,ganho] · ['grave',a,b,semitons,ganho]; a voz original fica inteira por cima
+for tipo,a,b,x,y,*z in C.get('voz_fx',[]):
+    i,j=int(a*R),int(b*R); u=v[i:j].copy(); f=int(.012*R); u[:f]*=np.linspace(0,1,f); u[-f:]*=np.linspace(1,0,f)
+    if tipo=='eco':
+        for k in range(1,int(y)+1):
+            u=filt(filt(u,2600/k**.5,'low'),260,'high'); o=i+int(k*x*R); n=min(len(u),N-o); v[o:o+n]+=u[:n]*z[0]**k*1.35
+    elif tipo=='grave': g=librosa.effects.pitch_shift(u,sr=R,n_steps=x); v[i:j]+=np.tanh(g*3)/3*y
 # --- trilha: versão normal e sombria (3 semitons abaixo e filtrada)
 def trilha(M):
     m,_=librosa.load(f"assets/audio/musica/{M['arquivo']}.mp3",sr=R,mono=False); m=m.T
@@ -32,7 +39,7 @@ for i,(n,tp,vol,*r) in enumerate(C['efeitos']):
         a,sr=sf.read(f'assets/audio/sfx/{n}.wav'); a=a if a.ndim==2 else np.stack([a,a],1); assert sr==R,n; cache[n]=a
     a=cache[n]
     if vel!=1: L=int(len(a)/vel); p=np.linspace(0,len(a)-1,L); a=np.stack([np.interp(p,np.arange(len(a)),a[:,c]) for c in (0,1)],1)
-    pk=int(np.argmax(np.convolve(np.abs(a).sum(1),np.ones(240)/240,'same'))) if n not in ('panico','cidade','noite_sala','grilo','coleira','trovao','risada','coracao','churrasc','patinhas') else 0
+    pk=int(np.argmax(np.convolve(np.abs(a).sum(1),np.ones(240)/240,'same'))) if n not in ('panico','cidade','noite_sala','grilo','coleira','trovao','risada','coracao','churrasc','patinhas','festa','piscina','ar_hum','terror','digitando','toque') else 0
     if dmax: # corta mantendo o pico
         ini=max(0,pk-int(dmax*R*.85)); a=a[ini:ini+int(dmax*R)].copy(); pk-=ini; f=min(len(a)//4,int(.25*R)); a[:min(f,2400)]*=np.linspace(0,1,min(f,2400))[:,None]; a[-f:]*=np.linspace(1,0,f)[:,None]
     j=int(tp*R)-pk; k0=max(0,-j); k1=min(len(a),N-j)

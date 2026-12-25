@@ -32,6 +32,13 @@ npm run capa:ep02     # capa em videos-finalizados
 npm run validar -- videos-finalizados/EP02_Orelha_FINAL.mp4
 ```
 
+Episódio 03:
+```bash
+npm run render:ep03
+npm run capa:ep03
+npm run validar -- videos-finalizados/EP03_Vida_Secreta_do_Orelha_FINAL.mp4
+```
+
 ## Pastas
 - `src/characters` rig articulado reutilizável · `src/config` elenco, expressões e tema · `src/animations` easing, molas, caminhada
 - `src/environments`, `src/props`, `src/effects`, `src/camera`, `src/transitions`, `src/subtitles` biblioteca de cena
