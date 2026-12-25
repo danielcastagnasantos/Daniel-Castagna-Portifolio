@@ -1,0 +1,53 @@
+import { Plano } from '../../transitions/LinhaDoTempo';
+import * as B1 from './cenas/bloco1';
+import * as B2 from './cenas/bloco2';
+import * as B3 from './cenas/bloco3';
+import * as B4 from './cenas/bloco4';
+export const DURACAO = 82.75;
+/** Montagem do episódio: início de cada plano em segundos e como ele entra. */
+export const PLANOS: Plano[] = [
+  { id: 'abertura', a: 0, C: B1.Abertura },
+  { id: 'pai-voa', a: 4.25, C: B1.PaiVoa, entra: 'chicote' },
+  { id: 'mae-pizza', a: 5.5, C: B1.MaeLe, entra: 'chicote' },
+  { id: 'irmao-tempo', a: 7.6, C: B1.IrmaoTempo, entra: 'chicote' },
+  { id: 'e-eu', a: 10.1, C: B1.EEu },
+  { id: 'energia', a: 10.92, C: B1.Energia, entra: 'flash' },
+  { id: 'miojo', a: 11.85, C: B1.MiojoGlorioso, entra: 'flash' },
+  { id: 'anos', a: 13.58, C: B2.Anos, entra: 'flash' },
+  { id: 'cresce', a: 14.95, C: B2.Cresce },
+  { id: 'mais-inutil', a: 16.1, C: B2.MaisInutil },
+  { id: 'pipoco', a: 17.5, C: B2.Pipoco, entra: 'chicoteE' },
+  { id: 'olha-camera', a: 22.1, C: B2.OlhaCamera },
+  { id: 'excursao', a: 23.65, C: B2.Excursao, entra: 'chicote' },
+  { id: 'ceu-fecha', a: 26.05, C: B2.CeuFecha },
+  { id: 'desce', a: 27.8, C: B2.Desce },
+  { id: 'nome', a: 29.25, C: B2.Nome },
+  { id: 'mao', a: 30.9, C: B3.Mao },
+  { id: 'caos-carros', a: 32.95, C: B3.CaosCarros },
+  { id: 'caos-turma', a: 34.85, C: B3.CaosTurma, entra: 'chicoteE' },
+  { id: 'professores', a: 36.4, C: B3.Professores, entra: 'chicote' },
+  { id: 'levados', a: 37.85, C: B3.Levados },
+  { id: 'algo-estranho', a: 40, C: B3.AlgoEstranho },
+  { id: 'pes-no-chao', a: 42.3, C: B3.PesNoChao },
+  { id: 'passo', a: 44.4, C: B3.Passo },
+  { id: 'carro-cai', a: 45.5, C: B3.CarroCai },
+  { id: 'dois-passos', a: 46.5, C: B3.DoisPassos },
+  { id: 'volta-turma', a: 47.8, C: B3.VoltaTurma },
+  { id: 'chega-perto', a: 49.4, C: B3.ChegaPerto },
+  { id: 'perde-poder', a: 50.65, C: B3.PerdePoder },
+  { id: 'tenta-de-novo', a: 52.9, C: B3.TentaDeNovo },
+  { id: 'apavorado', a: 54.4, C: B3.Apavorado },
+  { id: 'como-assim', a: 55.9, C: B3.ComoAssim },
+  { id: 'pausa', a: 57.5, C: B4.SeiLa },
+  { id: 'sei-la', a: 59.4, C: B4.SeiLa },
+  { id: 'descobre', a: 61.8, C: B4.Descobre },
+  { id: 'diagrama', a: 64.45, C: B4.Diagrama, entra: 'flash' },
+  { id: 'noite', a: 67.85, C: B4.Noite, entra: 'chicote' },
+  { id: 'recompensa', a: 70.5, C: B4.Recompensa, entra: 'flash' },
+  { id: 'nao-foi', a: 73.65, C: B4.NaoFoi },
+  { id: 'foto', a: 75.65, C: B4.Foto },
+  { id: 'controle', a: 79.05, C: B4.ControleCai },
+  { id: 'foto-2', a: 79.95, C: B4.Foto },
+  { id: 'olhos', a: 80.3, C: B4.Olhos },
+  { id: 'preto', a: 81.3, C: B4.Preto },
+];

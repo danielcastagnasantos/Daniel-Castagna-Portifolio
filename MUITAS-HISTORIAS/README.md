@@ -1,0 +1,40 @@
+# Muitas Histórias
+
+Animações 2D verticais (1080×1920, 60 fps) feitas em Remotion + React + TypeScript + SVG, com mixagem em Python e FFmpeg.
+
+## Começar
+```bash
+cd MUITAS-HISTORIAS
+npm install
+pip install numpy scipy soundfile librosa pyloudnorm   # só para refazer o áudio
+npm run studio                                         # editar vendo ao vivo
+```
+
+## Renderizar o episódio de novo
+```bash
+python3 scripts/mixar.py EP01 && node scripts/render.mjs
+```
+Sai em `videos-finalizados/EP01_Superpoderes_FINAL.mp4`. Outras saídas:
+```bash
+node scripts/render.mjs --ate 8 --saida episodes/EP01/previews/EP01_Preview.mp4   # prévia de 8 s
+node scripts/quadros.mjs EP01-Capa 0 capas 1 png                                  # capa
+scripts/folha.sh 1,2,3,4 revisao.jpg 4                                            # folha de contato
+python3 scripts/legendas_srt.py EP01                                              # .srt
+```
+
+## Pastas
+- `src/characters` rig articulado reutilizável · `src/config` elenco, expressões e tema · `src/animations` easing, molas, caminhada
+- `src/environments`, `src/props`, `src/effects`, `src/camera`, `src/transitions`, `src/subtitles` biblioteca de cena
+- `src/episodes/EPxx` planos e cenas · `episodes/EPxx` roteiro, narração, sons e prévias
+- `assets` fontes, trilha e efeitos · `videos-finalizados`, `capas` entregas
+- `assets/characters` folhas de expressões, poses e elenco
+
+## Usar um personagem
+```tsx
+<Personagem d={LEO} t={T} x={540} y={1600} expr={[[0, 'neutro'], [1.2, 'susto']]}
+  olhar={[0.6, 0]} p={{ maoD: [200, -60], formaD: 'aponta', cabRot: 6 }} />
+```
+Personagem novo é uma linha em `src/config/personagens.ts`.
+
+## Criar o próximo episódio
+Veja `episodes/_MODELO/COMO-CRIAR.md`. As próximas histórias estão em `episodes/PROXIMOS.md`.
