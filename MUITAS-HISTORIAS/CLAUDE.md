@@ -21,6 +21,9 @@ Ficha do áudio: 60,0 s, AAC 44,1 kHz estéreo, −14,1 LUFS. Cerca de 96 BPM (b
 
 É música de terceiros. O dono do projeto autorizou guardar o arquivo no repositório em 25/12/2026.
 
+## Regra permanente: o que entregar
+Pedido do dono do projeto em 25/12/2026. Em todo vídeo, mande só três coisas: o vídeo completo **com música**, a capa e uma legenda para o post com as hashtags. Não mande versão sem música nem prévia.
+
 ## Regras de direção (skill em `scripts/SKILL-diretor.md`)
 1. Plano escrito antes do código (`episodes/EPxx/roteiro/plano_de_direcao.md`): movimento, luz, câmera e som por plano.
 2. Nada linear em gesto. Use `E.back`, `E.outExpo`, `mola`, `eco`. Antecipe todo gesto grande.
