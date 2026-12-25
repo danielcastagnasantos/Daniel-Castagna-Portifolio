@@ -1,5 +1,5 @@
 """Monta uma narração com várias vozes a partir de narracao/montagem.json ("sequencia") e já escreve palavras.json + envelope.json.
-Cada item: {t: texto da linha, f: arquivo, v: velocidade, p: pausa depois (s), g: ganho dB, af: filtro ffmpeg, junta: continua a linha anterior, graves: camada grave (dB)}.
+Cada item: {t: texto da linha, f: arquivo, v: velocidade, p: pausa depois (s), g: ganho dB, af: filtro ffmpeg, junta: continua a linha anterior, graves: camada grave (dB), bat: começa na batida (com "batida": [período, fase])}.
 O trecho é localizado pelas palavras em tempos_originais.json, aparado pela energia e sobreposto (caudas de eco não atrasam a fala seguinte).
 uso: montar_sequencia.py EP03"""
 import json,os,re,subprocess,sys,tempfile,unicodedata,numpy as np,soundfile as sf,pyloudnorm as pyln
@@ -25,10 +25,13 @@ def acha(f,toks):
             if s==alvo: pos[f]=j+1; return i,j
             if len(s)>len(alvo)+8: break
     raise SystemExit(f'não achei {toks} em {f}')
+BAT=C.get('batida')  # [período, fase]: item com "bat": 1 (ou .5) começa na batida da música mais próxima
+def batida(T,m): q=BAT[0]*m; k=-(-(T-.08-BAT[1])//q); return BAT[1]+k*q
 REF=None; T=C.get('inicio',0.0); clips=[]; pal=[]; li=-1
 for c in C['sequencia']:
     toks=c['t'].split(); 
     if not c.get('junta'): li+=1
+    if BAT and c.get('bat'): T=max(0,batida(T,c['bat']))
     y=fonte(c['f']); ws=W0[c['f']]; i,j=acha(c['f'],[t for t in toks])
     a0=max(ws[i][1]-.18,ws[i-1][2]-.02 if i else 0); b0=min(ws[j][2]+.45,ws[j+1][1]-.02 if j+1<len(ws) else 1e9,len(y)/R)
     if 'de' in c: a0=c['de']

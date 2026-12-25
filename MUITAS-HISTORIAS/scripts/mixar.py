@@ -25,12 +25,15 @@ def trilha(M):
     if K[:,2].any(): esc=np.stack([librosa.effects.pitch_shift(m[:,c],sr=R,n_steps=-3) for c in (0,1)],1)[:N]; esc=filt(esc,1500,'low')*1.5
     w=int(.02*R); g=np.convolve(g,np.ones(w)/w,'same')
     return (m*np.cos(s*np.pi/2)+esc*np.sin(s*np.pi/2))*g[:,None]*M['volume']/.17
-Ms=C.get('musicas') or [C['musica']]; partes=[trilha(M) for M in Ms]
+ASS=C.get('assinatura') # montada antes por scripts/assinatura.py
+Ms=C.get('musicas') or ([C['musica']] if 'musica' in C else []); partes=[trilha(M) for M in Ms]
 # faixas diferentes entram com o mesmo volume percebido
 if len(partes)>1: partes=[p*db(-23-pyln.Meter(R).integrated_loudness(p)) for p in partes]
-mus=sum(partes)
-mus=filt(mus,170,'high')
-mus*=db(-23.5-pyln.Meter(R).integrated_loudness(mus))
+if ASS: mus=filt(sf.read(f'assets/audio/{EP}_mix_assinatura.wav')[0][:N],60,'high')
+else:
+    mus=sum(partes)
+    mus=filt(mus,170,'high')
+    mus*=db(-23.5-pyln.Meter(R).integrated_loudness(mus))
 # --- efeitos: alinhados pelo pico
 fx=np.zeros((N,2)); cache={}; ant=[]
 for i,(n,tp,vol,*r) in enumerate(C['efeitos']):
@@ -53,7 +56,11 @@ for arq,ini,g in C.get('vozes',[]):
 v=v+extra
 # --- voz abre espaço
 env=np.abs(sosfilt(butter(1,9,'low',fs=R,output='sos'),np.abs(v))); env=np.clip(env/np.percentile(env[env>1e-3],70),0,1)[:,None]
-mus*=1-.42*env; fx*=1-.36*env
+if ASS: # música cantada: abaixa mais, começa antes da fala e volta devagar
+    from scipy.ndimage import maximum_filter1d as mx, uniform_filter1d as un
+    mus*=1-ASS.get('duck',.6)*un(mx(env[:,0],int(.3*R)),int(.16*R))[:,None]
+else: mus*=1-.42*env
+fx*=1-.36*env
 # reverberação mínima para efeitos não ficarem colados
 rng=np.random.default_rng(1); 
 def fechar(mix):

@@ -1,0 +1,314 @@
+{
+ "_leia": "Gerado por gera_montagem.py; montado por scripts/montar_sequencia.py",
+ "vel": 1.4,
+ "inicio": 0.16,
+ "fim": 0.2,
+ "falas": true,
+ "batida": [
+  0.5107999999999999,
+  0
+ ],
+ "sequencia": [
+  {
+   "t": "Nessa cidade, todo mundo trai a namorada.",
+   "f": "narrador",
+   "p": 0.12
+  },
+  {
+   "t": "Menos eu.",
+   "f": "narrador",
+   "p": 0.4,
+   "v": 1.25
+  },
+  {
+   "t": "O padeiro trai.",
+   "f": "narrador",
+   "p": 0.1,
+   "bat": 0.5
+  },
+  {
+   "t": "O barbeiro trai.",
+   "f": "narrador",
+   "p": 0.1,
+   "bat": 0.5
+  },
+  {
+   "t": "A ESTÁTUA da praça… trai.",
+   "f": "narrador",
+   "p": 0.6,
+   "bat": 0.5,
+   "si": 0.3,
+   "v": 1.3
+  },
+  {
+   "t": "A floricultura só vende buquê em dobro.",
+   "f": "narrador",
+   "p": 0.2,
+   "bat": 0.5
+  },
+  {
+   "t": "Um pra oficial… e um pra reserva!",
+   "f": "florista",
+   "p": 0.12,
+   "si": 0.25,
+   "v": 1.24
+  },
+  {
+   "t": "Eu quero só um.",
+   "f": "nando",
+   "p": 0.15,
+   "v": 1.27
+  },
+  {
+   "t": "Só UM?!",
+   "f": "florista",
+   "p": 0.55,
+   "v": 1.1
+  },
+  {
+   "t": "No dia seguinte, eu tava no jornal.",
+   "f": "narrador",
+   "p": 0.45,
+   "bat": 1
+  },
+  {
+   "t": "O médico pediu até um raio-X.",
+   "f": "narrador",
+   "p": 0.25,
+   "bat": 0.5
+  },
+  {
+   "t": "É raro.",
+   "f": "medico",
+   "p": 0.25,
+   "v": 1.24
+  },
+  {
+   "t": "Só cabe UMA.",
+   "f": "medico",
+   "p": 0.35,
+   "v": 1.15
+  },
+  {
+   "t": "Mas eu não ligava.",
+   "f": "narrador",
+   "p": 0.12,
+   "bat": 0.5
+  },
+  {
+   "t": "Porque eu tinha a Marina.",
+   "f": "narrador",
+   "p": 0.45,
+   "v": 1.3
+  },
+  {
+   "t": "Dois anos de namoro!",
+   "f": "narrador",
+   "p": 0.12,
+   "bat": 0.5,
+   "v": 1.35
+  },
+  {
+   "t": "Ela anotava tudo que eu falava numa prancheta.",
+   "f": "narrador",
+   "p": 0.12
+  },
+  {
+   "t": "Eu achava romântico.",
+   "f": "narrador",
+   "p": 0.25,
+   "v": 1.35
+  },
+  {
+   "t": "Toda sexta, ela jantava com o padeiro.",
+   "f": "narrador",
+   "p": 0.1,
+   "bat": 0.5
+  },
+  {
+   "t": "Com o barbeiro.",
+   "f": "narrador",
+   "p": 0.1,
+   "bat": 0.5
+  },
+  {
+   "t": "Com o médico.",
+   "f": "narrador",
+   "p": 0.2,
+   "bat": 0.5
+  },
+  {
+   "t": "A trabalho, né?",
+   "f": "narrador",
+   "p": 0.55,
+   "v": 1.25
+  },
+  {
+   "t": "Aí o prefeito resolveu me dar uma medalha.",
+   "f": "narrador",
+   "p": 0.35,
+   "bat": 1
+  },
+  {
+   "t": "Ao ÚNICO homem fiel… de Santa Fidélia!",
+   "f": "prefeito",
+   "p": 0.85,
+   "af": "aecho=0.8:0.7:70|140:0.2|0.1",
+   "si": 0.2,
+   "v": 1.24
+  },
+  {
+   "t": "Eu dedico à minha namorada… MARINA!",
+   "f": "nando",
+   "p": 0.5,
+   "af": "aecho=0.8:0.7:70|140:0.2|0.1",
+   "si": 0.25,
+   "v": 1.2
+  },
+  {
+   "t": "Marina… da prancheta?",
+   "f": "prefeito",
+   "p": 0.35,
+   "si": 0.4,
+   "v": 1.15
+  },
+  {
+   "t": "É…",
+   "f": "nandob",
+   "p": 2.95,
+   "v": 1.15
+  },
+  {
+   "t": "Todo mundo traía a namorada…",
+   "f": "nando",
+   "p": 0.25,
+   "v": 1.18
+  },
+  {
+   "t": "COM A MINHA?!",
+   "f": "nando",
+   "p": 4.0,
+   "v": 1.05
+  },
+  {
+   "t": "Calma, gente. Eu tô trabalhando.",
+   "f": "marina",
+   "p": 0.25,
+   "bat": 0.5,
+   "si": 0.25,
+   "v": 1.24
+  },
+  {
+   "t": "As namoradas me contrataram pra testar vocês.",
+   "f": "marina",
+   "p": 0.25,
+   "v": 1.24
+  },
+  {
+   "t": "Padeiro: reprovado.",
+   "f": "marina",
+   "p": 0.18,
+   "bat": 0.5,
+   "si": 0.2,
+   "v": 1.24
+  },
+  {
+   "t": "Barbeiro: reprovado.",
+   "f": "marina",
+   "p": 0.18,
+   "bat": 0.5,
+   "si": 0.2,
+   "v": 1.24
+  },
+  {
+   "t": "Prefeito… reprovado TRÊS vezes.",
+   "f": "marina",
+   "p": 0.55,
+   "bat": 0.5,
+   "si": 0.25,
+   "v": 1.24
+  },
+  {
+   "t": "E eu?",
+   "f": "nando",
+   "p": 0.2,
+   "v": 1.15
+  },
+  {
+   "t": "Aprovado! O único da cidade.",
+   "f": "marina",
+   "p": 0.6,
+   "bat": 0.5,
+   "v": 1.24
+  },
+  {
+   "t": "Peraí… e quem pagou pra ME testar?",
+   "f": "nando",
+   "p": 0.85,
+   "si": 0.35,
+   "v": 1.2
+  },
+  {
+   "t": "A sua mãe.",
+   "f": "marina",
+   "p": 1.2,
+   "v": 1.12
+  },
+  {
+   "t": "Eu queria ver se alguém te AGUENTAVA, filho!",
+   "f": "mae",
+   "p": 0.35,
+   "v": 1.24
+  },
+  {
+   "t": "Então… a gente nunca namorou?",
+   "f": "nando",
+   "p": 0.4,
+   "si": 0.35,
+   "v": 1.22
+  },
+  {
+   "t": "O contrato acaba hoje.",
+   "f": "marina",
+   "p": 0.4,
+   "v": 1.24
+  },
+  {
+   "t": "Mas… dá pra renovar.",
+   "f": "marina",
+   "p": 0.75,
+   "si": 0.4,
+   "v": 1.18
+  },
+  {
+   "t": "E quanto custa?",
+   "f": "nando",
+   "p": 0.08,
+   "v": 1.2
+  },
+  {
+   "t": "JÁ PAGUEI!",
+   "f": "mae",
+   "p": 3.2,
+   "v": 1.12
+  },
+  {
+   "t": "Nessa cidade, todo mundo trai a namorada.",
+   "f": "narrador",
+   "p": 0.15,
+   "bat": 1
+  },
+  {
+   "t": "Menos eu.",
+   "f": "narrador",
+   "p": 0.5,
+   "v": 1.25
+  },
+  {
+   "t": "Tá no contrato.",
+   "f": "narrador",
+   "p": 0.95,
+   "v": 1.22
+  }
+ ]
+}

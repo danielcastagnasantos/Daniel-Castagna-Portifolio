@@ -68,5 +68,7 @@ O Orelha tem rig próprio, com quatro vistas (`sentado`, `lado`, `empe`, `barrig
 
 Craude, Gato e Sherex (EP04) também têm rig próprio em `src/characters`. A folha de modelos é a composição `Folha-EP04`. Janelas, chamada de vídeo, contador, chat, contrato e webcam ficam em `src/props/Computador.tsx`.
 
+O elenco do EP05 usa o rig comum (`src/config/personagens.ts`); folha de modelos em `Folha-EP05`, objetos em `src/props/Fidelia.tsx`, lojas, estátua e palanque em `src/environments/Fidelia.tsx`. A música-assinatura é editada por `scripts/assinatura.py EP05`, a partir do bloco `assinatura` de `episodes/EP05/som.json`, e `npm run audio:ep05` faz edição e mixagem.
+
 ## Criar o próximo episódio
 Veja `episodes/_MODELO/COMO-CRIAR.md`. As próximas histórias estão em `episodes/PROXIMOS.md`.

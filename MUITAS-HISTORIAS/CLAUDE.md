@@ -9,7 +9,7 @@ Canal de histórias curtas de ficção em animação 2D vertical. **Independente
 - Proibido: emoji no lugar de personagem, imagem parada com zoom, fotorrealismo, 3D, copiar quadros ou voz de outro criador.
 
 ## Regra permanente: áudio-assinatura
-Pedido do dono do projeto em 25/12/2026. Vale para **todos os vídeos** feitos daqui em diante (EP01 a EP04 são anteriores) e prevalece sobre as decisões de trilha dos episódios antigos.
+Pedido do dono do projeto em 25/12/2026. Vale para **todos os vídeos** feitos daqui em diante (EP01 a EP04 são anteriores; EP05 é o primeiro com ele) e prevalece sobre as decisões de trilha dos episódios antigos.
 1. O arquivo é `assets/audio/assinatura.m4a`, item fixo de produção como personagens e cenários. Nunca gere um vídeo sem ele.
 2. A velocidade acompanha o tema: rápida, caótica ou comédia acelerada 1,15x a 1,35x; história normal 0,95x a 1,1x; mistério, suspense ou drama 0,8x a 0,95x. Ajuste o tom junto se precisar, para não soar robótico nem distorcido, e mantenha a qualidade.
 3. Presente do início ao fim ou nos trechos que fizerem sentido, sem cobrir a narração: abaixa quando há fala e sobe nos momentos sem fala.
@@ -86,6 +86,13 @@ Ficha do áudio: 60,0 s, AAC 44,1 kHz estéreo, −14,1 LUFS. Cerca de 96 BPM (b
 - **A pata do Gato não ergue um dedo sozinho**: parece gesto ofensivo.
 - **Vozes** (ElevenLabs, nenhuma clonada): narrador = "Micael"; Gato = "Zel"; Craude = "Pedro", com filtro sintético leve.
 - **Trilha original**: `ep04_craude`, `ep04_banquete` e `ep04_contrato`. Depois do clique final não há som.
+
+## Decisões do EP05
+- **Independente**: Santa Fidélia, cidade fictícia. Nando (narrador), Marina (agente de teste de fidelidade), mãe do Nando, padeiro, barbeiro, médico, prefeito, florista e a estátua do fundador. Todos adultos. Rig comum, sem rig novo.
+- **Pistas da virada**: a prancheta, o cronômetro, os jantares "a trabalho" e a mãe escondida atrás da planta aparecem antes da revelação. Nunca destacar.
+- **Áudio-assinatura** a 1,25x (comédia rápida), 0,85x no suspense e na parte triste. Os cortes ficam em `b(n)`, a n-ésima batida (`src/episodes/EP05/planos.ts`). As frases cantadas entram só nos vãos sem fala: "I don't know what to do" (flagrante), "I got a nice mom" (mãe) e "But I finally got a girlfriend" (abraço).
+- **Edição da música**: `scripts/assinatura.py`. Muda a velocidade sem mudar o tom e recorta nas batidas; `duck` em `som.json` diz quanto ela cede à voz. É o caminho para os próximos episódios.
+- **Vozes** (ElevenLabs, nenhuma clonada): narrador e Nando = "Micael"; Marina = "Rebeca"; mãe = "Marilita"; prefeito = "Davi"; médico = "Manoel Lopes"; florista = "Prister". Takes em `episodes/EP05/narracao/`.
 
 ## Segurança
 Chaves de API nunca entram no repositório. Nada é publicado automaticamente em rede social.

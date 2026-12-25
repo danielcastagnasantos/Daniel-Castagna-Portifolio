@@ -13,6 +13,10 @@ import { CapaEP04 } from './episodes/EP04/Capa';
 import { EP04 } from './episodes/EP04/Episodio';
 import { DURACAO as DUR04 } from './episodes/EP04/planos';
 import { DURACAO as DUR03 } from './episodes/EP03/planos';
+import { CapaEP05 } from './episodes/EP05/Capa';
+import { EP05 } from './episodes/EP05/Episodio';
+import { DURACAO as DUR05 } from './episodes/EP05/planos';
+import { FolhaEP05 } from './FolhaEP05';
 import { FolhaEP04 } from './FolhaEP04';
 import { FolhaElenco, FolhaExpressoes, FolhaPoses, FolhaOrelha, FolhaChurras } from './Folhas';
 export const Root: React.FC = () => (
@@ -22,6 +26,8 @@ export const Root: React.FC = () => (
     <Composition id="EP02" component={EP02} width={L} height={A} fps={FPS} durationInFrames={Math.round(DUR02 * FPS)} defaultProps={{ som: false, legendas: true }} />
     <Composition id="EP03" component={EP03} width={L} height={A} fps={FPS} durationInFrames={Math.round(DUR03 * FPS)} defaultProps={{ som: false, legendas: true }} />
     <Composition id="EP04" component={EP04} width={L} height={A} fps={FPS} durationInFrames={Math.round(DUR04 * FPS)} defaultProps={{ som: false, legendas: true }} />
+    <Composition id="EP05" component={EP05} width={L} height={A} fps={FPS} durationInFrames={Math.round(DUR05 * FPS)} defaultProps={{ som: false, legendas: true }} />
+    <Still id="EP05-Capa" component={CapaEP05} width={L} height={A} />
     <Still id="EP02-Capa" component={CapaEP02} width={L} height={A} />
     <Still id="EP03-Capa" component={CapaEP03} width={L} height={A} />
     <Still id="EP04-Capa" component={CapaEP04} width={L} height={A} />
@@ -29,6 +35,7 @@ export const Root: React.FC = () => (
     <Still id="Folha-Poses" component={FolhaPoses} width={1920} height={1480} />
     <Still id="Folha-Elenco" component={FolhaElenco} width={1920} height={1480} />
     <Still id="Folha-EP04" component={FolhaEP04} width={1920} height={1480} />
+    <Still id="Folha-EP05" component={FolhaEP05} width={1920} height={1480} />
     <Still id="Folha-Orelha" component={FolhaOrelha} width={1920} height={1480} />
     <Still id="Folha-Churrascaria" component={FolhaChurras} width={1920} height={1480} />
   </>

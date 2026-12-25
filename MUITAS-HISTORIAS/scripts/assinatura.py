@@ -1,0 +1,24 @@
+"""Edita o áudio-assinatura para um episódio: muda a velocidade sem mudar o tom, recorta nas batidas e monta a trilha.
+uso: python3 scripts/assinatura.py EP05   (lê "assinatura" em episodes/EPxx/som.json)
+trecho: [batida do episódio, batida da música, batidas de duração, volume em LUFS, velocidade opcional, abafado 0..1 opcional, fade final em s opcional]"""
+import json, os, subprocess, sys, numpy as np, soundfile as sf, pyloudnorm as pyln
+from scipy.signal import butter, sosfiltfilt
+EP=sys.argv[1]; R=48000; ARQ='assets/audio/assinatura.m4a'
+if not os.path.exists(ARQ): sys.exit('ERRO: falta assets/audio/assinatura.m4a. Peça o arquivo ao dono do projeto; não substitua.')
+C=json.load(open(f'episodes/{EP}/som.json')); A=C['assinatura']; N=int(C['duracao']*R); VEL=A['velocidade']
+BAT,FASE=.6385,.02 # segundos por batida e primeira batida, no arquivo original
+fontes={}
+def fonte(v):
+    if v not in fontes:
+        r=subprocess.run(['ffmpeg','-v','error','-i',ARQ,'-ar',str(R),'-ac','2','-af',f'rubberband=tempo={v}:pitchq=quality:transients=crisp','-f','f32le','-'],stdout=subprocess.PIPE,check=True).stdout
+        fontes[v]=np.frombuffer(r,np.float32).reshape(-1,2).astype(float)
+    return fontes[v]
+out=np.zeros((N,2)); P=BAT/VEL; M=pyln.Meter(R,block_size=.2)
+for ini,k,n,lufs,*o in A['trechos']:
+    v=o[0] if o else VEL; ab=o[1] if len(o)>1 else 0; fim=o[2] if len(o)>2 else .03
+    a=fonte(v); i=int((FASE+k*BAT)/v*R)-int(.004*R); L=int(n*P*R)+int(fim*R*.5); s=a[max(0,i):i+L].copy()
+    if ab: s=s*(1-ab)+sosfiltfilt(butter(2,900,'low',fs=R,output='sos'),s,axis=0)*ab*1.5
+    s*=10**((lufs-M.integrated_loudness(s))/20)
+    e=int(.004*R); s[:e]*=np.linspace(0,1,e)[:,None]; f=min(len(s),int(fim*R)); s[-f:]*=np.cos(np.linspace(0,np.pi/2,f))[:,None]
+    j=int(ini*P*R); m=min(len(s),N-j); out[j:j+m]+=s[:m]
+sf.write(f'assets/audio/{EP}_mix_assinatura.wav',out,R,subtype='PCM_24'); print('ok',EP,f'{VEL}x',f'{len(A["trechos"])} trechos')
