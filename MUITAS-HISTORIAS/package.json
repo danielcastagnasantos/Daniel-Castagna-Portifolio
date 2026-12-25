@@ -9,7 +9,7 @@
     "audio": "python3 scripts/mixar.py EP01",
     "legendas": "python3 scripts/legendas_srt.py EP01",
     "render": "npm run audio && node scripts/render.mjs",
-    "previa": "node scripts/render.mjs --ate 8 --saida episodes/EP01/previews/previa.mp4",
+    "previa": "node scripts/render.mjs --ate 8 --saida videos-finalizados/EP01_Preview.mp4",
     "capa": "node scripts/quadros.mjs EP01-Capa 0 capas 1 png",
     "varrer": "node scripts/varrer.mjs",
     "validar": "scripts/validar.sh"

@@ -16,10 +16,11 @@ npm run render        # = python3 scripts/mixar.py EP01 && node scripts/render.m
 ```
 Sai em `videos-finalizados/EP01_Superpoderes_FINAL.mp4`. Outras saídas:
 ```bash
-node scripts/render.mjs --ate 8 --saida episodes/EP01/previews/EP01_Preview.mp4   # prévia de 8 s
+node scripts/render.mjs --ate 8 --saida videos-finalizados/EP01_Preview.mp4   # prévia de 8 s
 node scripts/quadros.mjs EP01-Capa 0 capas 1 png                                  # capa
 scripts/folha.sh 1,2,3,4 revisao.jpg 4                                            # folha de contato
 python3 scripts/legendas_srt.py EP01                                              # .srt
+node scripts/render.mjs --audio assets/audio/EP01_mix_sem_musica.wav --saida videos-finalizados/EP01_Superpoderes_SEM_MUSICA.mp4
 npm run varrer    # procura erros e quadros idênticos em todo o episódio
 npm run validar   # mede formato, 60 fps reais, volume e silêncio do vídeo final
 ```

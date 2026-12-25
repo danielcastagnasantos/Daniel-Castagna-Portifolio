@@ -4,3 +4,4 @@ out
 *.log
 __pycache__
 assets/audio/*_mix*.wav
+videos-finalizados/*_SEM_MUSICA.mp4
