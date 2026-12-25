@@ -19,7 +19,7 @@ Pedido do dono do projeto em 25/12/2026. Vale para **todos os vídeos** feitos d
 
 Ficha do áudio: 60,0 s, AAC 44,1 kHz estéreo, −14,1 LUFS. Cerca de 96 BPM (batida a cada 0,64 s; primeira em ~0,67 s). Mais calmo até ~21 s, sobe aos poucos e fica forte de ~30 s ao fim. É cantado em inglês, então a voz da música disputa com a narração: abaixe mais do que uma trilha instrumental. Em vídeo com mais de 60 s ÷ velocidade, repita na batida ou escolha trechos. Ao mudar a velocidade, divida os tempos das batidas por ela.
 
-O arquivo está no `.gitignore` porque é música de terceiros e o repositório é público. Só o envie ao GitHub se o dono do projeto autorizar.
+É música de terceiros. O dono do projeto autorizou guardar o arquivo no repositório em 25/12/2026.
 
 ## Regras de direção (skill em `scripts/SKILL-diretor.md`)
 1. Plano escrito antes do código (`episodes/EPxx/roteiro/plano_de_direcao.md`): movimento, luz, câmera e som por plano.

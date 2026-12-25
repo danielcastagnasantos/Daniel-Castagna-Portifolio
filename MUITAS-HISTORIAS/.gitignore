@@ -5,6 +5,3 @@ out
 __pycache__
 assets/audio/*_mix*.wav
 videos-finalizados/*_SEM_MUSICA.mp4
-
-# música de terceiros: não enviar ao repositório público sem autorização do dono do projeto
-assets/audio/assinatura.*
