@@ -95,3 +95,11 @@ const pedra = { pele: '#B4B9C9', cabelo: '#878DA3', iris: '#7B8299', cor: '#9CA2
 export const FUNDADOR = d({ id: 'fundador', seed: 85, estilo: 'topete', roupa: 'blazer', ...pedra, bigode: '#7B8299', gravata: '#7B8299', larg: 270 });
 export const PEDRA1 = d({ id: 'pedra1', seed: 86, estilo: 'chanel', roupa: 'vestido', ...pedra, saia: true });
 export const PEDRA2 = d({ id: 'pedra2', seed: 87, estilo: 'longo', roupa: 'vestido', ...pedra, cor: '#A9AFC2', calca: '#A9AFC2', saia: true });
+// EP06 — Zeca (25 anos), a Morte e a vó. ZECA_BEBE a ZECA_JOVEM são só para o álbum de partidas de dominó.
+export const ZECA = d({ id: 'zeca', seed: 91, estilo: 'cacheado', pele: '#D9986A', cabelo: '#3B2118', iris: '#6B4A2A', roupa: 'moletom', cor: '#FFC933', cor2: '#F0483E', calca: '#3E5FA8', sapato: '#F0483E', pernas: 206, tronco: 250, larg: 244 });
+export const ZECA_CRIANCA = d({ ...ZECA, id: 'zeca7', seed: 92, estilo: 'leoCrianca', roupa: 'camiseta', cor: '#4FBF67', pernas: 110, tronco: 190, larg: 200, mangaCurta: true });
+export const ZECA_JOVEM = d({ ...ZECA, id: 'zeca15', seed: 93, estilo: 'franja', roupa: 'moletom', cor: '#2A2044', cor2: '#7A3FF2', calca: '#4B4F63', pernas: 190, tronco: 230, larg: 220 });
+export const MORTE = d({ id: 'morte', seed: 94, estilo: 'careca', pele: '#E9E4F7', cabelo: '#E9E4F7', iris: '#7A5BD6', roupa: 'vestido', cor: '#3A2F6B', cor2: '#3A2F6B', calca: '#3A2F6B', sapato: '#FF8FB4', pernas: 96, tronco: 360, larg: 268, saia: true });
+export const VOCIDA = d({ id: 'vocida', seed: 95, estilo: 'chanel', pele: '#D9986A', cabelo: '#F4F1FA', iris: '#6B4A2A', roupa: 'cardigan', cor: '#B24BC9', cor2: '#FFE28A', calca: '#5C4A9C', sapato: '#7A3FF2', pernas: 130, tronco: 226, larg: 270, oculos: '#2A2044', brinco: true, saia: true });
+export const VOCIDA_JOVEM = d({ ...VOCIDA, id: 'vocida0', seed: 96, cabelo: '#7A6270', cor: '#3FA7A0' });
+export const ZECA_BANHO = d({ ...ZECA, id: 'zecab', seed: 97, roupa: 'camiseta', cor: ZECA.pele, cor2: ZECA.pele, mangaCurta: true });

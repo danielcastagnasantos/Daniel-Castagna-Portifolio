@@ -97,5 +97,14 @@ Pedido do dono do projeto em 25/12/2026. Em todo vídeo, mande só três coisas:
 - **Edição da música**: `scripts/assinatura.py`. Muda a velocidade sem mudar o tom e recorta nas batidas; `duck` em `som.json` diz quanto ela cede à voz. É o caminho para os próximos episódios.
 - **Vozes** (ElevenLabs, nenhuma clonada): narrador e Nando = "Micael"; Marina = "Rebeca"; mãe = "Marilita"; prefeito = "Davi"; médico = "Manoel Lopes"; florista = "Prister". Takes em `episodes/EP05/narracao/`.
 
+## Decisões do EP06
+- **Independente**: Zeca (narrador, 25 anos), a Morte e a vó, dona Cida. Humor pastelão: os acidentes acontecem com ele, nunca por escolha dele, e ele sempre volta inteiro. Manter assim se voltarem.
+- **A Morte** é uma funcionária cansada: crachá "COLETA", foice com maquininha, metas. Rosto comum do rig com o adereço `Capuz`; mãos precisam ficar abaixo do capuz ou a mais de 250 unidades do centro para aparecer.
+- **Pistas da virada**: pedra 6|6 pendurada no crachá, migalhas de bolo na ficha, placar "CIDA × ELA" na parede desde a primeira cena da casa. Nunca destacar antes da hora.
+- **Laço**: o último plano é a própria `Abertura` com tempo negativo, e a música termina na batida 79 e recomeça na 79. Quem assiste em repetição não percebe a emenda.
+- **Impactos** ficam logo antes ou logo depois da palavra, nunca em cima dela.
+- **Áudio-assinatura** a 1,25x, com 0,85x na chegada da Morte e na confissão. Frases cantadas nos vãos: "I don't know what to do" (corrida até a vó) e "Things just really aren't that bad" (bolo).
+- **Vozes** (ElevenLabs, nenhuma clonada): narrador e Zeca = "Micael"; Morte = "Lucinda"; dona Cida = "Bianca".
+
 ## Segurança
 Chaves de API nunca entram no repositório. Nada é publicado automaticamente em rede social.
