@@ -1,13 +1,428 @@
 {
-  "inicio": 0.10,
-  "cauda": 4.1,
-  "pausas": [[5.56,0.10],[13.30,0.25],[15.23,0.50],[23.40,0.35],[24.18,0.50],[26.91,0.45],[29.63,0.30],[33.88,0.35],[35.55,0.50],[38.25,0.50],[40.05,0.50],[40.84,0.20]],
-  "eventos": {"rei":1.44,"matar":2.56,"pedra":3.56,"cerimonia":5.60,"ivo":7.0,"sol":7.9,"lia":8.92,"chama":9.5,"vez":10.77,"racha":12.5,"classe":13.69,"cada":15.27,"soldado":17.08,"ultimo":18.08,"metade":19.84,"reiVolta":20.62,"doze":21.36,"um":23.44,"golpe":23.72,"fiquei":24.20,"segundo":25.83,"ivoSegura":26.95,"bloqueio":27.12,"irma":28.08,"abriu":28.45,"soque":29.68,"botao":30.80,"despertar":32.18,"quantos":33.92,"olho":34.80,"tres":35.66,"painel":35.92,"bem":38.32,"agora":40.08,"a":40.88,"b":42.24,"c":43.44,"decide":44.99,"comenta":45.84,"fimVoz":47.84},
-  "efeitos": [
-    ["espadas","matar",-1.35,0.55],["guardas","rei",-1.2,0.35],["pedra-racha","racha",-0.15,0.85],["bencao","sol",-0.35,0.5],["chama","chama",-0.1,0.7],
-    ["classe","classe",-0.12,0.6],["painel","cada",0,0.45],["guardas","doze",0.1,0.75],["golpe","golpe",-0.08,1.0],["bloqueio","bloqueio",-0.05,0.95],["guardas","segundo",0.05,0.5],["chama","abriu",-0.5,0.5],
-    ["porta","abriu",-0.05,0.9],["painel","botao",-0.03,0.7],["olho","olho",-0.05,0.9],["exercito","tres",-0.1,0.8],["painel","painel",0.1,0.4],["pedra-racha","bem",0.1,0.3],["painel","agora",0,0.5],
-    ["painel","a",0,0.22],["painel","b",0,0.22],["painel","c",0,0.22],["selo","decide",0,1.0]
+ "inicio": 0.1,
+ "cauda": 1.7,
+ "fade": 0.7,
+ "pausas": [
+  [
+   8.16,
+   0.22
   ],
-  "texto": "Eu|.137 tava|.20 no|.44 nível|.56 [um]|1.04 .|1.20 e|1.28 o|1.36 [rei]|1.44 /|1.62 já|1.64 tinha|1.88 mandado|2.28 /|2.55 me|2.56 [matar.]|2.72 .|3.45 Tudo|3.56 porque|3.84 eu|3.97 /|4.07 encostei|4.08 numa|4.56 [pedra.]|4.92 .|5.50 Era|5.60 a|5.73 escolha|5.84 /|6.15 de|6.16 [classe.]|6.28 .|6.96 Meu|7.00 amigo|7.20 [Ivo]|7.52 /|7.83 virou|7.84 [paladino.]|8.08 .|8.88 Minha|8.92 [irmã,]|9.12 /|9.59 maga|9.60 de|9.84 [fogo.]|10.00 .|10.64 Na|10.77 minha|10.84 [vez…]|11.12 .|11.92 a|11.96 pedra|12.16 [rachou.]|12.44 .|13.28 Monarca|13.69 das|14.08 [Almas.]|14.40 .|15.20 Cada|15.27 [inimigo]|15.48 /|15.83 que|15.84 eu|15.92 matasse|16.00 /|16.55 podia|16.56 virar|16.88 /|17.07 meu|17.08 [soldado.]|17.36 .|18.00 O|18.08 último|18.16 cara|18.56 /|18.75 com|18.76 essa|18.92 [classe]|19.12 /|19.43 matou|19.44 [metade]|19.84 /|20.27 da|20.28 [humanidade.]|20.44 .|21.28 [Doze]|21.36 guardas|21.68 /|22.15 vieram|22.16 pra|22.48 cima|22.61 /|22.79 de|22.80 [mim.]|22.92 .|23.36 Um|23.44 [golpe.]|23.60 .|24.16 Fiquei|24.20 com|24.48 /|24.67 [quatro]|24.68 de|25.04 vida.|25.20 .|25.76 O|25.83 [segundo…]|25.92 .|26.70 o|26.95 [Ivo]|27.04 segurou.|27.28 .|28.00 Minha|28.08 [irmã]|28.24 /|28.39 abriu|28.40 uma|28.67 [passagem.]|28.80 .|29.60 Só|29.68 que|29.92 apareceu|30.16 /|30.55 um|30.56 [botão]|30.80 /|31.15 na|31.16 minha|31.28 mão.|31.44 .|32.00 Despertar|32.18 [exército.]|32.76 .|33.70 Quantos|33.92 [soldados]|34.24 /|34.71 eu|34.72 tinha?|34.84 .|35.50 [Três|35.66 mil]|35.92 /|36.15 [quatrocentos]|36.16 /|36.83 [e|36.84 setenta]|36.96 [e|37.32 dois.]|37.44 .|38.22 Bem|38.32 debaixo|38.56 /|38.95 dos|38.96 meus|39.12 [pés.]|39.36 .|40.00 E|40.08 [agora?]|40.16 .|40.80 Acordo|40.88 o|41.24 [exército,]|41.36 .|42.16 fujo|42.24 com|42.52 a|42.59 minha|42.64 [irmã…]|42.88 .|43.36 ou|43.44 me|43.56 entrego|43.68 pro|44.08 [rei?]|44.28 .|44.72 Você|44.99 [decide.]|45.12 .|45.76 Comenta|45.84 A,|46.40 B|47.00 ou|47.24 C.|47.44 .|47.84"
+  [
+   15.95,
+   0.55
+  ],
+  [
+   19.23,
+   0.45
+  ],
+  [
+   28.88,
+   0.12
+  ],
+  [
+   40.51,
+   0.25
+  ],
+  [
+   49.73,
+   0.2
+  ]
+ ],
+ "eventos": {
+  "zero": 0,
+  "quatro": 0.57,
+  "tres": 2.03,
+  "soque": 4.39,
+  "se": 5.1,
+  "ordem": 5.7,
+  "amigo0": 6.4,
+  "morria": 7.18,
+  "hora": 8.24,
+  "niver": 9.67,
+  "chegou": 10.55,
+  "caixa": 10.99,
+  "remetente": 11.55,
+  "dentro": 12.31,
+  "dado": 13.34,
+  "fui": 13.83,
+  "irma": 14.34,
+  "lia0": 14.77,
+  "amigo": 15.07,
+  "ivo0": 15.48,
+  "deu": 15.95,
+  "vinte": 16.23,
+  "puxou": 16.82,
+  "praDentro": 18.02,
+  "rpg": 18.44,
+  "sai": 19.24,
+  "zerar": 20.05,
+  "quem": 21.05,
+  "aqui": 21.59,
+  "morre": 22.21,
+  "verdade": 22.56,
+  "ivo": 23.31,
+  "sol": 23.96,
+  "lia": 24.73,
+  "chama": 25.67,
+  "eu": 26.19,
+  "virei": 26.57,
+  "classe": 26.86,
+  "rei": 27.72,
+  "matar": 28.31,
+  "um": 28.89,
+  "golpe": 29.0,
+  "quatro2": 29.59,
+  "segundo": 30.57,
+  "frente": 31.18,
+  "passagem": 31.74,
+  "abriu": 32.04,
+  "alguem": 33.2,
+  "segura": 34.33,
+  "mao": 35.41,
+  "botao": 35.99,
+  "despertar": 37.19,
+  "preco": 38.66,
+  "alma": 39.54,
+  "a": 40.51,
+  "aCusto": 42.66,
+  "b": 43.51,
+  "bCusto": 45.11,
+  "c": 46.02,
+  "dois": 47.8,
+  "cCusto": 49.15,
+  "faria": 49.74,
+  "comenta": 50.77,
+  "fimVoz": 52.04
+ },
+ "trilhas": [
+  [
+   "trilha",
+   "zero",
+   -0.1,
+   22.0,
+   0.62
+  ],
+  [
+   "trilha-casa",
+   "hora",
+   -0.1,
+   0.8,
+   1.25
+  ],
+  [
+   "trilha",
+   "rpg",
+   0.45,
+   17.0,
+   0.6
+  ],
+  [
+   "trilha",
+   "mao",
+   -0.1,
+   40.0,
+   1.6
+  ],
+  [
+   "trilha",
+   "a",
+   -0.1,
+   49.7,
+   0.66
+  ]
+ ],
+ "ambiente": [
+  [
+   "zero",
+   0,
+   2.5
+  ],
+  [
+   "hora",
+   -0.3,
+   2.5
+  ],
+  [
+   "hora",
+   0,
+   0.4
+  ],
+  [
+   "rpg",
+   0.3,
+   0.4
+  ],
+  [
+   "rpg",
+   0.6,
+   2.5
+  ]
+ ],
+ "efeitos": [
+  [
+   "golpe",
+   "zero",
+   0.02,
+   1.0
+  ],
+  [
+   "guardas",
+   "zero",
+   0.7,
+   0.35
+  ],
+  [
+   "exercito",
+   "tres",
+   -0.1,
+   0.85
+  ],
+  [
+   "painel",
+   "tres",
+   0.1,
+   0.35
+  ],
+  [
+   "painel",
+   "soque",
+   0,
+   0.5
+  ],
+  [
+   "alma",
+   "amigo0",
+   -0.1,
+   1.0
+  ],
+  [
+   "rebobina",
+   "hora",
+   -0.62,
+   1.0
+  ],
+  [
+   "caixa",
+   "chegou",
+   -0.1,
+   0.75
+  ],
+  [
+   "caixa",
+   "dentro",
+   -0.6,
+   0.6
+  ],
+  [
+   "classe",
+   "dado",
+   -0.5,
+   0.35
+  ],
+  [
+   "dado",
+   "vinte",
+   -1.02,
+   0.95
+  ],
+  [
+   "selo",
+   "vinte",
+   0,
+   0.8
+  ],
+  [
+   "portal",
+   "puxou",
+   -0.5,
+   1.0
+  ],
+  [
+   "portal",
+   "praDentro",
+   0,
+   0.5
+  ],
+  [
+   "queda",
+   "rpg",
+   0.72,
+   1.0
+  ],
+  [
+   "queda",
+   "rpg",
+   0.9,
+   0.5
+  ],
+  [
+   "queda",
+   "rpg",
+   1.03,
+   0.5
+  ],
+  [
+   "classe",
+   "sai",
+   0.1,
+   0.4
+  ],
+  [
+   "painel",
+   "zerar",
+   -0.1,
+   0.6
+  ],
+  [
+   "olho",
+   "quem",
+   0,
+   0.5
+  ],
+  [
+   "pedra-racha",
+   "morre",
+   0.05,
+   0.7
+  ],
+  [
+   "bencao",
+   "sol",
+   -0.35,
+   0.5
+  ],
+  [
+   "chama",
+   "chama",
+   -0.1,
+   0.7
+  ],
+  [
+   "pedra-racha",
+   "virei",
+   -0.1,
+   0.85
+  ],
+  [
+   "classe",
+   "classe",
+   -0.1,
+   0.6
+  ],
+  [
+   "espadas",
+   "rei",
+   0.05,
+   0.5
+  ],
+  [
+   "guardas",
+   "matar",
+   -0.1,
+   0.55
+  ],
+  [
+   "golpe",
+   "golpe",
+   0.08,
+   1.0
+  ],
+  [
+   "guardas",
+   "segundo",
+   -0.1,
+   0.5
+  ],
+  [
+   "bloqueio",
+   "frente",
+   -0.05,
+   0.95
+  ],
+  [
+   "chama",
+   "abriu",
+   -0.5,
+   0.5
+  ],
+  [
+   "porta",
+   "abriu",
+   -0.05,
+   0.9
+  ],
+  [
+   "porta",
+   "alguem",
+   0.1,
+   0.55
+  ],
+  [
+   "painel",
+   "botao",
+   0,
+   0.7
+  ],
+  [
+   "olho",
+   "despertar",
+   -0.05,
+   0.7
+  ],
+  [
+   "alma",
+   "preco",
+   -0.1,
+   1.0
+  ],
+  [
+   "selo",
+   "preco",
+   0,
+   0.5
+  ],
+  [
+   "painel",
+   "a",
+   0,
+   0.5
+  ],
+  [
+   "alma",
+   "aCusto",
+   -0.2,
+   0.7
+  ],
+  [
+   "painel",
+   "b",
+   0,
+   0.5
+  ],
+  [
+   "porta",
+   "bCusto",
+   -0.2,
+   0.7
+  ],
+  [
+   "painel",
+   "c",
+   0,
+   0.5
+  ],
+  [
+   "golpe",
+   "cCusto",
+   -0.1,
+   0.6
+  ],
+  [
+   "selo",
+   "comenta",
+   0,
+   1.0
+  ]
+ ],
+ "texto": "Eu|0.06 tava|0.17 com|0.4 /|0.55 [QUATRO|0.57 de|0.93 vida,]|1.1 /|1.6 e|1.62 tinha|1.8 /|2.01 [três|2.03 mil|2.35 mortos]|2.51 /|2.92 esperando|2.97 uma|3.31 /|3.44 [ordem]|3.49 minha.|3.79 .|4.22 Só|4.39 que,|4.61 se|5.1 eu|5.21 desse|5.3 /|5.48 a|5.5 [ordem…]|5.7 .|6.36 o|6.4 meu|6.47 [melhor|6.61 amigo]|6.85 /|7.16 [morria]|7.18 junto.|7.56 .|8.07 Uma|8.24 hora|8.45 antes,|8.64 /|9.12 era|9.19 só|9.37 o|9.53 meu|9.6 /|9.65 [aniversário.]|9.67 .|10.53 Chegou|10.55 uma|10.81 [caixa]|10.99 /|11.34 sem|11.36 [remetente.]|11.55 .|12.29 Dentro,|12.31 só|12.86 um|13.2 [dado.]|13.34 .|13.81 Joguei|13.83 com|14.11 a|14.18 minha|14.24 /|14.32 [irmã,]|14.34 Lia,|14.77 /|15.05 e|15.07 com|15.25 o|15.37 [Ivo.]|15.48 .|15.93 Deu|15.95 [vinte…]|16.23 .|16.8 e|16.82 o|16.94 [dado]|17.0 /|17.19 puxou|17.21 a|17.51 gente|17.62 /|17.78 pra|17.8 dentro|18.02 /|18.24 de|18.27 um|18.36 [RPG!]|18.44 .|19.21 Só|19.24 sai|19.46 quem|19.77 /|20.03 [zerar]|20.05 o|20.35 jogo.|20.46 .|21.01 E|21.05 quem|21.16 morre|21.33 [aqui,]|21.59 /|22.19 morre|22.21 de|22.46 [verdade.]|22.56 .|23.29 O|23.31 [Ivo]|23.46 virou|23.71 /|23.93 [paladino.]|23.96 .|24.71 A|24.73 [Lia,]|24.91 /|25.18 maga|25.2 de|25.53 [fogo.]|25.67 .|26.17 E|26.19 eu|26.38 virei|26.57 /|26.84 a|26.86 [única|26.99 classe]|27.27 /|27.7 que|27.72 o|27.85 rei|27.94 /|28.04 manda|28.1 [matar.]|28.31 .|28.86 Um|28.89 [golpe.]|29.0 .|29.57 [QUATRO]|29.59 de|29.84 vida.|30.04 .|30.5 O|30.57 [Ivo]|30.66 entrou|30.84 /|31.03 na|31.08 frente.|31.18 .|31.7 A|31.74 [Lia]|31.86 abriu|32.04 /|32.27 uma|32.3 [passagem…]|32.4 .|33.18 mas|33.2 [alguém]|33.49 /|33.85 tem|33.87 que|34.02 ficar|34.11 /|34.31 [segurando]|34.33 a|34.71 porta.|34.8 .|35.36 E|35.41 na|35.48 minha|35.59 mão|35.76 /|35.96 apareceu|35.99 um|36.43 [botão.]|36.53 .|36.93 Despertar|37.19 exército.|37.74 .|38.64 [Preço:]|38.66 .|39.4 a|39.42 alma|39.54 do|39.8 [Ivo.]|39.98 .|40.49 Letra|40.51 A:|40.87 .|41.2 eu|41.23 acordo|41.33 o|41.7 exército,|41.8 /|42.42 e|42.44 perco|42.66 o|42.97 Ivo.|43.06 .|43.49 Letra|43.51 B:|43.83 .|44.23 eu|44.25 fujo,|44.42 /|44.93 e|44.96 deixo|45.11 a|45.39 minha|45.45 irmã.|45.58 .|46.0 Letra|46.02 C:|46.37 .|46.85 eu|46.87 me|47.0 entrego.|47.08 .|47.78 Os|47.8 dois|47.95 vivem…|48.14 .|48.88 e|48.9 eu|49.02 morro.|49.15 .|49.72 O|49.74 que|49.82 você|49.9 faria?|50.13 .|50.69 Comenta|50.77 só|51.13 a|51.34 letra.|51.43 .|52.04"
 }

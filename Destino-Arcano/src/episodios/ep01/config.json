@@ -2,7 +2,7 @@
   "codigo": "EP01", "titulo": "A escolha proibida",
   "vida": {"antes": 100, "dano": 96, "depois": 4, "max": 100},
   "exercito": {"disponiveis": 3472, "sobComando": 0},
-  "pergunta": "O QUE EU FAÇO?", "chamada": "VOCÊ DECIDE · COMENTE A, B OU C",
-  "opcoes": [{"letra": "A", "texto": "Despertar o exército"}, {"letra": "B", "texto": "Fugir com a Lia"}, {"letra": "C", "texto": "Me entregar ao rei"}],
-  "capa": {"titulo": "SÓ 4 DE VIDA", "selo": "EP01"}
+  "pergunta": "O QUE EU FAÇO?", "chamada": "COMENTA SÓ A LETRA",
+  "opcoes": [{"letra": "A", "texto": "Despertar o exército", "custo": "Perco o Ivo"}, {"letra": "B", "texto": "Fugir pela passagem", "custo": "Perco a Lia"}, {"letra": "C", "texto": "Me entregar ao rei", "custo": "Eu morro"}],
+  "capa": {"titulo": "AMIGO OU IRMÃ?", "selo": "EP01"}
 }

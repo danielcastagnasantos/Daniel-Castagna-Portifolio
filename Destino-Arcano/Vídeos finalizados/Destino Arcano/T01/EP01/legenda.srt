@@ -1,143 +1,119 @@
 1
-00:00:00,237 --> 00:00:02,746
-Eu vim parar dentro de um RPG.
+00:00:00,160 --> 00:00:03,590
+Eu tava com QUATRO de vida, e tinha três mil mortos esperando uma
 
 2
-00:00:02,960 --> 00:00:06,896
-No meu aniversário de dezoito anos, chegou uma caixa sem remetente.
+00:00:03,590 --> 00:00:04,490
+ordem minha.
 
 3
-00:00:07,040 --> 00:00:08,716
-Dentro, só um dado.
+00:00:04,490 --> 00:00:06,500
+Só que, se eu desse a ordem…
 
 4
-00:00:08,727 --> 00:00:12,046
-Fui jogar com a minha irmã, Lia, e o meu melhor amigo, Ivo.
+00:00:06,500 --> 00:00:08,366
+o meu melhor amigo morria junto.
 
 5
-00:00:12,100 --> 00:00:12,956
-Rolei…
+00:00:08,560 --> 00:00:10,870
+Uma hora antes, era só o meu aniversário.
 
 6
-00:00:13,280 --> 00:00:14,296
-deu vinte.
+00:00:10,870 --> 00:00:12,630
+Chegou uma caixa sem remetente.
 
 7
-00:00:14,550 --> 00:00:16,546
-E o dado puxou a gente pra dentro!
+00:00:12,630 --> 00:00:14,150
+Dentro, só um dado.
 
 8
-00:00:17,080 --> 00:00:20,116
-Acordei num castelo, com nível e barra de vida.
+00:00:14,150 --> 00:00:16,446
+Joguei com a minha irmã, Lia, e com o Ivo.
 
 9
-00:00:20,270 --> 00:00:22,666
-Pra voltar pra casa, tem que zerar o jogo.
+00:00:16,820 --> 00:00:17,690
+Deu vinte…
 
 10
-00:00:22,950 --> 00:00:24,266
-E quem morre aqui…
+00:00:17,690 --> 00:00:20,276
+e o dado puxou a gente pra dentro de um RPG!
 
 11
-00:00:24,450 --> 00:00:25,686
-morre de verdade.
+00:00:20,560 --> 00:00:22,370
+Só sai quem zerar o jogo.
 
 12
-00:00:26,087 --> 00:00:29,510
-Eu tava no nível um e o rei já tinha mandado me matar.
+00:00:22,370 --> 00:00:24,630
+E quem morre aqui, morre de verdade.
 
 13
-00:00:29,510 --> 00:00:31,646
-Tudo porque eu encostei numa pedra.
+00:00:24,630 --> 00:00:26,050
+O Ivo virou paladino.
 
 14
-00:00:31,650 --> 00:00:33,050
-Era a escolha de classe.
+00:00:26,050 --> 00:00:27,510
+A Lia, maga de fogo.
 
 15
-00:00:33,050 --> 00:00:34,970
-Meu amigo Ivo virou paladino.
+00:00:27,510 --> 00:00:30,330
+E eu virei a única classe que o rei manda matar.
 
 16
-00:00:34,970 --> 00:00:36,820
-Minha irmã, maga de fogo.
-
-17
-00:00:36,820 --> 00:00:38,010
-Na minha vez…
-
-18
-00:00:38,010 --> 00:00:39,526
-a pedra rachou.
-
-19
-00:00:39,990 --> 00:00:41,696
-Monarca das Almas.
-
-20
-00:00:42,070 --> 00:00:44,880
-Cada inimigo que eu matasse podia virar meu soldado.
-
-21
-00:00:44,880 --> 00:00:48,160
-O último cara com essa classe matou metade da humanidade.
-
-22
-00:00:48,160 --> 00:00:50,356
-Doze guardas vieram pra cima de mim.
-
-23
-00:00:50,590 --> 00:00:51,506
+00:00:30,330 --> 00:00:31,030
 Um golpe.
 
-24
-00:00:51,850 --> 00:00:53,480
-Fiquei com quatro de vida.
+17
+00:00:31,030 --> 00:00:32,010
+QUATRO de vida.
 
-25
-00:00:53,480 --> 00:00:56,180
-O segundo… o Ivo segurou.
+18
+00:00:32,010 --> 00:00:33,180
+O Ivo entrou na frente.
 
-26
-00:00:56,180 --> 00:00:57,896
-Minha irmã abriu uma passagem.
+19
+00:00:33,180 --> 00:00:34,640
+A Lia abriu uma passagem…
 
-27
-00:00:58,080 --> 00:01:00,580
-Só que apareceu um botão na minha mão.
+20
+00:00:34,640 --> 00:00:36,850
+mas alguém tem que ficar segurando a porta.
 
-28
-00:01:00,580 --> 00:01:02,296
+21
+00:00:36,850 --> 00:00:38,566
+E na minha mão apareceu um botão.
+
+22
+00:00:38,630 --> 00:00:40,100
 Despertar exército.
 
+23
+00:00:40,100 --> 00:00:42,126
+Preço: a alma do Ivo.
+
+24
+00:00:42,200 --> 00:00:45,200
+Letra A: eu acordo o exército, e perco o Ivo.
+
+25
+00:00:45,200 --> 00:00:47,710
+Letra B: eu fujo, e deixo a minha irmã.
+
+26
+00:00:47,710 --> 00:00:49,490
+Letra C: eu me entrego.
+
+27
+00:00:49,490 --> 00:00:50,590
+Os dois vivem…
+
+28
+00:00:50,590 --> 00:00:51,606
+e eu morro.
+
 29
-00:01:02,670 --> 00:01:04,446
-Quantos soldados eu tinha?
+00:00:51,630 --> 00:00:52,660
+O que você faria?
 
 30
-00:01:04,910 --> 00:01:07,666
-Três mil quatrocentos e setenta e dois.
-
-31
-00:01:08,070 --> 00:01:09,946
-Bem debaixo dos meus pés.
-
-32
-00:01:10,330 --> 00:01:11,246
-E agora?
-
-33
-00:01:11,330 --> 00:01:13,890
-Acordo o exército, fujo com a minha irmã…
-
-34
-00:01:13,890 --> 00:01:15,366
-ou me entrego pro rei?
-
-35
-00:01:15,440 --> 00:01:16,290
-Você decide.
-
-36
-00:01:16,290 --> 00:01:18,486
-Comenta A, B ou C.
+00:00:52,660 --> 00:00:54,126
+Comenta só a letra.
