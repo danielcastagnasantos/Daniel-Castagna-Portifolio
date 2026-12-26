@@ -17,7 +17,8 @@ Série vertical de RPG "você decide". Universo, voz e trilha próprios: não mi
 ## Produção
 - Visual 100% por código. ElevenLabs só para áudio: voz, trilha e efeitos. Não comprar créditos nem planos. Não repetir geração sem conferir se a anterior saiu.
 - Voz do Nilo e origem dos sons: `config/audio.json`. Mesma voz para falas citadas.
-- 1080×1920, 60 FPS, H.264 yuv420p, AAC 48 kHz, 45 a 60 s, sem exceção. O EP01 abre no golpe, volta "1 hora antes" e termina na votação (56 s). A primeira versão, de 82 s, está guardada em `versao-1/`.
+- 1080×1920, 60 FPS, H.264 yuv420p, AAC 48 kHz, 60 a 120 s. O EP01 abre no golpe, volta "1 hora antes" e termina na votação (1min50). As versões anteriores estão em `versao-1/` (82 s) e `versao-2/` (56 s).
+- Ritmo com respiro: a versão de 56 s foi reprovada por parecer apressada. Voz em ritmo de conversa, sem acelerar, com pausa de verdade nas viradas, e cada ideia com a sua cena.
 - Personagens só pelo rig: `src/personagens/elenco.tsx` + poses com `atuar()`. A marca fica na palma DIREITA do Nilo (braço N). Proteja a identidade: não mude rosto, cabelo ou cores.
 - Origem: os três são do mundo real e foram puxados pelo D20 no aniversário do Nilo. Só voltam zerando o jogo; quem morre lá morre de verdade. Roupas de casa (`niloCasa`, `liaCasa`, `ivoCasa`) só em cenas do mundo real.
 - Quem chega agora precisa entender: nos primeiros segundos de cada episódio, diga ou mostre o que está em jogo sem depender do anterior.

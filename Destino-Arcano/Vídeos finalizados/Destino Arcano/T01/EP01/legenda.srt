@@ -1,119 +1,231 @@
 1
-00:00:00,160 --> 00:00:03,590
-Eu tava com QUATRO de vida, e tinha três mil mortos esperando uma
+00:00:00,100 --> 00:00:01,860
+Eu tava com quatro de vida…
 
 2
-00:00:03,590 --> 00:00:04,490
-ordem minha.
+00:00:01,860 --> 00:00:05,466
+e tinha três mil mortos esperando uma ordem minha.
 
 3
-00:00:04,490 --> 00:00:06,500
+00:00:05,900 --> 00:00:08,236
 Só que, se eu desse a ordem…
 
 4
-00:00:06,500 --> 00:00:08,366
+00:00:08,410 --> 00:00:10,386
 o meu melhor amigo morria junto.
 
 5
-00:00:08,560 --> 00:00:10,870
-Uma hora antes, era só o meu aniversário.
+00:00:11,290 --> 00:00:14,566
+Uma hora antes, era só o meu aniversário de dezoito anos.
 
 6
-00:00:10,870 --> 00:00:12,630
-Chegou uma caixa sem remetente.
+00:00:14,620 --> 00:00:16,146
+Chegou uma caixa lá em casa.
 
 7
-00:00:12,630 --> 00:00:14,150
-Dentro, só um dado.
+00:00:16,210 --> 00:00:17,276
+Sem remetente.
 
 8
-00:00:14,150 --> 00:00:16,446
-Joguei com a minha irmã, Lia, e com o Ivo.
+00:00:17,340 --> 00:00:18,236
+Sem bilhete.
 
 9
-00:00:16,820 --> 00:00:17,690
-Deu vinte…
+00:00:18,280 --> 00:00:18,986
+Sem nada.
 
 10
-00:00:17,690 --> 00:00:20,276
-e o dado puxou a gente pra dentro de um RPG!
+00:00:19,130 --> 00:00:21,206
+Dentro dela, só tinha um dado.
 
 11
-00:00:20,560 --> 00:00:22,370
-Só sai quem zerar o jogo.
+00:00:21,240 --> 00:00:22,956
+Eu chamei a minha irmã, a Lia…
 
 12
-00:00:22,370 --> 00:00:24,630
-E quem morre aqui, morre de verdade.
+00:00:22,960 --> 00:00:25,346
+e o Ivo, meu melhor amigo desde criança.
 
 13
-00:00:24,630 --> 00:00:26,050
-O Ivo virou paladino.
+00:00:25,410 --> 00:00:26,796
+Joguei o dado na mesa.
 
 14
-00:00:26,050 --> 00:00:27,510
-A Lia, maga de fogo.
+00:00:26,800 --> 00:00:27,886
+Ele rolou…
 
 15
-00:00:27,510 --> 00:00:30,330
-E eu virei a única classe que o rei manda matar.
+00:00:27,900 --> 00:00:28,726
+rolou…
 
 16
-00:00:30,330 --> 00:00:31,030
-Um golpe.
+00:00:28,790 --> 00:00:29,936
+e parou no vinte.
 
 17
-00:00:31,030 --> 00:00:32,010
-QUATRO de vida.
+00:00:30,220 --> 00:00:31,170
+Aí a mesa abriu!
 
 18
-00:00:32,010 --> 00:00:33,180
-O Ivo entrou na frente.
+00:00:31,170 --> 00:00:34,036
+E o dado puxou a gente pra dentro de um RPG!
 
 19
-00:00:33,180 --> 00:00:34,640
-A Lia abriu uma passagem…
+00:00:34,740 --> 00:00:36,430
+A gente caiu num castelo.
 
 20
-00:00:34,640 --> 00:00:36,850
-mas alguém tem que ficar segurando a porta.
+00:00:36,430 --> 00:00:37,380
+De roupa de época…
 
 21
-00:00:36,850 --> 00:00:38,566
-E na minha mão apareceu um botão.
+00:00:37,380 --> 00:00:39,956
+e com uma barra de vida em cima da cabeça.
 
 22
-00:00:38,630 --> 00:00:40,100
-Despertar exército.
+00:00:40,270 --> 00:00:43,726
+A regra era simples: só volta pra casa quem zerar o jogo.
 
 23
-00:00:40,100 --> 00:00:42,126
-Preço: a alma do Ivo.
+00:00:43,860 --> 00:00:45,336
+E quem morre lá dentro…
 
 24
-00:00:42,200 --> 00:00:45,200
-Letra A: eu acordo o exército, e perco o Ivo.
+00:00:45,370 --> 00:00:46,566
+morre de verdade.
 
 25
-00:00:45,200 --> 00:00:47,710
-Letra B: eu fujo, e deixo a minha irmã.
+00:00:47,040 --> 00:00:49,886
+Cada um tinha que encostar numa pedra e ganhar uma classe.
 
 26
-00:00:47,710 --> 00:00:49,490
-Letra C: eu me entrego.
+00:00:49,970 --> 00:00:51,426
+O Ivo virou paladino.
 
 27
-00:00:49,490 --> 00:00:50,590
-Os dois vivem…
+00:00:51,430 --> 00:00:52,926
+A Lia, maga de fogo.
 
 28
-00:00:50,590 --> 00:00:51,606
-e eu morro.
+00:00:52,980 --> 00:00:54,006
+Na minha vez…
 
 29
-00:00:51,630 --> 00:00:52,660
-O que você faria?
+00:00:54,050 --> 00:00:55,236
+a pedra rachou.
 
 30
-00:00:52,660 --> 00:00:54,126
+00:00:55,550 --> 00:00:57,146
+Monarca das Almas.
+
+31
+00:00:57,450 --> 00:01:00,146
+Cada inimigo que eu matasse virava meu soldado.
+
+32
+00:01:00,170 --> 00:01:01,050
+O problema?
+
+33
+00:01:01,050 --> 00:01:04,246
+O último cara com essa classe matou metade da humanidade.
+
+34
+00:01:04,350 --> 00:01:05,846
+Aí o rei apontou pra mim…
+
+35
+00:01:05,940 --> 00:01:07,056
+e mandou me matar.
+
+36
+00:01:07,600 --> 00:01:08,886
+Doze guardas.
+
+37
+00:01:08,960 --> 00:01:09,836
+Um golpe.
+
+38
+00:01:09,890 --> 00:01:11,016
+Quatro de vida.
+
+39
+00:01:11,050 --> 00:01:12,536
+O segundo golpe ia me matar…
+
+40
+00:01:12,620 --> 00:01:14,166
+mas o Ivo entrou na frente.
+
+41
+00:01:14,200 --> 00:01:16,156
+A Lia abriu uma passagem na parede.
+
+42
+00:01:16,230 --> 00:01:18,006
+Só que a porta fecha sozinha…
+
+43
+00:01:18,020 --> 00:01:19,666
+alguém tem que ficar segurando.
+
+44
+00:01:20,000 --> 00:01:22,096
+Foi aí que apareceu um botão na minha mão.
+
+45
+00:01:22,230 --> 00:01:23,846
+Despertar exército.
+
+46
+00:01:24,340 --> 00:01:27,676
+Três mil, quatrocentos e setenta e dois soldados.
+
+47
+00:01:27,770 --> 00:01:29,286
+Bem debaixo dos meus pés.
+
+48
+00:01:29,410 --> 00:01:30,370
+E o preço…
+
+49
+00:01:30,370 --> 00:01:32,176
+era a alma do Ivo.
+
+50
+00:01:32,850 --> 00:01:34,880
+Letra A: eu acordo o exército…
+
+51
+00:01:34,880 --> 00:01:36,146
+e perco o Ivo.
+
+52
+00:01:36,560 --> 00:01:38,940
+Letra B: eu fujo pela passagem…
+
+53
+00:01:38,940 --> 00:01:40,006
+e perco a minha irmã.
+
+54
+00:01:40,360 --> 00:01:42,456
+Letra C: eu me entrego pro rei.
+
+55
+00:01:42,590 --> 00:01:43,616
+Os dois vivem…
+
+56
+00:01:43,730 --> 00:01:44,596
+e eu morro.
+
+57
+00:01:45,210 --> 00:01:46,206
+O que você faria?
+
+58
+00:01:46,610 --> 00:01:47,786
 Comenta só a letra.

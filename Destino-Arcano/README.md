@@ -57,5 +57,5 @@ npm run campanha -- rolar EP02 fuga-porta 12 "passa sem ruído" "a porta prende 
 | `src/cenarios/` | castelo e cripta em shader, câmeras e projeção |
 | `src/fx/`, `src/ui/` | fogo, faíscas, magia, placas, vida, dano, fichas, legendas e votação |
 | `src/pecas/` | D20 em 3D, caixa, vórtice e objetos do quarto do Nilo |
-| `src/episodios/ep01/` | roteiro com tempos (`linha.json`), números e opções (`config.json`), a ordem dos 25 planos (`Episodio.tsx`) e os planos: casa, castelo e perda |
+| `src/episodios/ep01/` | roteiro com tempos (`linha.json`), números e opções (`config.json`), a ordem dos 37 planos (`Episodio.tsx`) e os planos: casa, castelo e perda |
 | `campanha/` | regras, arcos e um JSON por episódio |

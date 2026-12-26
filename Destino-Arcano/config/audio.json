@@ -23,8 +23,8 @@
     "flow": "dMdia82Ugr8cYCMyX6rr",
     "nota": "Trilha e efeitos crus ficam fora do git público. O mix pronto (public/audio/ep01/mix.m4a) e a voz estão no git, então o render funciona sem eles.",
     "voz": {
-      "id": "WHRKy0GmMNZcvhSSJYKg",
-      "nota": "ritmo 1,07x aplicado depois da geração"
+      "id": "S3XSXHUAVq61ZyHkQVXu",
+      "nota": "ritmo original, sem aceleração; as pausas extras ficam em linha.json"
     },
     "trilha": {
       "modelo": "eleven_music_v2_5",

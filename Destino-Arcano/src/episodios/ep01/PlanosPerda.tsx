@@ -12,7 +12,7 @@ import {Clarao, Faiscas, Puf} from '../../fx/efeitos';
 import {Janela, OURO, Placa, Vida, Votacao} from '../../ui/Ui';
 import {COND, TXT} from '../../ui/fontes';
 import {ARCO, ASSUSTA, P, REAL, ator, env} from './PlanosCastelo';
-const E = T.ev; const TELA = {mixBlendMode: 'screen' as const};
+const E = {...T.ev, alguem: T.ev.porta + .35, preco: T.ev.preco}; const TELA = {mixBlendMode: 'screen' as const};
 const ESPIRITO = {amb: [.75, .5, 1.7] as [number, number, number], rim: '#ffffff', sombra: .1, forca: 1};
 /** a alma descola do corpo: um duplo violeta que sobe, com fumaça. u = 0..1 */
 const Alma: React.FC<{a: AtorP; u: number; t: number; sobe?: number}> = ({a, u, t, sobe = 1}) => { if (u <= 0) return null; const q = ancora(a), h = q.k * 420 * u * sobe; return <g><ellipse cx={q.peito[0]} cy={q.peito[1]} rx={q.k * 420} ry={q.k * 620} fill="url(#gVioleta)" opacity={.55 * u} style={TELA} />
