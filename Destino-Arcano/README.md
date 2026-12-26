@@ -33,7 +33,7 @@ npm run cenarios     # assa todos os fundos (ou: npm run cenarios geral luta)
 npm run mural        # textura do mural, antes dos cenários
 npm run pecas        # guerreiros usados na legião
 npm run fichas       # folhas de poses em referencias/fichas
-npm run avatar       # marca/avatar.png
+npm run avatar       # marca/avatar.png (símbolo) e marca/avatar-nilo.png (foto de perfil)
 ```
 
 ## Votação

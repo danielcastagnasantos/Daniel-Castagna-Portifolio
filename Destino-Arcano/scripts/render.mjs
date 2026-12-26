@@ -5,7 +5,7 @@ const [modo = 'final', ep = 'ep01', faixa] = process.argv.slice(2); const EP = e
 const serveUrl = await empacota(); const base = {serveUrl, browserExecutable: navegador, logLevel: 'error'}; const comp = id => selectComposition({...base, id}); const cfg = JSON.parse(fs.readFileSync(path.join(RAIZ, `src/episodios/${ep}/config.json`), 'utf8'));
 const nome = `${serie.nome.replace(/ /g, '-')}_T01${EP}_${cfg.titulo.replace(/ /g, '-')}`; const still = async (id, output) => { await renderStill({...base, composition: await comp(id), output, frame: 0}); console.log('ok', path.relative(RAIZ, output)); };
 if (modo === 'capa') await still(`${EP}-capa`, path.join(P, 'capa.png'));
-else if (modo === 'avatar') await still('avatar', path.join(RAIZ, 'marca/avatar.png'));
+else if (modo === 'avatar') { await still('avatar', path.join(RAIZ, 'marca/avatar.png')); await still('avatar-nilo', path.join(RAIZ, 'marca/avatar-nilo.png')); }
 else if (modo === 'pecas') for (const v of [0, 1, 2]) { await renderStill({...base, composition: await comp(`legiao-${v}`), output: path.join(RAIZ, `public/cenarios/legiao-${v}.png`), scale: .5}); }
 else if (modo === 'fichas') for (const id of ['nilo', 'lia', 'ivo', 'guarda', 'rei', 'morto', 'niloCasa', 'liaCasa', 'ivoCasa']) await still(`ficha-${id}`, path.join(RAIZ, 'referencias/fichas', `${id}.png`));
 else {

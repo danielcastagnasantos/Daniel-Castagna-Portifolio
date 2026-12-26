@@ -6,11 +6,13 @@ import {Legionario} from './Sprite';
 import {ELENCO, Id} from './personagens/elenco';
 import {DUR, Ep01} from './episodios/ep01/Episodio';
 import {Avatar, Capa} from './episodios/ep01/Capa';
+import {AvatarNilo} from './AvatarNilo';
 const V = {width: serie.video.largura, height: serie.video.altura, fps: serie.video.fps};
 export const Raiz: React.FC = () => <>
   <Composition id="EP01" component={Ep01} durationInFrames={DUR} {...V} />
   <Still id="EP01-capa" component={Capa} width={V.width} height={V.height} />
   <Still id="avatar" component={Avatar} width={1080} height={1080} />
+  <Still id="avatar-nilo" component={AvatarNilo} width={1080} height={1080} />
   <Folder name="fichas">{(Object.keys(ELENCO) as Id[]).map(id => <Composition key={id} id={`ficha-${id}`} component={Folha} defaultProps={{id}} width={1920} height={1080} fps={60} durationInFrames={120} />)}</Folder>
   <Folder name="pecas">{[0, 1, 2].map(v => <Still key={v} id={`legiao-${v}`} component={Legionario} defaultProps={{v}} width={552} height={1200} />)}</Folder>
 </>;
