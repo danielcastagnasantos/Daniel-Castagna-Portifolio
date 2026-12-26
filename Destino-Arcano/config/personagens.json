@@ -1,0 +1,8 @@
+{
+  "nilo": {"nome": "Nilo", "nivel": 1},
+  "lia": {"nome": "Lia", "nivel": 1},
+  "ivo": {"nome": "Ivo", "nivel": 1},
+  "guarda": {"nome": "Guarda real"},
+  "rei": {"nome": "O Rei"},
+  "morto": {"nome": "Guerreiro da cripta"}
+}

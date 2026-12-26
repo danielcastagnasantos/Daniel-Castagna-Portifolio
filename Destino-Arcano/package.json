@@ -1,0 +1,37 @@
+{
+  "name": "destino-arcano",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test testes/*.test.mjs",
+    "cenarios": "node scripts/assar-cenarios.mjs",
+    "mural": "node scripts/mural.mjs",
+    "audio": "node scripts/montar-audio.mjs",
+    "previa": "node scripts/render.mjs previa",
+    "episodio": "node scripts/render.mjs final",
+    "capa": "node scripts/render.mjs capa",
+    "fichas": "node scripts/render.mjs fichas",
+    "avatar": "node scripts/render.mjs avatar",
+    "pecas": "node scripts/render.mjs pecas",
+    "verificar": "node scripts/verificar.mjs",
+    "campanha": "node scripts/campanha.mjs"
+  },
+  "dependencies": {
+    "@fontsource/nunito": "^6.0.0",
+    "@fontsource/roboto-condensed": "^6.0.0",
+    "@remotion/bundler": "^4.0.551",
+    "@remotion/cli": "^4.0.551",
+    "@remotion/renderer": "^4.0.551",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.551"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "typescript": "^7.1.2"
+  }
+}

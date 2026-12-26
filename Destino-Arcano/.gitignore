@@ -1,0 +1,13 @@
+node_modules/
+.tmp/
+out/
+# notas do mestre e segredos ficam fora do repositório público
+campanha/privado/
+# vídeos finais são pesados: gere de novo com npm run episodio
+*.mp4
+*.wav
+.env*
+# trilha e efeitos crus: a licença não permite redistribuir os arquivos soltos
+fontes-audio/**/*.mp3
+!fontes-audio/**/voz.mp3
+Vídeos finalizados/**/previa*

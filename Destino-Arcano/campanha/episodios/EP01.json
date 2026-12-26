@@ -1,0 +1,35 @@
+{
+  "versao": 1,
+  "episodio": "EP01",
+  "titulo": "A escolha proibida",
+  "estadoAnterior": {
+    "protagonista": {"id": "nilo", "idade": 18, "nivel": 1, "classe": null, "vida": [100, 100], "mana": [30, 30], "xp": 0, "ferimentos": []},
+    "inventario": ["roupa de cerimônia"], "magia": [], "exercito": {"disponiveis": 0, "sobComando": 0},
+    "relacoes": {"ivo": "melhor amigo", "lia": "irmã", "rei": "neutro"}, "vivos": ["nilo", "lia", "ivo", "rei"], "mortos": [],
+    "localizacao": "Câmara da pedra ritual", "dividas": [], "pistas": [], "consequencias": []
+  },
+  "eventos": [
+    {"id": "ep01-01", "tipo": "classe", "quem": "ivo", "valor": "Paladino"},
+    {"id": "ep01-02", "tipo": "classe", "quem": "lia", "valor": "Maga de fogo"},
+    {"id": "ep01-03", "tipo": "classe", "quem": "nilo", "valor": "Monarca das Almas", "nota": "A pedra ritual rachou e a marca surgiu na palma direita."},
+    {"id": "ep01-04", "tipo": "relacao", "quem": "rei", "valor": "hostil", "nota": "Ordenou a morte de Nilo."},
+    {"id": "ep01-05", "tipo": "dano", "quem": "nilo", "valor": 96, "origem": "guarda real"},
+    {"id": "ep01-06", "tipo": "bloqueio", "quem": "ivo", "valor": 0, "nota": "Segurou o segundo golpe."},
+    {"id": "ep01-07", "tipo": "passagem", "quem": "lia", "nota": "Revelou a passagem na parede esquerda."},
+    {"id": "ep01-08", "tipo": "exercito", "disponiveis": 3472, "sobComando": 0, "nota": "Comando DESPERTAR EXÉRCITO visível e não acionado."}
+  ],
+  "estadoFinal": {
+    "protagonista": {"id": "nilo", "idade": 18, "nivel": 1, "classe": "Monarca das Almas", "vida": [4, 100], "mana": [30, 30], "xp": 0, "ferimentos": ["golpe de espada"]},
+    "inventario": ["roupa de cerimônia"], "magia": ["Vincular alma (inimigo derrotado por Nilo)"], "exercito": {"disponiveis": 3472, "sobComando": 0},
+    "relacoes": {"ivo": "melhor amigo, enfrentou a guarda por Nilo", "lia": "irmã, abriu a passagem", "rei": "hostil"}, "vivos": ["nilo", "lia", "ivo", "rei"], "mortos": [],
+    "localizacao": "Câmara da pedra ritual, passagem aberta à esquerda", "dividas": ["Nilo deve a vida a Ivo"],
+    "pistas": ["Mural atrás do trono mostra o antigo monarca", "O exército já estava disponível para Nilo"], "consequencias": ["Doze guardas reais seguem na câmara", "Ivo se opôs à ordem do rei"]
+  },
+  "rolagens": [],
+  "votacao": {
+    "status": "aberta",
+    "prazo": {"publicacao": null, "regra": "até as 15h do dia seguinte à publicação", "fuso": "America/Sao_Paulo"},
+    "opcoes": {"A": "Despertar o exército", "B": "Fugir com a Lia", "C": "Me entregar ao rei"},
+    "resultado": null
+  }
+}

@@ -1,0 +1,9 @@
+# Temporada 1 · O Monarca das Almas
+
+Arcos flexíveis, adaptados às votações. Nenhum episódio é produzido antes do resultado.
+
+- EP01 a EP05: a perseguição e o primeiro preço do poder.
+- EP06 a EP12: facções, exploração de masmorras e o primeiro chefe.
+- EP13 a EP20: guerra entre reinos, alianças e uma possível traição.
+- EP21 a EP29: a origem do exército e a verdade sobre o massacre.
+- EP30: chefe colossal e a escolha que define o reino. Também termina com "Você decide".

@@ -1,0 +1,18 @@
+# Regras do mundo
+
+Cada regra só entra em cena quando afeta uma decisão. O voto define a ação. O dado define o custo ou o grau de sucesso.
+
+| Tema | Regra |
+|---|---|
+| XP | Vencer inimigo comum 25, chefe 150, objetivo do episódio 50. Nível n pede 100 × n de XP. |
+| Evolução | Cada nível dá +10 de vida máxima, +5 de mana máxima e uma melhoria escolhida no enredo. |
+| Subclasse | Escolha no nível 5, por votação. |
+| Magia | Custa mana. Vincular uma alma comum custa 5. Descanso completo recupera tudo. |
+| Alma vinculada | Precisa ser inimigo derrotado por Nilo. Luta, mas não devolve a pessoa à vida. |
+| Exército da cripta | 3.472 guerreiros. A primeira ordem pode despertá-los. No nível 1 Nilo não controla cada um. O custo aparece em pistas antes de ser cobrado. |
+| Equipamento | Só existe se estiver no inventário do estado. Um item na mão, uma armadura no corpo. |
+| Aliados | Agem por vontade própria e podem recusar um pedido. |
+| Reputação | De −3 (caçado) a +3 (herói), por facção. |
+| Ferimentos | Cada golpe grave deixa um ferimento até ser tratado: −1 no D20 em esforço físico. |
+| Morte | Quem morre continua morto. Se Nilo morrer, o público decide como o legado continua. |
+| D20 | Só com incerteza. Dificuldade e efeitos são definidos antes. 1 é falha com custo, 20 é sucesso com bônus. A rolagem é gravada uma vez e nunca refeita. |

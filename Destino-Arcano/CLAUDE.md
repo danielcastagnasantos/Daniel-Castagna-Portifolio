@@ -1,0 +1,34 @@
+# Destino Arcano: regras permanentes
+
+Série vertical de RPG "você decide". Universo, voz e trilha próprios: não misturar com outros canais. Responder em pt-BR.
+
+## Antes de escrever um episódio
+1. Leia `campanha/episodios/` em ordem, `campanha/regras.md`, `campanha/arcos.md` e, se existir, `campanha/privado/`.
+2. Rode `npm run campanha -- estado EPxx`. O `estadoFinal` do anterior é o `estadoAnterior` do novo.
+3. Sem resultado registrado, a votação está pendente: não invente votos nem produza o seguinte.
+
+## "EP01 ganhou B, produz o EP02"
+1. `npm run campanha -- resultado EP01 B` (recusa letra inválida; repetir não altera nada).
+2. Crie `campanha/episodios/EP02.json` e `src/episodios/ep02/` (config.json, linha.json, Episodio.tsx), registre em `src/Raiz.tsx`.
+3. Abra com a consequência do voto nos primeiros segundos. Termine com três novas escolhas e a votação aberta.
+4. Produza inteiro, confira e entregue sem esperar aprovação.
+
+## Produção
+- Visual 100% por código. ElevenLabs só para áudio: voz, trilha e efeitos. Não comprar créditos nem planos. Não repetir geração sem conferir se a anterior saiu.
+- Voz do Nilo e origem dos sons: `config/audio.json`. Mesma voz para falas citadas.
+- 1080×1920, 60 FPS, H.264 yuv420p, AAC 48 kHz, 45 a 60 s.
+- Personagens só pelo rig: `src/personagens/elenco.tsx` + poses com `atuar()`. A marca fica na palma DIREITA do Nilo (braço N). Proteja a identidade: não mude rosto, cabelo ou cores.
+- Eixo da câmara: rei ao fundo no alto, pedra no centro, guardas à direita, Lia e passagem à esquerda.
+- Nada imóvel: `respira()`, piscadas, fogo, poeira. Caminhada por `andar()` com pé plantado.
+- Vida, dano, exército e opções vêm de `config.json` do episódio e precisam bater com o JSON da campanha (há teste).
+- Legenda entre 68% e 73% da altura. Lateral direita e rodapé livres. Sem legenda sobre o menu, que fica 7 s ou mais.
+- Confira quadros do gancho, contato, reação e menu, e rode `npm test` e `npm run verificar`.
+
+## Entrega
+Só três coisas: vídeo completo com música, capa e legenda do post com hashtags. Não enviar prévia nem versão sem música.
+
+## Limites
+- Não publicar, agendar, criar contas nem responder seguidores sem autorização.
+- O repositório é público: `campanha/privado/`, gravações de referência e segredos nunca entram no git.
+- D20 só com incerteza, com dificuldade e efeitos definidos antes. A rolagem fica gravada e não se refaz.
+- Quem morre continua morto.

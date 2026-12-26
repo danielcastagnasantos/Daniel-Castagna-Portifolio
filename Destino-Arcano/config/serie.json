@@ -1,0 +1,10 @@
+{
+  "nome": "Destino Arcano",
+  "temporada": 1,
+  "tituloTemporada": "O Monarca das Almas",
+  "idioma": "pt-BR",
+  "fuso": "America/Sao_Paulo",
+  "publicacao": "19:00",
+  "encerramentoVotos": "15:00",
+  "video": {"largura": 1080, "altura": 1920, "fps": 60}
+}
