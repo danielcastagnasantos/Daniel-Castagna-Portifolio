@@ -1,0 +1,271 @@
+{
+ "_leia": "Gerado por gera_montagem.py; montado por scripts/montar_sequencia.py",
+ "vel": 1.22,
+ "inicio": 0.1,
+ "fim": 0.1,
+ "falas": true,
+ "batida": [
+  0.5107999999999999,
+  0
+ ],
+ "sequencia": [
+  {
+   "t": "Toda noite, às dez, a minha cidade inteira DORME… e me OBEDECE.",
+   "f": "n3",
+   "p": 0.45,
+   "si": 0.2,
+   "v": 1.22
+  },
+  {
+   "t": "Eu assisti o resto do VÍDEO.",
+   "f": "n3",
+   "p": 0.45,
+   "bat": 0.5,
+   "v": 1.22
+  },
+  {
+   "t": "Padeiro, o BOLO!",
+   "f": "na",
+   "p": 0.15,
+   "v": 1.05,
+   "si": 0.2
+  },
+  {
+   "t": "Florista, as FLORES!",
+   "f": "nb",
+   "p": 0.3,
+   "v": 1.05,
+   "si": 0.2
+  },
+  {
+   "t": "Prefeito… mais ARROZ!",
+   "f": "na",
+   "p": 0.55,
+   "v": 1.05,
+   "si": 0.35
+  },
+  {
+   "t": "Eu tava ensaiando… um CASAMENTO.",
+   "f": "n3",
+   "p": 0.5,
+   "bat": 0.5,
+   "si": 0.3,
+   "v": 1.22
+  },
+  {
+   "t": "Aí a noiva chegou.",
+   "f": "n3",
+   "p": 0.55,
+   "bat": 0.5,
+   "v": 1.15
+  },
+  {
+   "t": "E a bateria… ACABOU.",
+   "f": "n3",
+   "p": 0.55,
+   "bat": 0.5,
+   "si": 0.35,
+   "v": 1.15
+  },
+  {
+   "t": "NÃO! Quem é a NOIVA?!",
+   "f": "na",
+   "p": 4.6,
+   "v": 1.08,
+   "si": 0.3
+  },
+  {
+   "t": "Eu precisava ficar ACORDADO.",
+   "f": "n3",
+   "p": 0.4,
+   "bat": 0.5,
+   "v": 1.22
+  },
+  {
+   "t": "Dez CAFÉS. Um balde de GELO. E fita adesiva.",
+   "f": "n3",
+   "p": 0.85,
+   "bat": 0.5,
+   "si": 0.35,
+   "v": 1.22
+  },
+  {
+   "t": "Dez da noite.",
+   "f": "n3",
+   "p": 0.7,
+   "bat": 1,
+   "v": 1.1
+  },
+  {
+   "t": "Nana, neném…",
+   "f": "mae",
+   "p": 0.3,
+   "ate": 2.3,
+   "v": 1.0,
+   "g": 4,
+   "af": "highpass=f=420,lowpass=f=2600,aecho=0.8:0.7:90|210:0.35|0.2"
+  },
+  {
+   "t": "Foi aí que eu OUVI.",
+   "f": "n3",
+   "p": 0.45,
+   "v": 1.12
+  },
+  {
+   "t": "E alguém… enfiou o dedo no meu ouvido.",
+   "f": "n3",
+   "p": 0.75,
+   "si": 0.35,
+   "v": 1.15
+  },
+  {
+   "t": "Você tá ACORDADA?!",
+   "f": "na",
+   "p": 0.3,
+   "v": 1.08
+  },
+  {
+   "t": "Shhh. Protetor de ouvido. Desde o primeiro DIA.",
+   "f": "marina",
+   "p": 0.35,
+   "v": 1.14,
+   "de": 2.44,
+   "si": 0.2
+  },
+  {
+   "t": "Protetor de QUÊ?",
+   "f": "na",
+   "p": 0.3,
+   "v": 1.08
+  },
+  {
+   "t": "Da sua MÃE.",
+   "f": "marina",
+   "p": 0.7,
+   "v": 1.05
+  },
+  {
+   "t": "Nana, neném…",
+   "f": "mae",
+   "p": 0.3,
+   "de": 2.45,
+   "ate": 5.12,
+   "v": 1.08,
+   "g": 2,
+   "af": "highpass=f=260,lowpass=f=4200,aecho=0.8:0.6:70|150:0.25|0.15"
+  },
+  {
+   "t": "MÃE?!",
+   "f": "nb",
+   "p": 0.4,
+   "v": 1.05
+  },
+  {
+   "t": "É pra você dormir CEDO, filho!",
+   "f": "mae",
+   "p": 1.75,
+   "v": 1.1,
+   "si": 0.25
+  },
+  {
+   "t": "Ela canta pra MIM… e cai a cidade INTEIRA.",
+   "f": "n3",
+   "p": 0.55,
+   "bat": 0.5,
+   "si": 0.3,
+   "v": 1.22
+  },
+  {
+   "t": "Tá. Mas e a noiva?",
+   "f": "na",
+   "p": 0.55,
+   "v": 1.1,
+   "si": 0.25
+  },
+  {
+   "t": "Você me pediu em casamento… trinta e OITO vezes. Dormindo.",
+   "f": "marina",
+   "p": 0.45,
+   "v": 1.14,
+   "si": 0.3
+  },
+  {
+   "t": "E você disse o QUÊ?",
+   "f": "na",
+   "p": 0.4,
+   "v": 1.08
+  },
+  {
+   "t": "Trinta e oito SIM.",
+   "f": "marina",
+   "p": 0.55,
+   "v": 1.05
+  },
+  {
+   "t": "E por que não me CONTOU?!",
+   "f": "na",
+   "p": 0.4,
+   "v": 1.1
+  },
+  {
+   "t": "Eu queria ouvir… ACORDADO.",
+   "f": "marina",
+   "p": 0.8,
+   "v": 1.05,
+   "si": 0.35
+  },
+  {
+   "t": "Então eu ajoelhei.",
+   "f": "n3",
+   "p": 0.6,
+   "v": 1.1
+  },
+  {
+   "t": "Marina… você quer casar comi…",
+   "f": "na",
+   "p": 2.0,
+   "v": 1.02,
+   "ate": 19.66,
+   "si": 0.4
+  },
+  {
+   "t": "Trinta e NOVE.",
+   "f": "marina",
+   "p": 5.7,
+   "v": 1.05
+  },
+  {
+   "t": "No dia seguinte, eu acordei… CASADO.",
+   "f": "n3",
+   "p": 0.45,
+   "bat": 1,
+   "si": 0.3,
+   "v": 1.15
+  },
+  {
+   "t": "Eu perdi o meu CASAMENTO?!",
+   "f": "na",
+   "p": 0.4,
+   "v": 1.1
+  },
+  {
+   "t": "Eu FILMEI.",
+   "f": "marina",
+   "p": 0.6,
+   "v": 1.05
+  },
+  {
+   "t": "Quer ver de NOVO?",
+   "f": "mae",
+   "p": 0.15,
+   "v": 1.1
+  },
+  {
+   "t": "Nana, neném…",
+   "f": "mae",
+   "p": 0.75,
+   "ate": 2.3,
+   "v": 1.12
+  }
+ ]
+}

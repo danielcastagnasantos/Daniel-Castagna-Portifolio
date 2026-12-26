@@ -1,0 +1,197 @@
+{
+ "_leia": "Gerado por gera_montagem.py; montado por scripts/montar_sequencia.py",
+ "vel": 1.22,
+ "inicio": 0.5,
+ "fim": 0.1,
+ "falas": true,
+ "batida": [
+  0.5107999999999999,
+  0
+ ],
+ "sequencia": [
+  {
+   "t": "Nessa cidade, todo mundo APAGA às dez da noite.",
+   "f": "n1",
+   "p": 0.35,
+   "v": 1.2
+  },
+  {
+   "t": "Em PÉ. No meio da rua.",
+   "f": "n1",
+   "p": 0.3,
+   "v": 1.22
+  },
+  {
+   "t": "Povo de Santa Fidélia! Eu prometo que eu…",
+   "f": "pref",
+   "p": 1.0,
+   "v": 1.14,
+   "ate": 3.4
+  },
+  {
+   "t": "No meio da FRASE.",
+   "f": "n1",
+   "p": 0.45,
+   "v": 1.22
+  },
+  {
+   "t": "E ninguém sabe por QUÊ.",
+   "f": "n1",
+   "p": 0.7,
+   "bat": 1,
+   "v": 1.15
+  },
+  {
+   "t": "Só que eu comecei a acordar… CANSADO.",
+   "f": "n1",
+   "p": 0.4,
+   "bat": 1,
+   "si": 0.3,
+   "v": 1.22
+  },
+  {
+   "t": "De pé SUJO.",
+   "f": "n1",
+   "p": 0.4,
+   "bat": 0.5,
+   "v": 1.22
+  },
+  {
+   "t": "De GRAVATA.",
+   "f": "n1",
+   "p": 0.4,
+   "bat": 0.5,
+   "v": 1.22
+  },
+  {
+   "t": "E com ARROZ no cabelo.",
+   "f": "n1",
+   "p": 0.5,
+   "bat": 0.5,
+   "v": 1.22
+  },
+  {
+   "t": "E não era só EU.",
+   "f": "n1",
+   "p": 0.35,
+   "bat": 0.5,
+   "v": 1.22
+  },
+  {
+   "t": "Quem foi que assou um bolo de TRÊS andares?!",
+   "f": "padeiro",
+   "p": 0.35,
+   "v": 1.15
+  },
+  {
+   "t": "Cadê TODAS as minhas flores?!",
+   "f": "flor",
+   "p": 0.45,
+   "v": 1.12
+  },
+  {
+   "t": "Só a minha namorada dizia que tava tudo bem.",
+   "f": "n1",
+   "p": 0.3,
+   "bat": 0.5,
+   "v": 1.22
+  },
+  {
+   "t": "Eu? Dormi feito uma PEDRA.",
+   "f": "marina",
+   "p": 0.6,
+   "v": 1.1,
+   "si": 0.25
+  },
+  {
+   "t": "Aí eu escondi uma CÂMERA na praça.",
+   "f": "n1",
+   "p": 2.6,
+   "bat": 0.5,
+   "v": 1.22
+  },
+  {
+   "t": "Dez da noite.",
+   "f": "n3",
+   "p": 2.0,
+   "bat": 1,
+   "v": 1.08
+  },
+  {
+   "t": "No dia seguinte, eu dei o PLAY.",
+   "f": "n2",
+   "p": 0.55,
+   "bat": 1,
+   "si": 0.2,
+   "v": 1.22
+  },
+  {
+   "t": "Dez e UM.",
+   "f": "n2",
+   "p": 0.75,
+   "bat": 1,
+   "v": 1.1
+  },
+  {
+   "t": "Abriu uma porta. Depois OUTRA. Depois… TODAS.",
+   "f": "n2",
+   "p": 0.7,
+   "bat": 1,
+   "v": 1.12,
+   "si": 0.4
+  },
+  {
+   "t": "A cidade INTEIRA andando. De olho FECHADO.",
+   "f": "n2",
+   "p": 0.6,
+   "bat": 1,
+   "v": 1.12,
+   "si": 0.3
+  },
+  {
+   "t": "Todo mundo OBEDECENDO… um cara em cima do palco.",
+   "f": "n2",
+   "p": 0.55,
+   "bat": 1,
+   "v": 1.14,
+   "si": 0.35
+  },
+  {
+   "t": "Eu dei ZOOM.",
+   "f": "n2",
+   "p": 0.55,
+   "bat": 1,
+   "v": 1.12
+  },
+  {
+   "t": "Mais ZOOM.",
+   "f": "n2",
+   "p": 1.15,
+   "bat": 1,
+   "v": 1.1
+  },
+  {
+   "t": "Era EU.",
+   "f": "n2",
+   "p": 1.5,
+   "v": 1.0
+  },
+  {
+   "t": "Shhh… ele tá FILMANDO.",
+   "f": "na",
+   "p": 1.25,
+   "v": 1.0,
+   "de": 0.17,
+   "ate": 2.72,
+   "si": 0.35
+  },
+  {
+   "t": "Hoje eu não vou dormir. Eu JURO que eu não vou…",
+   "f": "n2",
+   "p": 2.6,
+   "bat": 1,
+   "v": 1.12,
+   "si": 0.3
+  }
+ ]
+}

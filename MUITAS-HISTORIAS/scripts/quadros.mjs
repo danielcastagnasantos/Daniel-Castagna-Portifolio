@@ -8,6 +8,8 @@ const achar = () => { if (process.env.CHROME) return process.env.CHROME; const b
 const exe = achar();
 fs.mkdirSync(out, { recursive: true });
 const serveUrl = await bundle({ entryPoint: path.resolve('src/index.ts'), publicDir: path.resolve('assets') });
+// o pacote copia todo o assets/ para /tmp: apaga na saída, senão o disco enche
+process.on('exit', () => fs.rmSync(serveUrl, { recursive: true, force: true }));
 const br = await openBrowser('chrome', { browserExecutable: exe, chromiumOptions: { gl: 'swangle' } });
 for (const id of ids.split(',')) {
   const composition = await selectComposition({ serveUrl, id, puppeteerInstance: br, browserExecutable: exe });

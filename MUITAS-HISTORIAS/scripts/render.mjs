@@ -10,6 +10,8 @@ const id = arg('comp', 'EP01'), saida = arg('saida', 'videos-finalizados/EP01_Su
 const achar = () => { if (process.env.CHROME) return process.env.CHROME; const b = '/opt/pw-browsers'; if (!fs.existsSync(b)) return undefined; const st = [b]; while (st.length) { const d = st.pop(); for (const f of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, f.name); if (f.isDirectory()) st.push(p); else if (/headless[_-]shell$/.test(f.name)) return p; } } };
 const browserExecutable = achar();
 const serveUrl = await bundle({ entryPoint: path.resolve('src/index.ts'), publicDir: path.resolve('assets') });
+// o pacote copia todo o assets/ para /tmp: apaga na saída, senão o disco enche
+process.on('exit', () => fs.rmSync(serveUrl, { recursive: true, force: true }));
 const composition = await selectComposition({ serveUrl, id, browserExecutable });
 const de = Math.round(+arg('de', 0) * composition.fps), ate = Math.min(composition.durationInFrames, Math.round(+arg('ate', 1e6) * composition.fps));
 fs.mkdirSync('.tmp', { recursive: true }); fs.mkdirSync(path.dirname(saida), { recursive: true });

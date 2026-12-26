@@ -76,5 +76,7 @@ O EP07 também: folha de modelos em `Folha-EP07`, objetos em `src/props/Ipe.tsx`
 
 O EP08 também: etiquetas de data, lupa e armadura em `src/props/Data.tsx`, e `npm run audio:ep08`, `render:ep08` e `capa:ep08`.
 
+O EP09 e o EP10 são as Partes 1 e 2 de uma história: Santa Fidélia à noite em `src/environments/FideliaNoite.tsx`, objetos em `src/props/Sono.tsx`, e `npm run audio:ep09`, `render:ep09`, `capa:ep09` (idem `ep10`).
+
 ## Criar o próximo episódio
 Veja `episodes/_MODELO/COMO-CRIAR.md`. As próximas histórias estão em `episodes/PROXIMOS.md`.

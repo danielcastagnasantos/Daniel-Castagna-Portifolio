@@ -127,5 +127,15 @@ Pedido do dono do projeto em 25/12/2026. Em todo vídeo, mande só três coisas:
 - **Som** gerado por `episodes/EP08/gera_som.py`. **Áudio-assinatura** a 1,25x, com 0,85x a 0,95x no susto e na visita da Morte. Frases cantadas: "I don't know what to do" (pânico), "I just stay in my room too long" (trancados), "Things just really aren't that bad" (depois de "MORRI!").
 - **Vozes** (ElevenLabs, nenhuma clonada): Vito e narrador = "Micael"; Juca = "Gabriel – Casual"; Morte = "Lucinda"; dona Cida = "Bianca"; chefe = "Wallace".
 
+## Decisões do EP09 e do EP10 (Partes 1 e 2)
+- **Uma história em duas partes**, em Santa Fidélia (EP05). A Parte 1 termina no cartão PARTE 2; a Parte 2 se explica na primeira frase para quem não viu a outra.
+- **Pistas nunca comentadas na Parte 1**: cornetas de som (`Corneta`, `PosteSom`), protetor laranja da Marina (`Plugs`), arroz, gravata, bolo, flores. Só a noiva é circulada, no cartão final.
+- **Explicação**: a mãe do Nando canta no alto-falante para ele dormir cedo e a cidade cai junto. Dormindo, ele ensaia o casamento. A Marina usa protetor de ouvido e já disse sim 38 vezes.
+- **Cenário** em `src/environments/FideliaNoite.tsx`; objetos em `src/props/Sono.tsx`; elenco com voz em `src/characters/ElencoFidelia.tsx` (`elenco(fala)`, cada episódio passa a sua). `Apaga` derruba qualquer personagem num instante.
+- **Efeitos novos**: `dong`, `ronco`, `ronco2`, `estatica`, `tombo`.
+- **Áudio-assinatura** a 1,25x, com 0,85x abafado quando sai da corneta. Frases cantadas: "I just stay in my room too long" (EP09); "I don't know what to do", "I got a nice mom" e "But I finally got a girlfriend and she's the bomb" (EP10).
+- **Vozes** (ElevenLabs, nenhuma clonada): Nando = "Micael"; Marina = "Rebeca"; mãe = "Marilita"; prefeito = "Davi"; florista = "Prister"; padeiro = "Pedro".
+- **Disco**: `render.mjs` e `quadros.mjs` apagam o pacote temporário ao sair; cada um copia o `assets/` inteiro para `/tmp`.
+
 ## Segurança
 Chaves de API nunca entram no repositório. Nada é publicado automaticamente em rede social.
