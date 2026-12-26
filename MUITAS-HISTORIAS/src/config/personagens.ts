@@ -111,3 +111,9 @@ export const BRUNO = d({ id: 'bruno', seed: 104, estilo: 'curto', pele: '#8D5A3A
 export const BARBEIRO7 = d({ id: 'barb7', seed: 105, estilo: 'topete', pele: '#E8B48A', cabelo: '#C9772E', iris: '#3E8E5A', roupa: 'camisa', cor: '#F2F5FF', cor2: '#fff', calca: '#2A2044', sapato: '#1B1630', larg: 246, bigode: '#C9772E' });
 export const DENTISTA = d({ id: 'dentista', seed: 106, estilo: 'rabo', pele: '#9C6440', cabelo: '#241618', iris: '#6B4A2A', roupa: 'blazer', cor: '#E9FBFF', cor2: '#59C3B4', calca: '#3C7F96', sapato: '#FFFFFF', larg: 232 });
 export const CHEFE = d({ id: 'chefe7', seed: 107, estilo: 'topete', pele: '#F6C9A0', cabelo: '#8E93A8', iris: '#4C8DDB', roupa: 'blazer', cor: '#5B2A86', cor2: '#FFFFFF', calca: '#3A1A5A', sapato: '#1B1630', pernas: 206, tronco: 262, larg: 292, gravata: '#FFD93B' });
+// EP08 — Vito (vê a data da morte), Juca (o melhor amigo) e o cara do pastel.
+export const VITO = d({ id: 'vito', seed: 108, estilo: 'topete', pele: '#F3C49C', cabelo: '#2B1D3A', iris: '#3E8E5A', roupa: 'moletom', cor: '#6CC04A', cor2: '#3F8F2E', calca: '#3A4A7C', sapato: '#FFFFFF', pernas: 200, tronco: 244, larg: 226 });
+/** De armadura: a calça foi amarrar a porta, sobrou a samba-canção. */
+export const VITO_CUECA = d({ ...VITO, id: 'vito2', calca: '#F3C49C', sapato: '#FFFFFF' });
+export const JUCA = d({ id: 'juca', seed: 109, estilo: 'cacheado', pele: '#8D5A3A', cabelo: '#2A1A1C', iris: '#5A3A20', roupa: 'camiseta', cor: '#FF6B4A', cor2: '#FFE28A', calca: '#4B4F63', sapato: '#FFD93B', pernas: 180, tronco: 252, larg: 292, mangaCurta: true });
+export const PASTEL = d({ id: 'pasteleiro', seed: 110, estilo: 'careca', pele: '#F0BE96', cabelo: '#6B3A2A', iris: '#4C7A9B', roupa: 'camiseta', cor: '#3FC1C9', cor2: '#fff', calca: '#6B7285', sapato: '#7A5A3C', pernas: 170, tronco: 262, larg: 330, mangaCurta: true, barba: '#6B3A2A' });

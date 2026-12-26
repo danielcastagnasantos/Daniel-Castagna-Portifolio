@@ -117,5 +117,15 @@ Pedido do dono do projeto em 25/12/2026. Em todo vídeo, mande só três coisas:
 - **Áudio-assinatura** a 1,25x, com 0,85x na parte sincera. Dentro da história, é a música da cabeça da Lia: para no apagão. Frases cantadas nos vãos: "I don't know what to do" (depois de "MÚSICA"), "I just stay in my room too long" (vergonha) e "But I finally got a girlfriend" (festa).
 - **Vozes** (ElevenLabs, nenhuma clonada): narrador e Téo = "Micael"; Lia = "Mayla"; Cláudio = "Pedro"; Bruno = "Davi"; seu Joaquim = "Manoel Lopes"; Orelha = "Sergio Funny"; barbeiro = "BETINHO"; dentista = "Rebeca"; chefe = "Wallace".
 
+## Decisões do EP08
+- **Mesmo universo do EP06**: voltam a Morte e a dona Cida. Novos: Vito (narrador; Caio e Nando já existiam), Juca, o cara do pastel e o chefe.
+- **A letra miúda está em todas as etiquetas desde o primeiro quadro** (`Data`, em `src/props/Data.tsx`): 2090 "de sede" e "de fome", SEXTA "de vergonha", sete datas "de rir", HOJE "de rir". Nunca destacar antes de "Você leu a letra MIÚDA?".
+- **Cor da etiqueta**: branca = longe, amarela = breve, vermelha = hoje.
+- **O Vito não vê a própria data** (o espelho mostra "???"). Quem vê é a Morte.
+- **A sala** tem duas versões: a do Juca e a `SalaFofa`, forrada de colchão depois que ele tranca tudo.
+- **Laço**: "A sua, por exemplo…" termina no enquadramento do primeiro quadro, com a etiqueta VOCÊ · HOJE; a música termina na batida 79 e recomeça na 79.
+- **Som** gerado por `episodes/EP08/gera_som.py`. **Áudio-assinatura** a 1,25x, com 0,85x a 0,95x no susto e na visita da Morte. Frases cantadas: "I don't know what to do" (pânico), "I just stay in my room too long" (trancados), "Things just really aren't that bad" (depois de "MORRI!").
+- **Vozes** (ElevenLabs, nenhuma clonada): Vito e narrador = "Micael"; Juca = "Gabriel – Casual"; Morte = "Lucinda"; dona Cida = "Bianca"; chefe = "Wallace".
+
 ## Segurança
 Chaves de API nunca entram no repositório. Nada é publicado automaticamente em rede social.

@@ -23,6 +23,9 @@ import { FolhaEP06 } from './FolhaEP06';
 import { CapaEP07 } from './episodes/EP07/Capa';
 import { EP07 } from './episodes/EP07/Episodio';
 import { DURACAO as DUR07 } from './episodes/EP07/planos';
+import { CapaEP08 } from './episodes/EP08/Capa';
+import { EP08 } from './episodes/EP08/Episodio';
+import { DURACAO as DUR08 } from './episodes/EP08/planos';
 import { FolhaEP07 } from './FolhaEP07';
 import { FolhaEP05 } from './FolhaEP05';
 import { FolhaEP04 } from './FolhaEP04';
@@ -36,7 +39,9 @@ export const Root: React.FC = () => (
     <Composition id="EP04" component={EP04} width={L} height={A} fps={FPS} durationInFrames={Math.round(DUR04 * FPS)} defaultProps={{ som: false, legendas: true }} />
     <Composition id="EP05" component={EP05} width={L} height={A} fps={FPS} durationInFrames={Math.round(DUR05 * FPS)} defaultProps={{ som: false, legendas: true }} />
     <Composition id="EP07" component={EP07} width={L} height={A} fps={FPS} durationInFrames={Math.round(DUR07 * FPS)} defaultProps={{ som: false, legendas: true }} />
+    <Composition id="EP08" component={EP08} width={L} height={A} fps={FPS} durationInFrames={Math.round(DUR08 * FPS)} defaultProps={{ som: false, legendas: true }} />
     <Composition id="EP06" component={EP06} width={L} height={A} fps={FPS} durationInFrames={Math.round(DUR06 * FPS)} defaultProps={{ som: false, legendas: true }} />
+    <Still id="EP08-Capa" component={CapaEP08} width={L} height={A} />
     <Still id="EP07-Capa" component={CapaEP07} width={L} height={A} />
     <Still id="EP06-Capa" component={CapaEP06} width={L} height={A} />
     <Still id="EP05-Capa" component={CapaEP05} width={L} height={A} />

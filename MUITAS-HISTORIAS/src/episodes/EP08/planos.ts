@@ -1,0 +1,56 @@
+import type { Plano } from '../../transitions/LinhaDoTempo';
+import * as B1 from './cenas/bloco1';
+import * as B2 from './cenas/bloco2';
+import * as B3 from './cenas/bloco3';
+import { b } from './voz';
+/** Duração total: 211 batidas. A última fala ("A sua, por exemplo…") emenda na primeira. */
+export const DURACAO = b(211);
+/** Todo corte cai numa batida (ou perto dela) da música-assinatura a 1,25x. */
+export const PLANOS: Plano[] = [
+  { id: 'abertura', a: b(0), C: B1.Abertura },
+  { id: 'aparece', a: b(4), C: B1.Aparece },
+  { id: 'pastel', a: b(8), C: B1.Pastel },
+  { id: 'academia', a: b(12.5), C: B1.Academia, entra: 'chicote' },
+  { id: 'a-toa', a: b(17.2), C: B1.Toa },
+  { id: 'chefe', a: b(21.5), C: B1.Chefe },
+  { id: 'paga-hoje', a: b(25.2), C: B1.PagaHoje },
+  { id: 'cida-ri', a: b(32.4), C: B1.CidaRi },
+  { id: 'sete-datas', a: b(39.8), C: B1.SeteDatas },
+  { id: 'gato', a: b(43.5), C: B1.Gato },
+  { id: 'espelho', a: b(47.5), C: B1.Espelho },
+  { id: 'amigo', a: b(52.5), C: B1.Amigo },
+  { id: 'hoje', a: b(57.7), C: B1.Hoje },
+  { id: 'que-cara', a: b(61), C: B1.QueCara },
+  { id: 'panico-1', a: b(66.5), C: B2.PanicoA },
+  { id: 'panico-2', a: b(70.8), C: B2.PanicoB },
+  { id: 'meia-noite', a: b(75), C: B2.MeiaNoite },
+  { id: 'embrulha', a: b(78), C: B2.Embrulha },
+  { id: 'mexer', a: b(81.9), C: B2.Mexer },
+  { id: 'tirei', a: b(89), C: B2.Tirei },
+  { id: 'volta', a: b(92.4), C: B2.Volta },
+  { id: 'em-mim', a: b(95.9), C: B2.EmMim },
+  { id: 'posso-ir', a: b(99.8), C: B2.PossoIr },
+  { id: 'trancados', a: b(105.3), C: B2.Trancados },
+  { id: 'onze', a: b(110.7), C: B2.Onze },
+  { id: 'bateram', a: b(114.2), C: B2.Bateram },
+  { id: 'boa-noite', a: b(121.5), C: B2.BoaNoite },
+  { id: 'leva-eu', a: b(124.7), C: B2.LevaEu },
+  { id: 'domino', a: b(128.2), C: B2.Domino },
+  { id: 'data-dele', a: b(134.2), C: B2.DataDele },
+  { id: 'nao-e-meu', a: b(137.8), C: B2.NaoEhMeu },
+  { id: 'letra-miuda', a: b(145.7), C: B3.LetraMiuda },
+  { id: 'armadura', a: b(150.3), C: B3.Armadura },
+  { id: 'ri-1', a: b(152.4), C: B3.RiA },
+  { id: 'ri-2', a: b(156.4), C: B3.RiB },
+  { id: 'ta-tudo-bem', a: b(160.7), C: B3.TaTudoBem },
+  { id: 'todo-mundo', a: b(168), C: B3.TodoMundo },
+  { id: 'cida-sete', a: b(172), C: B3.CidaSete },
+  { id: 'chefe-sexta', a: b(177.2), C: B3.ChefeSexta },
+  { id: 'e-eu', a: b(183), C: B3.EEu },
+  { id: 'de-que', a: b(190.2), C: B3.DeQue },
+  { id: 'olha-tras', a: b(192.8), C: B3.OlhaTras },
+  { id: 'janelona', a: b(196), C: B3.Janelona },
+  { id: 'de-vergonha', a: b(199.6), C: B3.DeVergonha },
+  { id: 'leio', a: b(204), C: B3.Leio },
+  { id: 'a-sua', a: b(207.7), C: B3.Sua },
+];

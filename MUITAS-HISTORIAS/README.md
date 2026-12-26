@@ -74,5 +74,7 @@ O EP06 segue o mesmo caminho: folha de modelos em `Folha-EP06`, objetos em `src/
 
 O EP07 também: folha de modelos em `Folha-EP07`, objetos em `src/props/Ipe.tsx` (balão de pensamento, fone, gelo), prédio e elevador em `src/environments/Ipe.tsx`, e `npm run audio:ep07`, `render:ep07` e `capa:ep07`.
 
+O EP08 também: etiquetas de data, lupa e armadura em `src/props/Data.tsx`, e `npm run audio:ep08`, `render:ep08` e `capa:ep08`.
+
 ## Criar o próximo episódio
 Veja `episodes/_MODELO/COMO-CRIAR.md`. As próximas histórias estão em `episodes/PROXIMOS.md`.
