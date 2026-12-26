@@ -1,5 +1,6 @@
 import React from 'react';
-import {AbsoluteFill, Audio, staticFile, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame} from 'remotion';
+import {Abertura, DUR_ABERTURA} from './abertura/Abertura';
 import T from './tempos.json';
 import C from './config.json';
 import {camera, projeta} from '../../cenarios/camera';
@@ -12,7 +13,8 @@ import {Clarao, Faiscas, Fogo, Puf, Rachadura, Rastro} from '../../fx/efeitos';
 import {Botao, Dano, FichaClasse, Grupo, Legenda, PainelExercito, Placa, Vida, Votacao} from '../../ui/Ui';
 import {carregaFontes} from '../../ui/fontes';
 carregaFontes();
-const E = T.ev; export const DUR = T.quadros; const FIM = T.dur;
+const E = T.ev; /** quadros da abertura e do episódio inteiro */
+export const DUR = DUR_ABERTURA + T.quadros; const FIM = T.dur;
 const env = (t: number) => { const f = Math.round(t * 60); return ((T.env[f] ?? 0) + (T.env[f - 1] ?? 0) + (T.env[f + 1] ?? 0)) / 3; };
 type P = {t: number; u: number; d: number}; // tempo global, 0..1 no plano, segundos desde o corte
 const ator = (id: AtorP['id'], t: number, pose: Pose, em: [number, number, number], cam: string, o: Partial<AtorP> = {}): AtorP => ({id, t, pose, em, cam: camera(cam), ...o});
@@ -137,5 +139,6 @@ const P23: React.FC<P> = ({t, u, d}) => { const c = 'final'; const A = E.agora; 
 /** o comando já aparece escrito no botão: a legenda não repete */
 const LEG_TELA = (T.grupos as Grupo[]).filter(g => g.p[0].p !== 'Despertar');
 export const PLANOS: [string, number, React.FC<P>][] = [['gancho', 0, P1], ['rei', E.rei - .12, P2], ['laminas', E.matar - .1, P3], ['mao-na-pedra', E.pedra - .03, P4], ['cerimonia', E.cerimonia - .06, P5], ['ivo', E.ivo - .05, P6], ['lia', E.lia - .05, P7], ['rachadura', E.vez - .06, P8], ['classe', E.classe - .14, P9], ['habilidade', E.cada - .06, P10], ['mural', E.ultimo - .05, P11], ['rei-reage', E.reiVolta - .02, P12], ['doze', E.doze - .06, P13], ['golpe', E.um - .1, P14], ['quatro', E.fiquei - .06, P15], ['bloqueio', E.segundo - .05, P16], ['passagem', E.irma - .06, P17], ['olhar', E.soque - .05, P18], ['botao', E.botao - .13, P19], ['olhos', E.quantos - .08, P20], ['legiao', E.tres - .05, P21], ['pes', E.bem - .05, P22], ['escolha', E.agora - .1, P23]];
-export const Ep01: React.FC<{som?: boolean}> = ({som = true}) => { const t = useCurrentFrame() / 60; let i = 0; while (i + 1 < PLANOS.length && Math.round(PLANOS[i + 1][1] * 60) <= Math.round(t * 60)) i++; const t0 = Math.round(PLANOS[i][1] * 60) / 60, t1 = PLANOS[i + 1]?.[1] ?? FIM; const Pl = PLANOS[i][2];
-  return <AbsoluteFill style={{background: '#000'}}><Pl key={i} t={t} d={t - t0} u={clamp((t - t0) / (t1 - t0))} /><svg width={1080} height={1920} style={{position: 'absolute'}}><Legenda grupos={LEG_TELA} t={t} ate={E.agora - .05} /></svg>{som && <Audio src={staticFile('audio/ep01/mix.m4a')} />}</AbsoluteFill>; };
+const Corpo: React.FC = () => { const t = useCurrentFrame() / 60; let i = 0; while (i + 1 < PLANOS.length && Math.round(PLANOS[i + 1][1] * 60) <= Math.round(t * 60)) i++; const t0 = Math.round(PLANOS[i][1] * 60) / 60, t1 = PLANOS[i + 1]?.[1] ?? FIM; const Pl = PLANOS[i][2];
+  return <AbsoluteFill style={{background: '#000'}}><Pl key={i} t={t} d={t - t0} u={clamp((t - t0) / (t1 - t0))} /><svg width={1080} height={1920} style={{position: 'absolute'}}><Legenda grupos={LEG_TELA} t={t} ate={E.agora - .05} /></svg></AbsoluteFill>; };
+export const Ep01: React.FC<{som?: boolean}> = ({som = true}) => <AbsoluteFill><Sequence durationInFrames={DUR_ABERTURA}><Abertura /></Sequence><Sequence from={DUR_ABERTURA} durationInFrames={T.quadros}><Corpo /></Sequence>{som && <Audio src={staticFile('audio/ep01/mix.m4a')} />}</AbsoluteFill>;

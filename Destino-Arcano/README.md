@@ -17,6 +17,7 @@ npm run audio        # opcional: refaz o mix (precisa da trilha e dos efeitos em
 npm run previa       # primeiros 5 segundos, em 60 FPS
 npm run episodio     # vídeo completo com música
 npm run capa
+npm run episodio -- ep01 so=a   # refaz só a abertura e junta com o corpo já renderizado
 npm run verificar    # resolução, FPS, codecs, duração, trechos pretos, volume, mono
 ```
 
@@ -55,5 +56,7 @@ npm run campanha -- rolar EP02 fuga-porta 12 "passa sem ruído" "a porta prende 
 | `src/personagens/` | desenho de cada personagem |
 | `src/cenarios/` | castelo e cripta em shader, câmeras e projeção |
 | `src/fx/`, `src/ui/` | fogo, faíscas, magia, placas, vida, dano, fichas, legendas e votação |
+| `src/pecas/` | D20 em 3D, caixa, vórtice e objetos do quarto do Nilo |
 | `src/episodios/ep01/` | roteiro com tempos, números e os 23 planos |
+| `src/episodios/ep01/abertura/` | roteiro e os 10 planos que contam como eles entraram no jogo |
 | `campanha/` | regras, arcos e um JSON por episódio |

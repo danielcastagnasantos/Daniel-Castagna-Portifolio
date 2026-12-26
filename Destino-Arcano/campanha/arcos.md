@@ -2,6 +2,7 @@
 
 Arcos flexíveis, adaptados às votações. Nenhum episódio é produzido antes do resultado.
 
+- Motor da temporada: zerar o jogo para voltar pra casa. Quem mandou a caixa com o dado continua sem resposta até haver uma votação que leve a ela.
 - EP01 a EP05: a perseguição e o primeiro preço do poder.
 - EP06 a EP12: facções, exploração de masmorras e o primeiro chefe.
 - EP13 a EP20: guerra entre reinos, alianças e uma possível traição.

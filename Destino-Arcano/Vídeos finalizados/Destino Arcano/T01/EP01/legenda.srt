@@ -1,99 +1,143 @@
 1
-00:00:00,237 --> 00:00:03,660
-Eu tava no nível um e o rei já tinha mandado me matar.
+00:00:00,237 --> 00:00:02,746
+Eu vim parar dentro de um RPG.
 
 2
-00:00:03,660 --> 00:00:05,796
-Tudo porque eu encostei numa pedra.
+00:00:02,960 --> 00:00:06,896
+No meu aniversário de dezoito anos, chegou uma caixa sem remetente.
 
 3
-00:00:05,800 --> 00:00:07,200
-Era a escolha de classe.
+00:00:07,040 --> 00:00:08,716
+Dentro, só um dado.
 
 4
-00:00:07,200 --> 00:00:09,120
-Meu amigo Ivo virou paladino.
+00:00:08,727 --> 00:00:12,046
+Fui jogar com a minha irmã, Lia, e o meu melhor amigo, Ivo.
 
 5
-00:00:09,120 --> 00:00:10,970
-Minha irmã, maga de fogo.
+00:00:12,100 --> 00:00:12,956
+Rolei…
 
 6
-00:00:10,970 --> 00:00:12,160
-Na minha vez…
+00:00:13,280 --> 00:00:14,296
+deu vinte.
 
 7
-00:00:12,160 --> 00:00:13,676
-a pedra rachou.
+00:00:14,550 --> 00:00:16,546
+E o dado puxou a gente pra dentro!
 
 8
-00:00:14,140 --> 00:00:15,846
-Monarca das Almas.
+00:00:17,080 --> 00:00:20,116
+Acordei num castelo, com nível e barra de vida.
 
 9
-00:00:16,220 --> 00:00:19,030
-Cada inimigo que eu matasse podia virar meu soldado.
+00:00:20,270 --> 00:00:22,666
+Pra voltar pra casa, tem que zerar o jogo.
 
 10
-00:00:19,030 --> 00:00:22,310
-O último cara com essa classe matou metade da humanidade.
+00:00:22,950 --> 00:00:24,266
+E quem morre aqui…
 
 11
-00:00:22,310 --> 00:00:24,506
-Doze guardas vieram pra cima de mim.
+00:00:24,450 --> 00:00:25,686
+morre de verdade.
 
 12
-00:00:24,740 --> 00:00:25,656
-Um golpe.
+00:00:26,087 --> 00:00:29,510
+Eu tava no nível um e o rei já tinha mandado me matar.
 
 13
-00:00:26,000 --> 00:00:27,630
-Fiquei com quatro de vida.
+00:00:29,510 --> 00:00:31,646
+Tudo porque eu encostei numa pedra.
 
 14
-00:00:27,630 --> 00:00:30,330
-O segundo… o Ivo segurou.
+00:00:31,650 --> 00:00:33,050
+Era a escolha de classe.
 
 15
-00:00:30,330 --> 00:00:32,046
-Minha irmã abriu uma passagem.
+00:00:33,050 --> 00:00:34,970
+Meu amigo Ivo virou paladino.
 
 16
-00:00:32,230 --> 00:00:34,730
-Só que apareceu um botão na minha mão.
+00:00:34,970 --> 00:00:36,820
+Minha irmã, maga de fogo.
 
 17
-00:00:34,730 --> 00:00:36,446
-Despertar exército.
+00:00:36,820 --> 00:00:38,010
+Na minha vez…
 
 18
-00:00:36,820 --> 00:00:38,596
-Quantos soldados eu tinha?
+00:00:38,010 --> 00:00:39,526
+a pedra rachou.
 
 19
-00:00:39,060 --> 00:00:41,816
-Três mil quatrocentos e setenta e dois.
+00:00:39,990 --> 00:00:41,696
+Monarca das Almas.
 
 20
-00:00:42,220 --> 00:00:44,096
-Bem debaixo dos meus pés.
+00:00:42,070 --> 00:00:44,880
+Cada inimigo que eu matasse podia virar meu soldado.
 
 21
-00:00:44,480 --> 00:00:45,396
-E agora?
+00:00:44,880 --> 00:00:48,160
+O último cara com essa classe matou metade da humanidade.
 
 22
-00:00:45,480 --> 00:00:48,040
-Acordo o exército, fujo com a minha irmã…
+00:00:48,160 --> 00:00:50,356
+Doze guardas vieram pra cima de mim.
 
 23
-00:00:48,040 --> 00:00:49,516
-ou me entrego pro rei?
+00:00:50,590 --> 00:00:51,506
+Um golpe.
 
 24
-00:00:49,590 --> 00:00:50,440
-Você decide.
+00:00:51,850 --> 00:00:53,480
+Fiquei com quatro de vida.
 
 25
-00:00:50,440 --> 00:00:52,636
+00:00:53,480 --> 00:00:56,180
+O segundo… o Ivo segurou.
+
+26
+00:00:56,180 --> 00:00:57,896
+Minha irmã abriu uma passagem.
+
+27
+00:00:58,080 --> 00:01:00,580
+Só que apareceu um botão na minha mão.
+
+28
+00:01:00,580 --> 00:01:02,296
+Despertar exército.
+
+29
+00:01:02,670 --> 00:01:04,446
+Quantos soldados eu tinha?
+
+30
+00:01:04,910 --> 00:01:07,666
+Três mil quatrocentos e setenta e dois.
+
+31
+00:01:08,070 --> 00:01:09,946
+Bem debaixo dos meus pés.
+
+32
+00:01:10,330 --> 00:01:11,246
+E agora?
+
+33
+00:01:11,330 --> 00:01:13,890
+Acordo o exército, fujo com a minha irmã…
+
+34
+00:01:13,890 --> 00:01:15,366
+ou me entrego pro rei?
+
+35
+00:01:15,440 --> 00:01:16,290
+Você decide.
+
+36
+00:01:16,290 --> 00:01:18,486
 Comenta A, B ou C.

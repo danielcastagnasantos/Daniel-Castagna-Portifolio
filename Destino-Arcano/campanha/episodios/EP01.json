@@ -2,6 +2,13 @@
   "versao": 1,
   "episodio": "EP01",
   "titulo": "A escolha proibida",
+  "origem": {
+    "resumo": "No aniversário de 18 anos do Nilo chegou uma caixa sem remetente com um D20. Ele jogou com a Lia e o Ivo, tirou 20 e o dado puxou os três para dentro do jogo.",
+    "mundo": "Os três são do mundo real. Acordaram no castelo já com roupa de cerimônia, nível e barra de vida.",
+    "objetivo": "Zerar o jogo para voltar pra casa",
+    "morte": "Quem morre no jogo morre de verdade. Existe uma vida só.",
+    "emAberto": ["Quem mandou a caixa"]
+  },
   "estadoAnterior": {
     "protagonista": {"id": "nilo", "idade": 18, "nivel": 1, "classe": null, "vida": [100, 100], "mana": [30, 30], "xp": 0, "ferimentos": []},
     "inventario": ["roupa de cerimônia"], "magia": [], "exercito": {"disponiveis": 0, "sobComando": 0},
@@ -23,7 +30,7 @@
     "inventario": ["roupa de cerimônia"], "magia": ["Vincular alma (inimigo derrotado por Nilo)"], "exercito": {"disponiveis": 3472, "sobComando": 0},
     "relacoes": {"ivo": "melhor amigo, enfrentou a guarda por Nilo", "lia": "irmã, abriu a passagem", "rei": "hostil"}, "vivos": ["nilo", "lia", "ivo", "rei"], "mortos": [],
     "localizacao": "Câmara da pedra ritual, passagem aberta à esquerda", "dividas": ["Nilo deve a vida a Ivo"],
-    "pistas": ["Mural atrás do trono mostra o antigo monarca", "O exército já estava disponível para Nilo"], "consequencias": ["Doze guardas reais seguem na câmara", "Ivo se opôs à ordem do rei"]
+    "pistas": ["O dado chegou em uma caixa sem remetente", "Mural atrás do trono mostra o antigo monarca", "O exército já estava disponível para Nilo"], "consequencias": ["Doze guardas reais seguem na câmara", "Ivo se opôs à ordem do rei"]
   },
   "rolagens": [],
   "votacao": {

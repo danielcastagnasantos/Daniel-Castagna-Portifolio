@@ -71,7 +71,7 @@ export const Boneco: React.FC<BonecoProps> = ({f, p, t, vista = 'tq', x = 0, y =
   // saia: a barra acompanha os joelhos e a inércia
   const L = f.saia ?? 190; const Saia = () => { if (!L) return null; const c = f.cinto ? -44 : -40; const q0 = add(e.quadril, rot([T(-80), c], p.lean)), q1 = add(e.quadril, rot([T(76), c], p.lean));
     const xs = [e.jN[0], e.jL[0], e.pN[0], e.pL[0]]; const kf = clamp((L - 60) / 330); const mn = lerp(Math.min(xs[0], xs[1]), Math.min(xs[2], xs[3]), kf * .6), mx = lerp(Math.max(xs[0], xs[1]), Math.max(xs[2], xs[3]), kf * .6);
-    const yb = e.quadril[1] + L - Math.abs(mx - mn) * .1; const xa = Math.min(q0[0] - 16 - L * .09, mn - 52) + p.saia * .6, xb = Math.max(q1[0] + 14 + L * .08, mx + 48) + p.saia * .8; const m = f.torso;
+    const yb = e.quadril[1] + L - (L < 60 ? 0 : Math.abs(mx - mn) * .1); const curta = L < 60; /* barra de moletom: não acompanha os joelhos */ const xa = curta ? q0[0] - 9 : Math.min(q0[0] - 16 - L * .09, mn - 52) + p.saia * .6, xb = curta ? q1[0] + 9 : Math.max(q1[0] + 14 + L * .08, mx + 48) + p.saia * .8; const m = f.torso;
     const cv = (u: number, v: number): V => { const top = mix(q0, q1, u); const bt: V = [lerp(xa, xb, u), yb + Math.sin(u * Math.PI) * 16 + Math.sin(u * 9 + t * 2.4) * 3]; const q = mix(top, bt, v); return [q[0] + Math.sin(v * 2.6) * p.saia * .14, q[1]]; };
     const linha = (us: number[], v: number) => us.map(u => cv(u, v)).map(q => `${n2(q[0])} ${n2(q[1])}`).join('L'); const us = Array.from({length: 13}, (_, i) => i / 12), vs = [0, .25, .5, .75, 1];
     const lado = (u: number) => vs.map(v => cv(u, v)).map(q => `${n2(q[0])} ${n2(q[1])}`); const dd = `M${lado(0).join('L')}L${linha(us, 1)}L${lado(1).reverse().join('L')}Z`;

@@ -13,6 +13,8 @@ export const LUZ = {
   fundo: {amb: [.60, .48, .44], rim: '#d98a48', sombra: .5, forca: .7} as Luz,
   passagem: {amb: [.70, .74, .92], rim: '#8fd0ff', sombra: .55, forca: 1, lado: -1} as Luz,
   violeta: {amb: [.80, .76, .80], rim: '#b98aff', sombra: .58, forca: 1} as Luz,
+  quarto: {amb: [1.0, .90, .80], rim: '#ffbe78', sombra: .42, forca: .85} as Luz,
+  vortice: {amb: [.86, .74, 1.0], rim: '#e6c4ff', sombra: .45, forca: 1} as Luz,
   cripta: {amb: [.30, .34, .62], rim: '#5a78d8', sombra: .7, forca: .7} as Luz,
 };
 export type AtorP = {id: Id; pose: Pose; t: number; em: [number, number, number]; cam: Cam; espelha?: boolean; luz?: Luz; sem?: number; marca?: number; vista?: Vista; extra?: Record<string, number>; sol?: number; brilho?: number; sombra?: number; filtro?: boolean; escala?: number};
@@ -29,7 +31,7 @@ export const Fundo: React.FC<{nome: string; ext?: string; x?: number; y?: number
 export const Palco: React.FC<{fundo: string; t: number; u: number; mov?: Mov; tochas?: boolean; escuro?: number; tom?: string; tomOp?: number; poeira?: boolean; limpo?: boolean; corPoeira?: string; children?: React.ReactNode; frente?: React.ReactNode; sobreFundo?: React.ReactNode}> = ({fundo, t, u, mov = {}, tochas = true, escuro = 0, tom, tomOp = .2, poeira = true, limpo, corPoeira, children, frente, sobreFundo}) => {
   const c = camera(fundo); const e = passo(u, 0, 1, 'lin'); const z = lerp(mov.zoom?.[0] ?? 1, mov.zoom?.[1] ?? 1.04, e); const p0 = mov.pan?.[0] ?? [0, 0], p1 = mov.pan?.[1] ?? [0, 0]; const tr = mov.treme ?? 0; const px = lerp(p0[0], p1[0], e) + Math.sin(t * 91) * tr + Math.sin(t * .9) * 3, py = lerp(p0[1], p1[1], e) + Math.cos(t * 77) * tr + Math.cos(t * .7) * 3; const f = mov.foco ?? [540, 900];
   const m = `translate(${n2(f[0] + px)} ${n2(f[1] + py)}) scale(${z.toFixed(5)}) rotate(${mov.giro ?? 0}) translate(${-f[0]} ${-f[1]})`;
-  const luzes: React.ReactNode[] = []; if (tochas && c.cena !== 'cripta') for (let k = 3; k >= 0; k--) for (const s of [-1, 1]) { const w = [s * 2.23, 2.12, 1.6 + 3.4 * (k - 1)]; const q = projeta(c, w); if (q.z > .5 && q.x > -300 && q.x < 1380) luzes.push(<Fogo key={k + '' + s} x={q.x} y={q.y} k={q.m * .34} t={t} s={k * 2 + s} brilho={.8} />); }
+  const luzes: React.ReactNode[] = []; if (tochas && !c.cena) for (let k = 3; k >= 0; k--) for (const s of [-1, 1]) { const w = [s * 2.23, 2.12, 1.6 + 3.4 * (k - 1)]; const q = projeta(c, w); if (q.z > .5 && q.x > -300 && q.x < 1380) luzes.push(<Fogo key={k + '' + s} x={q.x} y={q.y} k={q.m * .34} t={t} s={k * 2 + s} brilho={.8} />); }
   return <AbsoluteFill style={{background: '#0a0706', overflow: 'hidden'}}><svg width={LARG} height={ALT} viewBox={`0 0 ${LARG} ${ALT}`} style={{position: 'absolute'}}><DefsFx /><defs><radialGradient id="vinheta" cx=".5" cy=".46" r=".75"><stop offset=".45" stopColor="#060304" stopOpacity="0" /><stop offset="1" stopColor="#060304" stopOpacity=".86" /></radialGradient><linearGradient id="pe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#050304" stopOpacity="0" /><stop offset="1" stopColor="#050304" stopOpacity=".72" /></linearGradient></defs>
     <g transform={m}><Fundo nome={fundo} />{escuro > 0 && <rect x={-60} y={-60} width={1200} height={2040} fill="#050309" opacity={escuro} />}{luzes}{sobreFundo}{children}</g>
     {tom && <rect width={LARG} height={ALT} fill={tom} opacity={tomOp} style={{mixBlendMode: 'soft-light'}} />}{poeira && <Poeira t={t} cor={corPoeira} />}

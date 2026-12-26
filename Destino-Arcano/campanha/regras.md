@@ -14,5 +14,6 @@ Cada regra só entra em cena quando afeta uma decisão. O voto define a ação. 
 | Aliados | Agem por vontade própria e podem recusar um pedido. |
 | Reputação | De −3 (caçado) a +3 (herói), por facção. |
 | Ferimentos | Cada golpe grave deixa um ferimento até ser tratado: −1 no D20 em esforço físico. |
-| Morte | Quem morre continua morto. Se Nilo morrer, o público decide como o legado continua. |
+| Objetivo | Nilo, Lia e Ivo vieram do mundo real pelo D20. Só voltam pra casa quando o jogo for zerado (EP30). |
+| Morte | Existe uma vida só. Quem morre no jogo morre de verdade e continua morto. Se Nilo morrer, o público decide como o legado continua. |
 | D20 | Só com incerteza. Dificuldade e efeitos são definidos antes. 1 é falha com custo, 20 é sucesso com bônus. A rolagem é gravada uma vez e nunca refeita. |

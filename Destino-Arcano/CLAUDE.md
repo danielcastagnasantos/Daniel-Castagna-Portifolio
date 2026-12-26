@@ -16,8 +16,10 @@ Série vertical de RPG "você decide". Universo, voz e trilha próprios: não mi
 ## Produção
 - Visual 100% por código. ElevenLabs só para áudio: voz, trilha e efeitos. Não comprar créditos nem planos. Não repetir geração sem conferir se a anterior saiu.
 - Voz do Nilo e origem dos sons: `config/audio.json`. Mesma voz para falas citadas.
-- 1080×1920, 60 FPS, H.264 yuv420p, AAC 48 kHz, 45 a 60 s.
+- 1080×1920, 60 FPS, H.264 yuv420p, AAC 48 kHz, 45 a 60 s. Exceção: o EP01 tem uma abertura de 26 s que conta a origem (82 s no total).
 - Personagens só pelo rig: `src/personagens/elenco.tsx` + poses com `atuar()`. A marca fica na palma DIREITA do Nilo (braço N). Proteja a identidade: não mude rosto, cabelo ou cores.
+- Origem: os três são do mundo real e foram puxados pelo D20 no aniversário do Nilo. Só voltam zerando o jogo; quem morre lá morre de verdade. Roupas de casa (`niloCasa`, `liaCasa`, `ivoCasa`) só em cenas do mundo real.
+- Quem chega agora precisa entender: nos primeiros segundos de cada episódio, diga ou mostre o que está em jogo sem depender do anterior.
 - Eixo da câmara: rei ao fundo no alto, pedra no centro, guardas à direita, Lia e passagem à esquerda.
 - Nada imóvel: `respira()`, piscadas, fogo, poeira. Caminhada por `andar()` com pé plantado.
 - Vida, dano, exército e opções vêm de `config.json` do episódio e precisam bater com o JSON da campanha (há teste).
