@@ -1,0 +1,8 @@
+node_modules/
+out/
+# quadros filmados (alguns GB); recrie com cinema/filmar.sh e cinema/revelar.py
+public/filme/
+cinema/painel/
+# o modelo do carro tem 171 MB; ver CREDITOS.md
+cinema/*.blend
+__pycache__/
