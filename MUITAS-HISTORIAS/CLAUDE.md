@@ -106,5 +106,16 @@ Pedido do dono do projeto em 25/12/2026. Em todo vídeo, mande só três coisas:
 - **Áudio-assinatura** a 1,25x, com 0,85x na chegada da Morte e na confissão. Frases cantadas nos vãos: "I don't know what to do" (corrida até a vó) e "Things just really aren't that bad" (bolo).
 - **Vozes** (ElevenLabs, nenhuma clonada): narrador e Zeca = "Micael"; Morte = "Lucinda"; dona Cida = "Bianca".
 
+## Decisões do EP07
+- **Flor do Ipê, por dentro do elevador**: Téo (narrador, mora no térreo) e Lia. Voltam Cláudio, Bruno, seu Joaquim e o Orelha.
+- **A narração é o pensamento do Téo**, e o prédio inteiro ouve. Por isso a legenda faz parte da cena: ele cutuca a palavra "LEGENDA!" e ela encolhe em "pensar BAIXO" (`Episodio.tsx`).
+- **Pistas da virada**: os vizinhos olham para o Téo no primeiro "pensamentos", o fone aparece na orelha da Lia, os vizinhos tapam os ouvidos em "PAZ" e a Lia espera quando ele pensa "é HOJE". Nunca destacar.
+- **Balão de pensamento** (`Pensa`, em `src/props/Ipe.tsx`) recorta o que está dentro. A voz pensada tem eco curto e a boca fica fechada.
+- **Cenário acompanha a câmera**: todo cenário precisa estar dentro de `Camada`. Fora dela, o zoom só mexe nos personagens.
+- **Laço**: o último plano entra pelo poço do elevador e emenda na `Abertura`; a música termina na batida 79 e recomeça na 79.
+- **Som** gerado por `episodes/EP07/gera_som.py`, a partir dos tempos das palavras.
+- **Áudio-assinatura** a 1,25x, com 0,85x na parte sincera. Dentro da história, é a música da cabeça da Lia: para no apagão. Frases cantadas nos vãos: "I don't know what to do" (depois de "MÚSICA"), "I just stay in my room too long" (vergonha) e "But I finally got a girlfriend" (festa).
+- **Vozes** (ElevenLabs, nenhuma clonada): narrador e Téo = "Micael"; Lia = "Mayla"; Cláudio = "Pedro"; Bruno = "Davi"; seu Joaquim = "Manoel Lopes"; Orelha = "Sergio Funny"; barbeiro = "BETINHO"; dentista = "Rebeca"; chefe = "Wallace".
+
 ## Segurança
 Chaves de API nunca entram no repositório. Nada é publicado automaticamente em rede social.

@@ -20,6 +20,10 @@ import { CapaEP06 } from './episodes/EP06/Capa';
 import { EP06 } from './episodes/EP06/Episodio';
 import { DURACAO as DUR06 } from './episodes/EP06/planos';
 import { FolhaEP06 } from './FolhaEP06';
+import { CapaEP07 } from './episodes/EP07/Capa';
+import { EP07 } from './episodes/EP07/Episodio';
+import { DURACAO as DUR07 } from './episodes/EP07/planos';
+import { FolhaEP07 } from './FolhaEP07';
 import { FolhaEP05 } from './FolhaEP05';
 import { FolhaEP04 } from './FolhaEP04';
 import { FolhaElenco, FolhaExpressoes, FolhaPoses, FolhaOrelha, FolhaChurras } from './Folhas';
@@ -31,7 +35,9 @@ export const Root: React.FC = () => (
     <Composition id="EP03" component={EP03} width={L} height={A} fps={FPS} durationInFrames={Math.round(DUR03 * FPS)} defaultProps={{ som: false, legendas: true }} />
     <Composition id="EP04" component={EP04} width={L} height={A} fps={FPS} durationInFrames={Math.round(DUR04 * FPS)} defaultProps={{ som: false, legendas: true }} />
     <Composition id="EP05" component={EP05} width={L} height={A} fps={FPS} durationInFrames={Math.round(DUR05 * FPS)} defaultProps={{ som: false, legendas: true }} />
+    <Composition id="EP07" component={EP07} width={L} height={A} fps={FPS} durationInFrames={Math.round(DUR07 * FPS)} defaultProps={{ som: false, legendas: true }} />
     <Composition id="EP06" component={EP06} width={L} height={A} fps={FPS} durationInFrames={Math.round(DUR06 * FPS)} defaultProps={{ som: false, legendas: true }} />
+    <Still id="EP07-Capa" component={CapaEP07} width={L} height={A} />
     <Still id="EP06-Capa" component={CapaEP06} width={L} height={A} />
     <Still id="EP05-Capa" component={CapaEP05} width={L} height={A} />
     <Still id="EP02-Capa" component={CapaEP02} width={L} height={A} />
@@ -41,6 +47,7 @@ export const Root: React.FC = () => (
     <Still id="Folha-Poses" component={FolhaPoses} width={1920} height={1480} />
     <Still id="Folha-Elenco" component={FolhaElenco} width={1920} height={1480} />
     <Still id="Folha-EP04" component={FolhaEP04} width={1920} height={1480} />
+    <Still id="Folha-EP07" component={FolhaEP07} width={1920} height={1480} />
     <Still id="Folha-EP06" component={FolhaEP06} width={1920} height={1480} />
     <Still id="Folha-EP05" component={FolhaEP05} width={1920} height={1480} />
     <Still id="Folha-Orelha" component={FolhaOrelha} width={1920} height={1480} />

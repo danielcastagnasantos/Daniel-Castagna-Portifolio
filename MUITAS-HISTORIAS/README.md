@@ -72,5 +72,7 @@ O elenco do EP05 usa o rig comum (`src/config/personagens.ts`); folha de modelos
 
 O EP06 segue o mesmo caminho: folha de modelos em `Folha-EP06`, objetos em `src/props/Zeca.tsx` (piano, foice-maquininha, dominó, ficha, bolo), casa da vó em `src/environments/CasaVo.tsx`, e `npm run audio:ep06`, `render:ep06` e `capa:ep06`.
 
+O EP07 também: folha de modelos em `Folha-EP07`, objetos em `src/props/Ipe.tsx` (balão de pensamento, fone, gelo), prédio e elevador em `src/environments/Ipe.tsx`, e `npm run audio:ep07`, `render:ep07` e `capa:ep07`.
+
 ## Criar o próximo episódio
 Veja `episodes/_MODELO/COMO-CRIAR.md`. As próximas histórias estão em `episodes/PROXIMOS.md`.

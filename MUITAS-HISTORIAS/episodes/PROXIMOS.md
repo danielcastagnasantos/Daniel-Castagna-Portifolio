@@ -1,14 +1,14 @@
 # Próximas histórias (ideias, nada produzido ainda)
 
-- EP07 — O garoto que lê pensamentos
 - EP08 — O garoto que sabe o dia em que todo mundo vai morrer
 - EP09 — A garota que acorda sem lembrar do dia anterior
 - EP10 — O menino que descobre que é um robô
 - EP11 — O garoto que volta no tempo
 - EP12 — A cidade onde todo mundo dorme às 22h
 
-Produzidos: EP01 — Superpoderes · EP02 — Orelha · EP03 — Vida Secreta do Orelha · EP04 — O Craude tirou 8 mil prints · EP05 — Nessa cidade todo mundo trai a namorada, menos eu · EP06 — O garoto que não consegue morrer.
+Produzidos: EP01 — Superpoderes · EP02 — Orelha · EP03 — Vida Secreta do Orelha · EP04 — O Craude tirou 8 mil prints · EP05 — Nessa cidade todo mundo trai a namorada, menos eu · EP06 — O garoto que não consegue morrer · EP07 — O garoto que lê pensamentos.
 O Orelha e os vizinhos do Condomínio Flor do Ipê podem aparecer em qualquer uma das próximas. Pergunta em aberto do EP03: quem parou na vaga do Cláudio?
 Pergunta em aberto do EP04: quem estava em cima do armário quando o print 8.001 foi tirado?
 Santa Fidélia (EP05) pode voltar: o que o Nando faz quando a sogra inclusa resolve morar junto?
 EP06: a dona Cida e a Morte podem voltar (EP08 é um encaixe natural: quem sabe a data é a prancheta dela).
+EP07: o Téo e a Lia podem voltar. O prédio inteiro ainda ouve o que ele pensa.

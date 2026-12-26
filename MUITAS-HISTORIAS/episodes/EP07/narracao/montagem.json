@@ -1,0 +1,337 @@
+{
+ "_leia": "Gerado por gera_montagem.py; montado por scripts/montar_sequencia.py",
+ "vel": 1.3,
+ "inicio": 0.12,
+ "fim": 0.1,
+ "falas": true,
+ "batida": [
+  0.5107999999999999,
+  0
+ ],
+ "coros": [
+  {
+   "linha": 42,
+   "dur": 1.12,
+   "vozes": [
+    [
+     "claudio",
+     3.56,
+     4.5600000000000005,
+     1,
+     0.0,
+     -3
+    ],
+    [
+     "bruno",
+     6.48,
+     7.72,
+     1,
+     0.02,
+     -2
+    ],
+    [
+     "joaquim",
+     4.720000000000001,
+     5.88,
+     1,
+     0.03,
+     -4
+    ]
+   ]
+  }
+ ],
+ "sequencia": [
+  {
+   "t": "Eu leio pensamentos.",
+   "f": "narrador",
+   "p": 0.12,
+   "v": 1.2
+  },
+  {
+   "t": "E é a pior coisa… que já me aconteceu.",
+   "f": "narrador",
+   "p": 0.55,
+   "si": 0.18,
+   "v": 1.28
+  },
+  {
+   "t": "Ninguém fala o que pensa.",
+   "f": "narrador",
+   "p": 0.15,
+   "bat": 1,
+   "v": 1.3
+  },
+  {
+   "t": "Ficou ÓTIMO!",
+   "f": "barbeiro",
+   "p": 0.12,
+   "v": 1.1
+  },
+  {
+   "t": "Meu Deus do céu…",
+   "f": "barbeiro",
+   "p": 0.12,
+   "af": "highpass=f=190,aecho=0.85:0.55:38|83:0.34|0.2",
+   "v": 1.1
+  },
+  {
+   "t": "Pode relaxar…",
+   "f": "dentista",
+   "p": 0.1,
+   "bat": 0.5,
+   "v": 1.15
+  },
+  {
+   "t": "É o meu PRIMEIRO dente!",
+   "f": "dentista",
+   "p": 0.12,
+   "af": "highpass=f=190,aecho=0.85:0.55:38|83:0.34|0.2",
+   "v": 1.1
+  },
+  {
+   "t": "Aqui somos uma FAMÍLIA!",
+   "f": "chefe",
+   "p": 0.1,
+   "bat": 0.5,
+   "v": 1.2
+  },
+  {
+   "t": "Hora extra… sem pagar.",
+   "f": "chefe",
+   "p": 0.3,
+   "af": "highpass=f=190,aecho=0.85:0.55:38|83:0.34|0.2",
+   "si": 0.2,
+   "v": 1.15
+  },
+  {
+   "t": "Quem parou… na minha VAGA?",
+   "f": "claudio",
+   "p": 0.15,
+   "af": "highpass=f=190,aecho=0.85:0.55:38|83:0.34|0.2",
+   "bat": 1,
+   "si": 0.2,
+   "v": 1.15
+  },
+  {
+   "t": "Quem é o neném? Sou EU!",
+   "f": "bruno",
+   "p": 0.15,
+   "af": "highpass=f=190,aecho=0.85:0.55:38|83:0.34|0.2",
+   "si": 0.28,
+   "v": 1.2
+  },
+  {
+   "t": "Eu derrubo todos eles.",
+   "f": "joaquim",
+   "p": 0.15,
+   "af": "highpass=f=190,aecho=0.85:0.55:38|83:0.34|0.2",
+   "v": 1.15
+  },
+  {
+   "t": "Alguém aqui… tem PRESUNTO.",
+   "f": "orelha",
+   "p": 0.55,
+   "af": "highpass=f=190,aecho=0.85:0.55:38|83:0.34|0.2",
+   "v": 1.0,
+   "si": 0.25
+  },
+  {
+   "t": "Aí, um dia… ela entrou.",
+   "f": "narrador",
+   "p": 0.55,
+   "bat": 1,
+   "si": 0.3,
+   "v": 1.15
+  },
+  {
+   "t": "E da cabeça dela… só saía MÚSICA.",
+   "f": "narrador",
+   "p": 4.35,
+   "si": 0.35,
+   "v": 1.15
+  },
+  {
+   "t": "Quatro andares de PAZ.",
+   "f": "narrador",
+   "p": 0.45,
+   "bat": 1,
+   "v": 1.15
+  },
+  {
+   "t": "Passei três meses andando de elevador.",
+   "f": "narrador2",
+   "p": 0.35,
+   "bat": 1,
+   "v": 1.3
+  },
+  {
+   "t": "Eu moro no TÉRREO.",
+   "f": "narrador",
+   "p": 0.9,
+   "v": 1.12
+  },
+  {
+   "t": "Todo dia, eu pensava: é HOJE.",
+   "f": "narrador",
+   "p": 0.5,
+   "bat": 1,
+   "si": 0.3,
+   "v": 1.2
+  },
+  {
+   "t": "Bom… elevador!",
+   "f": "teo",
+   "p": 2.5,
+   "si": 0.42,
+   "v": 1.05
+  },
+  {
+   "t": "Até que acabou a luz.",
+   "f": "narrador",
+   "p": 0.7,
+   "bat": 1,
+   "v": 1.15
+  },
+  {
+   "t": "E a música… parou.",
+   "f": "narrador",
+   "p": 1.0,
+   "si": 0.4,
+   "v": 1.12
+  },
+  {
+   "t": "Foi aí que eu gelei.",
+   "f": "narrador",
+   "p": 0.55,
+   "v": 1.15
+  },
+  {
+   "t": "Era… um FONE?!",
+   "f": "teo",
+   "p": 0.4,
+   "v": 1.05,
+   "si": 0.3
+  },
+  {
+   "t": "É pra não ouvir… VOCÊ.",
+   "f": "lia",
+   "p": 0.8,
+   "si": 0.4,
+   "v": 1.05
+  },
+  {
+   "t": "Você NARRA!",
+   "f": "lia",
+   "p": 0.45,
+   "v": 1.1
+  },
+  {
+   "t": "Olha aí! Tem até LEGENDA!",
+   "f": "lia2",
+   "p": 1.25,
+   "v": 1.1,
+   "si": 0.25
+  },
+  {
+   "t": "Não… eu penso TÃO alto assim?",
+   "f": "narrador",
+   "p": 0.4,
+   "si": 0.35,
+   "v": 1.15
+  },
+  {
+   "t": "Pensa.",
+   "f": "claudio",
+   "p": 0.22,
+   "v": 1.05
+  },
+  {
+   "t": "Pensa.",
+   "f": "orelha",
+   "p": 0.55,
+   "v": 1.0
+  },
+  {
+   "t": "Mas eu nunca falei nada!",
+   "f": "teo",
+   "p": 0.3,
+   "v": 1.15
+  },
+  {
+   "t": "Três meses nessa NOVELA!",
+   "f": "joaquim",
+   "p": 0.3,
+   "v": 1.18
+  },
+  {
+   "t": "Eu torci TANTO!",
+   "f": "bruno",
+   "p": 0.65,
+   "v": 1.15
+  },
+  {
+   "t": "Você me aguentou três meses?",
+   "f": "teo",
+   "p": 0.25,
+   "v": 1.1
+  },
+  {
+   "t": "Por quê?",
+   "f": "teo",
+   "p": 0.6,
+   "v": 1.0
+  },
+  {
+   "t": "Eu só usava UM fone.",
+   "f": "lia",
+   "p": 0.5,
+   "v": 1.0
+  },
+  {
+   "t": "…Pra não perder o final.",
+   "f": "lia",
+   "p": 1.1,
+   "v": 1.0
+  },
+  {
+   "t": "Me chama pra sair…",
+   "f": "lia",
+   "p": 1.0,
+   "af": "highpass=f=190,aecho=0.85:0.55:38|83:0.34|0.2",
+   "v": 0.95
+  },
+  {
+   "t": "Quer SAIR comigo?",
+   "f": "teo",
+   "p": 0.75,
+   "v": 1.05
+  },
+  {
+   "t": "A gente tá PRESO.",
+   "f": "lia",
+   "p": 1.1,
+   "v": 1.02
+  },
+  {
+   "t": "Agora eu quero.",
+   "f": "lia",
+   "p": 2.75,
+   "v": 1.0
+  },
+  {
+   "t": "Desde esse dia, eu aprendi a pensar BAIXO.",
+   "f": "narrador",
+   "p": 0.45,
+   "bat": 1,
+   "v": 1.15,
+   "si": 0.25
+  },
+  {
+   "t": "NÃO APRENDEU!",
+   "f": "lia",
+   "p": 0.7,
+   "v": 1.02,
+   "bat": 0.5
+  }
+ ]
+}
