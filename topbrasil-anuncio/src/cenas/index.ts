@@ -18,5 +18,5 @@ export const PLANOS: Record<string, { cena: Cena; dur: number; modelos: NomeVeic
   rodas: { cena: rodas, dur: 4.8, modelos: ["bike", "moto", "carro", "caminhao"] },
   // anúncio do Daniel (src/daniel)
   abre: { cena: abre, dur: 2.4, modelos: ["moto", "carro", "caminhao"] },
-  vitrine: { cena: vitrine, dur: 4.2, modelos: ["bike", "moto", "carro", "caminhao"] },
+  vitrine: { cena: vitrine, dur: 5.1, modelos: ["bike", "moto", "carro", "caminhao"] },
 };

@@ -8,15 +8,15 @@ const Imagem: React.FC<{ src: string; style?: React.CSSProperties }> = ({ src, s
 
 export const Vitrine: React.FC<{ soma?: number }> = ({ soma = 0 }) => {
   const t = useTempo() + soma, curva = bezier(0.45, 0, 0.3, 1);
-  const vai = mix(-60, 1140, passo(t, 0.9, 1.78, curva)), volta = mix(-60, 1140, passo(t, 2.42, 2.96, curva)), linha = t < 2.1 ? vai : volta;
+  const vai = mix(-60, 1140, passo(t, 1.7, 2.5, curva)), volta = mix(-60, 1140, passo(t, 3.6, 4.12, curva)), linha = t < 3 ? vai : volta;
   const temMalha = vai > -60 && volta < 1140, temFinal = vai < 1140 || volta > -60;
   return (
     <AbsoluteFill style={{ background: "#000" }}>
-      {temFinal && <Imagem src={`placas/vitrine/${q(t, 251)}.png`} />}
+      {temFinal && <Imagem src={`placas/vitrine/${q(t, 305)}.png`} />}
       {temMalha && (
         <AbsoluteFill style={{ clipPath: `polygon(${Math.max(0, volta)}px 0, ${Math.max(0, vai)}px 0, ${Math.max(0, vai)}px 1920px, ${Math.max(0, volta)}px 1920px)`, background: "#050308" }}>
-          <Imagem src={`placas/malha-p/${q(t, 185)}.png`} />
-          <Imagem src={`placas/malha-p/${q(t, 185)}.png`} style={{ filter: "blur(9px) brightness(1.7)", mixBlendMode: "screen", opacity: 0.8 }} />
+          <Imagem src={`placas/malha-p/${q(t, 251)}.png`} />
+          <Imagem src={`placas/malha-p/${q(t, 251)}.png`} style={{ filter: "blur(9px) brightness(1.7)", mixBlendMode: "screen", opacity: 0.8 }} />
         </AbsoluteFill>
       )}
       {linha > -60 && linha < 1140 && (

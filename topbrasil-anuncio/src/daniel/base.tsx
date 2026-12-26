@@ -5,9 +5,9 @@ import falas from "./falas.json";
 
 export const ROXO = "#7C3AED", LILAS = "#B98AFF", FUNDO = "#050505";
 /** Tudo o que se troca sem mexer em animação. */
-export const CONTATO = { nome: "Daniel Castagna", instagram: "@danielcastagna_", whatsapp: "(27) 99872-3273", chamada: "Peça seu orçamento" };
+export const CONTATO = { nome: "Daniel Castagna", instagram: "@danielcastagna_", whatsapp: "(27) 99872-3273", chamada: "Peça seu orçamento", mensagem: "Oi, Daniel! Quero um anúncio assim." };
 /** cenas, em segundos. 100 BPM: todo corte cai no tempo da música */
-export const CENA = { vitrine: 2.4, celular: 5.4, etapas: 9, contato: 14.4, total: 21.6 };
+export const CENA = { impacto: 2.4, vitrine: 4.8, celular: 9, facil: 14.4, etapas: 17.4, contato: 21.6, total: 28.8 };
 
 const FONTE = "Space Grotesk Anuncio";
 if (typeof document !== "undefined") {

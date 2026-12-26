@@ -1,5 +1,5 @@
 /**
- * Render final do anúncio do Daniel: vídeo em alta para o Instagram, versão leve para o WhatsApp e capa.
+ * Render final do anúncio do Daniel: um vídeo (serve para Instagram, Status e grupos) e a capa.
  *   npm run daniel
  *   npm run daniel -- --trabalho=out/blocos-daniel --refazer=0,5     (refaz só esses blocos)
  */
@@ -38,6 +38,5 @@ const ff = (a) => execFileSync("ffmpeg", ["-v", "error", "-y", ...a], { stdio: "
 const cor = ["-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv"], junta = (fim) => ["-filter_complex", `${blocos.map((_, i) => `[${i}:v]`).join("")}concat=n=${n}:v=1:a=0,setpts=N/60/TB${fim}[v]`, "-map", "[v]"];
 const audio = (taxa) => ["-map", `${n}:a:0`, "-c:a", "aac", "-b:a", taxa, "-ar", "48000", "-t", String(dur / 60), "-movflags", "+faststart", "-metadata", "title=Daniel Castagna | Vídeos de anúncio"];
 const duas = (nome, fim, video, som_) => { ff([...entra, ...junta(fim), ...video, "-pass", "1", "-passlogfile", nome, "-an", "-f", "null", "/dev/null"]); ff([...entra, "-i", som, ...junta(fim), ...video, "-pass", "2", "-passlogfile", nome, ...audio(som_), path.join(saida, `${nome}.mp4`)]); console.log(nome, `${(fs.statSync(path.join(saida, `${nome}.mp4`)).size / 1e6).toFixed(1)} MB`, min()); };
-duas("Daniel_Castagna_Instagram", "", ["-c:v", "libx264", "-preset", "medium", "-profile:v", "high", "-level:v", "4.2", "-r", "60", "-g", "120", "-bf", "2", ...cor, "-b:v", "16M", "-minrate", "15M", "-maxrate", "25M", "-bufsize", "30M"], "320k");
-duas("Daniel_Castagna_WhatsApp", ",fps=30", ["-c:v", "libx264", "-preset", "slow", "-profile:v", "high", "-level:v", "4.1", "-g", "60", ...cor, "-b:v", "4900k", "-maxrate", "8M", "-bufsize", "12M"], "160k");
+duas("Daniel_Castagna_Anuncio", "", ["-c:v", "libx264", "-preset", "slow", "-profile:v", "high", "-level:v", "4.2", "-r", "60", "-g", "120", "-bf", "2", ...cor, "-b:v", "8500k", "-maxrate", "16M", "-bufsize", "20M"], "256k");
 process.exit(0);
