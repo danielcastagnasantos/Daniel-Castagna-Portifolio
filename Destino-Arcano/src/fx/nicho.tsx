@@ -1,0 +1,15 @@
+// Nicho lacrado do túnel: rachaduras em luz violeta e tijolos que voam em 3D quando o morto sai.
+import React from 'react';
+import {Cam, projeta} from '../cenarios/camera';
+import {TINTA, V, n2, semente} from '../rig/base';
+export const NZ = .6; const X = -1.61;
+const px = (cam: Cam, x = X) => (z: number, y: number): V => { const q = projeta(cam, [x, y, NZ + z]); return [q.x, q.y]; };
+/** contorno do nicho em pixels, no plano x */
+export const nicho = (cam: Cam, x = -1.55, w = .42): string => { const f = px(cam, x), o: V[] = [f(-w, 0), f(-w, 1.30)]; for (let a = 1; a < 14; a++) o.push(f(-Math.cos(a / 14 * Math.PI) * w, 1.30 + Math.sin(a / 14 * Math.PI) * w)); o.push(f(w, 1.30), f(w, 0)); return 'M' + o.map(p => p.map(n2).join(' ')).join('L') + 'Z'; };
+/** veios que se espalham a partir da altura do peito */
+export const veios = (cam: Cam): V[][] => { const f = px(cam); return [[f(.02, .98), f(-.08, 1.14), f(-.02, 1.30), f(-.12, 1.46), f(-.05, 1.64)], [f(.02, .98), f(.14, 1.08), f(.12, 1.24), f(.26, 1.34), f(.24, 1.50)], [f(.02, .98), f(.10, .82), f(.24, .76), f(.22, .58), f(.36, .44)], [f(.02, .98), f(-.10, .86), f(-.08, .68), f(-.22, .54), f(-.18, .34), f(-.30, .14)], [f(.10, .82), f(.04, .62), f(.10, .42), f(.02, .22), f(.08, .04)], [f(-.08, 1.14), f(-.24, 1.18), f(-.36, 1.08)], [f(.24, .76), f(.38, .86)]]; };
+type Tijolo = {z: number; y: number; w: number; h: number; s: number};
+const PILHA: Tijolo[] = Array.from({length: 9}, (_, l) => Array.from({length: 4}, (_, i) => ({z: -.42 + (i + (l % 2 ? .5 : 0)) * .28 - .02, y: .095 + l * .19, w: .26, h: .17, s: l * 4 + i})).filter(b => Math.abs(b.z) < .40 && (b.y < 1.32 || Math.hypot(b.z, b.y - 1.30) < .40))).flat();
+/** k = segundos desde o estouro */
+export const Tijolos: React.FC<{cam: Cam; k: number}> = ({cam, k}) => { if (k < 0) return null; const v = PILHA.map(b => { const a = semente(b.s + 1), c = semente(b.s + 31), e = semente(b.s + 67); const vx = 1.1 + a * 2.5, vy = .5 + c * 2.3 + (b.y - .6) * .7, vz = b.z * 3.4 + (e - .5) * 1.7; const cai = (vy + Math.sqrt(vy * vy + 2 * 9.8 * Math.max(0, b.y - .06))) / 9.8, q = Math.min(k, cai), des = k > cai ? .16 * (1 - Math.exp(-(k - cai) * 5)) : 0; return {b, x: X + vx * q + des, y: Math.max(.06, b.y + vy * q - 4.9 * q * q), z: NZ + b.z + vz * q + des * vz * .4, g: (e - .5) * 620 * q}; }).sort((p, q) => p.x - q.x);
+  return <g>{v.map(({b, x, y, z, g}) => { const q = projeta(cam, [x, y, z]); if (q.z < .35) return null; const w = b.w * q.m, h = b.h * q.m; return <g key={b.s} transform={`translate(${n2(q.x)} ${n2(q.y)}) rotate(${n2(g)})`}><path d={`M${n2(-w / 2)} ${n2(-h / 2 + 4)}L${n2(w * .46)} ${n2(-h / 2)}L${n2(w / 2)} ${n2(h * .42)}L${n2(-w * .44)} ${n2(h / 2)}Z`} fill={b.s % 3 ? '#59617c' : '#474e68'} stroke={TINTA} strokeWidth={Math.max(4, q.m * .012)} strokeLinejoin="round" /><path d={`M${n2(-w * .42)} ${n2(-h * .32)}L${n2(w * .40)} ${n2(-h * .38)}`} stroke="#93a0c4" strokeWidth={Math.max(3, q.m * .012)} strokeLinecap="round" opacity={.7} /></g>; })}</g>; };

@@ -101,7 +101,7 @@ export const Boneco: React.FC<BonecoProps> = ({f, p, t, vista = 'tq', x = 0, y =
   return <g transform={`translate(${n2(x)} ${n2(y)}) scale(${espelha ? -k : k} ${k})`}>
     {sombra > 0 && <ellipse cx={(e.pN[0] + e.pL[0]) / 2 + 20} cy={2} rx={150 + Math.abs(e.pL[0] - e.pN[0]) * .4} ry={30} fill="url(#sombraChao)" opacity={sombra} />}
     {!costas && f.Tras && <f.Tras {...a} />}
-    {!p.frenteL && <Braco lado="L" />}
+    {!p.frenteL && <Braco lado="L" />}{p.trasN && !costas && <Braco lado="N" />}
     <Perna lado="L" /><Perna lado="N" />
     <Saia />
     <g transform={quad}><path d="M-36 -274L40 -274L46 -204Q4 -180 -44 -204Z" fill={c.pele} stroke={TINTA} strokeWidth={8} style={{paintOrder: 'stroke'}} /><path d="M-36 -274L40 -274L42 -236Q0 -212 -40 -230Z" fill={c.sombra} opacity={.7} />
@@ -110,7 +110,7 @@ export const Boneco: React.FC<BonecoProps> = ({f, p, t, vista = 'tq', x = 0, y =
       {f.cinto && <g><path d={`M${T(-84)} -58Q0 -40 ${T(80)} -58L${T(82)} -24Q0 -6 ${T(-86)} -24Z`} fill={f.cinto.b} stroke={TINTA} strokeWidth={6} style={{paintOrder: 'stroke'}} /><path d={`M${T(-86)} -34Q0 -16 ${T(82)} -34L${T(82)} -24Q0 -6 ${T(-86)} -24Z`} fill={f.cinto.s} opacity={.7} />{!costas && <g transform={`translate(${vista === 'frente' ? 0 : 22} -31)`}><rect x={-21} y={-20} width={42} height={40} rx={7} fill="none" stroke={TINTA} strokeWidth={13} /><rect x={-21} y={-20} width={42} height={40} rx={7} fill="none" stroke="#d9a84a" strokeWidth={7} /><path d="M-4 0H20" stroke="#d9a84a" strokeWidth={6} /></g>}</g>}
     </g>
     {costas && f.Tras && <f.Tras {...a} />}
-    {costas ? <><Braco lado="N" />{Cabeca}</> : <>{Cabeca}{f.Frente && <f.Frente {...a} />}<Braco lado="N" />{f.Sobre && <f.Sobre {...a} />}</>}
+    {costas ? <><Braco lado="N" />{Cabeca}</> : <>{Cabeca}{f.Frente && <f.Frente {...a} />}{!p.trasN && <Braco lado="N" />}{f.Sobre && <f.Sobre {...a} />}</>}
     {p.frenteL && <Braco lado="L" />}
   </g>;
 };

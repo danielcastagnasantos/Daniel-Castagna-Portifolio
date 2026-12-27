@@ -1,6 +1,7 @@
 // Quadros soltos para conferência. Uso: node scripts/quadros.mjs <composicao> <pasta> <q1,q2,...> [escala] [chave=valor]
 import {renderStill, selectComposition, openBrowser} from '@remotion/renderer'; import path from 'node:path'; import fs from 'node:fs'; import {empacota, navegador} from './comum.mjs';
 const [ids, pasta, qs = '0', escala = '1'] = process.argv.slice(2); fs.mkdirSync(pasta, {recursive: true});
+setInterval(() => {}, 1000); // sem isto o Node sai com 13 antes de gravar os últimos quadros
 const serveUrl = await empacota(); const b = await openBrowser('chrome', {browserExecutable: navegador});
 const fila = ids.split(',').flatMap(id => qs.split(',').map(q => [id, +q])); const comps = {};
 for (const id of new Set(fila.map(f => f[0]))) comps[id] = await selectComposition({serveUrl, id, puppeteerInstance: b});

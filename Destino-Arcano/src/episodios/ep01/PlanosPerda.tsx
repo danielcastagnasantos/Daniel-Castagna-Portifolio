@@ -8,7 +8,7 @@ import {Pose, TINTA, V, add, atuar, clamp, ease, lerp, n2, passo, pose, respira,
 import {dir} from '../../rig/Boneco';
 import {MaoGrande} from '../../rig/MaoGrande';
 import {ELENCO} from '../../personagens/elenco';
-import {Clarao, Faiscas, Puf} from '../../fx/efeitos';
+import {Clarao, Faiscas, Fio, Puf} from '../../fx/efeitos';
 import {Janela, OURO, Placa, Vida, Votacao} from '../../ui/Ui';
 import {COND, TXT} from '../../ui/fontes';
 import {ARCO, ASSUSTA, P, REAL, ator, env} from './PlanosCastelo';
@@ -18,9 +18,6 @@ const ESPIRITO = {amb: [.75, .5, 1.7] as [number, number, number], rim: '#ffffff
 const Alma: React.FC<{a: AtorP; u: number; t: number; sobe?: number}> = ({a, u, t, sobe = 1}) => { if (u <= 0) return null; const q = ancora(a), h = q.k * 420 * u * sobe; return <g><ellipse cx={q.peito[0]} cy={q.peito[1]} rx={q.k * 420} ry={q.k * 620} fill="url(#gVioleta)" opacity={.55 * u} style={TELA} />
   <g transform={`translate(${n2(Math.sin(t * 3) * 14 * u)} ${n2(-h)}) rotate(${n2(Math.sin(t * 2.2) * 4 * u)} ${n2(q.peito[0])} ${n2(q.peito[1])})`} opacity={.72 * clamp(u * 2.4)} style={TELA}><Ator {...a} luz={ESPIRITO} sombra={0} pose={{...a.pose, boca: 'grito', olho: 1.2, aperta: 0, cab: a.pose.cab - 8 * u}} extra={{...a.extra, semEscudo: 1}} /></g>
   {Array.from({length: 22}, (_, i) => { const v = (semente(i) + t * (.5 + semente(i + 4) * .6)) % 1; return <circle key={i} cx={n2(q.peito[0] + (semente(i + 9) - .5) * q.k * 380 + Math.sin(t * 4 + i) * 16)} cy={n2(q.peito[1] + q.k * 180 - v * q.k * 760)} r={n2((5 + semente(i + 2) * 9) * (1 - v))} fill={i % 3 ? '#c79bff' : '#fff'} opacity={u * (1 - v)} style={TELA} />; })}</g>; };
-/** fio de alma de um ponto até a mão */
-const Fio: React.FC<{a: V; b: V; u: number; t: number}> = ({a, b, u, t}) => { if (u <= 0) return null; const p = (v: number, f: number): V => { const s = Math.sin(v * Math.PI); return [lerp(a[0], b[0], v) + Math.sin(v * 9 - t * 9 + f) * 26 * s, lerp(a[1], b[1], v) - 150 * s + Math.cos(v * 7 - t * 8 + f * 2) * 26 * s]; }; return <g fill="none" strokeLinecap="round" style={TELA}>{[0, 2.1, 4.2].map((f, i) => { const d = 'M' + Array.from({length: 25}, (_, k) => p(k / 24 * u, f).map(n2).join(' ')).join('L'); return <g key={i}><path d={d} stroke="#8f3dff" strokeWidth={44} opacity={.22} /><path d={d} stroke="#c79bff" strokeWidth={12 - i * 3} opacity={.85} /><path d={d} stroke="#fff" strokeWidth={4} opacity={.8} /></g>; })}
-  {Array.from({length: 9}, (_, i) => { const v = (i / 9 + t * .9) % 1; if (v > u) return null; const q = p(v, 0); return <circle key={i} cx={n2(q[0])} cy={n2(q[1])} r={n2(12 * (1 - v * .5))} fill="#fff" opacity={.9} />; })}</g>; };
 
 // N1 ─ se ele desse a ordem, o melhor amigo morria junto
 export const Alma1: React.FC<P> = ({t, u, d}) => { const c = 'medio'; const s = passo(t, E.amigo0 + .25, E.morria + .35, 'io'); const p = respira(atuar(d, pose({vira: .35, frenteL: true, mL: 'punho', mN: 'punho', bN: [16, 40], bL: [60, 60], sob: -14, boca: 'dentes', olhar: [.6, 0]}), [[0, {lean: 4}], [.3, {lean: 2}], [.6, {lean: -10, cab: -14, bN: [-46, -30], mN: 'aberta', bL: [52, 26], escudo: 14, ...ASSUSTA, suor: 0, boca: 'grito', olhar: [0, -.9]}, 'back'], [1.4, {lean: -13, cab: -18, bN: [-60, -40], mN: 'aberta', bL: [46, 14], escudo: 24, ...ASSUSTA, suor: 0, boca: 'grito', olhar: [0, -1], olho: .8}]]), t, 1.6);

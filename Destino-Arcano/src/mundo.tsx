@@ -15,6 +15,8 @@ export const LUZ = {
   violeta: {amb: [.80, .76, .80], rim: '#b98aff', sombra: .58, forca: 1} as Luz,
   quarto: {amb: [1.0, .90, .80], rim: '#ffbe78', sombra: .42, forca: .85} as Luz,
   vortice: {amb: [.86, .74, 1.0], rim: '#e6c4ff', sombra: .45, forca: 1} as Luz,
+  tunel: {amb: [.72, .78, .98], rim: '#7cc4ff', sombra: .5, forca: .95} as Luz,
+  brasa: {amb: [1.0, .74, .58], rim: '#ffb04a', sombra: .46, forca: 1} as Luz,
   cripta: {amb: [.30, .34, .62], rim: '#5a78d8', sombra: .7, forca: .7} as Luz,
 };
 export type AtorP = {id: Id; pose: Pose; t: number; em: [number, number, number]; cam: Cam; espelha?: boolean; luz?: Luz; sem?: number; marca?: number; vista?: Vista; extra?: Record<string, number>; sol?: number; brilho?: number; sombra?: number; filtro?: boolean; escala?: number};
@@ -32,6 +34,8 @@ export const Palco: React.FC<{fundo: string; t: number; u: number; mov?: Mov; to
   const c = camera(fundo); const e = passo(u, 0, 1, 'lin'); const z = lerp(mov.zoom?.[0] ?? 1, mov.zoom?.[1] ?? 1.04, e); const p0 = mov.pan?.[0] ?? [0, 0], p1 = mov.pan?.[1] ?? [0, 0]; const tr = mov.treme ?? 0; const px = lerp(p0[0], p1[0], e) + Math.sin(t * 91) * tr + Math.sin(t * .9) * 3, py = lerp(p0[1], p1[1], e) + Math.cos(t * 77) * tr + Math.cos(t * .7) * 3; const f = mov.foco ?? [540, 900];
   const m = `translate(${n2(f[0] + px)} ${n2(f[1] + py)}) scale(${z.toFixed(5)}) rotate(${mov.giro ?? 0}) translate(${-f[0]} ${-f[1]})`;
   const luzes: React.ReactNode[] = []; if (tochas && !c.cena) for (let k = 3; k >= 0; k--) for (const s of [-1, 1]) { const w = [s * 2.23, 2.12, 1.6 + 3.4 * (k - 1)]; const q = projeta(c, w); if (q.z > .5 && q.x > -300 && q.x < 1380) luzes.push(<Fogo key={k + '' + s} x={q.x} y={q.y} k={q.m * .34} t={t} s={k * 2 + s} brilho={.8} />); }
+  if (tochas && c.cena === 'tunel') { const v: {q: ReturnType<typeof projeta>; k: number}[] = []; for (let k = 0; k < 7; k++) for (const s of [-1, 1]) { if (c.cam[0] > 1.5 && s > 0) continue; const q = projeta(c, [s * 1.24, 1.57, 3.6 - 2 * k]); if (q.z > .45 && q.x > -260 && q.x < 1340) v.push({q, k: k * 2 + s}); }
+    luzes.push(<g key="tunel" style={c.desfoque ? {filter: `blur(${c.desfoque}px)`} : undefined}>{v.sort((a, b) => b.q.z - a.q.z).map(({q, k}) => <Fogo key={k} x={q.x} y={q.y} k={q.m * .30} t={t} s={k} brilho={.75} cores={['#2b63f2', '#5cb8ff', '#ecfaff']} halo="gAzul" borda="#10245c" brasa="#a8dcff" />)}</g>); }
   return <AbsoluteFill style={{background: '#0a0706', overflow: 'hidden'}}><svg width={LARG} height={ALT} viewBox={`0 0 ${LARG} ${ALT}`} style={{position: 'absolute'}}><DefsFx /><defs><radialGradient id="vinheta" cx=".5" cy=".46" r=".75"><stop offset=".45" stopColor="#060304" stopOpacity="0" /><stop offset="1" stopColor="#060304" stopOpacity=".86" /></radialGradient><linearGradient id="pe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#050304" stopOpacity="0" /><stop offset="1" stopColor="#050304" stopOpacity=".72" /></linearGradient></defs>
     <g transform={m}><Fundo nome={fundo} />{escuro > 0 && <rect x={-60} y={-60} width={1200} height={2040} fill="#050309" opacity={escuro} />}{luzes}{sobreFundo}{children}</g>
     {tom && <rect width={LARG} height={ALT} fill={tom} opacity={tomOp} style={{mixBlendMode: 'soft-light'}} />}{poeira && <Poeira t={t} cor={corPoeira} />}

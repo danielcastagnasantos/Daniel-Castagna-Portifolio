@@ -244,5 +244,219 @@
   ],
   "fov": 46,
   "exp": 1.1
+ },
+ "tunelporta": {
+  "cena": "tunel",
+  "cam": [
+   0,
+   1.42,
+   -0.35
+  ],
+  "alvo": [
+   0,
+   1.32,
+   4.6
+  ],
+  "fov": 62,
+  "pedra": 0,
+  "porta": 0,
+  "w": 1680,
+  "h": 2987
+ },
+ "tunelaberto": {
+  "cena": "tunel",
+  "cam": [
+   0,
+   1.42,
+   -0.35
+  ],
+  "alvo": [
+   0,
+   1.32,
+   4.6
+  ],
+  "fov": 62,
+  "pedra": 0,
+  "porta": 1,
+  "w": 1680,
+  "h": 2987
+ },
+ "tunelfundo": {
+  "cena": "tunel",
+  "cam": [
+   0.25,
+   1.5,
+   3.7
+  ],
+  "alvo": [
+   -0.15,
+   1.28,
+   -6
+  ],
+  "fov": 56,
+  "pedra": 0,
+  "porta": 0
+ },
+ "tunellado": {
+  "cena": "tunel",
+  "cam": [
+   0.75,
+   1.42,
+   0.35
+  ],
+  "alvo": [
+   -1.05,
+   1.36,
+   4.4
+  ],
+  "fov": 54,
+  "pedra": 0,
+  "porta": 0
+ },
+ "nicho": {
+  "cena": "tunel",
+  "cam": [
+   2.75,
+   1.35,
+   0.6
+  ],
+  "alvo": [
+   -1.55,
+   1.22,
+   0.6
+  ],
+  "fov": 50,
+  "pedra": 0,
+  "porta": 0
+ },
+ "nichoaberto": {
+  "cena": "tunel",
+  "cam": [
+   2.75,
+   1.35,
+   0.6
+  ],
+  "alvo": [
+   -1.55,
+   1.22,
+   0.6
+  ],
+  "fov": 50,
+  "pedra": 1,
+  "porta": 0
+ },
+ "tunelclose": {
+  "cena": "tunel",
+  "cam": [
+   0.45,
+   1.5,
+   2.4
+  ],
+  "alvo": [
+   -0.35,
+   1.75,
+   -6
+  ],
+  "fov": 44,
+  "pedra": 0,
+  "porta": 0,
+  "desfoque": 7
+ },
+ "tunelquente": {
+  "cena": "tunel",
+  "cam": [
+   0.1,
+   1.5,
+   1.0
+  ],
+  "alvo": [
+   -0.05,
+   1.62,
+   4.6
+  ],
+  "fov": 44,
+  "pedra": 0,
+  "porta": 1,
+  "desfoque": 7
+ },
+ "tunelfinal": {
+  "cena": "tunel",
+  "cam": [
+   0,
+   1.62,
+   -1.7
+  ],
+  "alvo": [
+   0,
+   0.3,
+   3.6
+  ],
+  "fov": 60,
+  "pedra": 0,
+  "porta": 1
+ },
+ "tunelmaos": {
+  "cena": "tunel",
+  "cam": [
+   1.15,
+   1.42,
+   1.0
+  ],
+  "alvo": [
+   -0.3,
+   1.12,
+   4.55
+  ],
+  "fov": 40,
+  "pedra": 0,
+  "porta": 1
+ },
+ "tunelouvido": {
+  "cena": "tunel",
+  "cam": [
+   1.0,
+   1.45,
+   2.3
+  ],
+  "alvo": [
+   -0.35,
+   1.35,
+   4.6
+  ],
+  "fov": 46,
+  "pedra": 0,
+  "porta": 0
+ },
+ "tunelparede": {
+  "cena": "tunel",
+  "cam": [
+   -0.9,
+   1.42,
+   2.65
+  ],
+  "alvo": [
+   1.55,
+   1.2,
+   -1.05
+  ],
+  "fov": 52,
+  "pedra": 0,
+  "porta": 0
+ },
+ "tunelheroi": {
+  "cena": "tunel",
+  "cam": [
+   0,
+   0.62,
+   1.5
+  ],
+  "alvo": [
+   0,
+   1.28,
+   4.9
+  ],
+  "fov": 50,
+  "pedra": 0,
+  "porta": 1
  }
 }

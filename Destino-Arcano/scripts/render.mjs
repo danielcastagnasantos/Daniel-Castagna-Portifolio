@@ -7,7 +7,7 @@ const nome = `${serie.nome.replace(/ /g, '-')}_T01${EP}_${cfg.titulo.replace(/ /
 if (modo === 'capa') await still(`${EP}-capa`, path.join(P, 'capa.png'));
 else if (modo === 'avatar') { await still('avatar', path.join(RAIZ, 'marca/avatar.png')); await still('avatar-nilo', path.join(RAIZ, 'marca/avatar-nilo.png')); }
 else if (modo === 'pecas') for (const v of [0, 1, 2]) { await renderStill({...base, composition: await comp(`legiao-${v}`), output: path.join(RAIZ, `public/cenarios/legiao-${v}.png`), scale: .5}); }
-else if (modo === 'fichas') for (const id of ['nilo', 'lia', 'ivo', 'guarda', 'rei', 'morto', 'niloCasa', 'liaCasa', 'ivoCasa']) await still(`ficha-${id}`, path.join(RAIZ, 'referencias/fichas', `${id}.png`));
+else if (modo === 'fichas') for (const id of ['nilo', 'lia', 'ivo', 'guarda', 'rei', 'morto', 'niloCasa', 'liaCasa', 'ivoCasa', 'liaReal']) await still(`ficha-${id}`, path.join(RAIZ, 'referencias/fichas', `${id}.png`));
 else {
   const c = await comp(EP), fps = c.fps, fim = (modo === 'previa' ? fps * 5 : c.durationInFrames) - 1; const lerT = d => { const f = path.join(RAIZ, 'src/episodios', ep, d, 'tempos.json'); return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')).quadros : 0; }; const AB = modo === 'previa' ? 0 : lerT('abertura'); const VAGAS = Math.max(1, Math.min(6, os.cpus().length));
   // Trechos independentes, cada um com o próprio navegador. "so=3,7" refaz apenas esses trechos.

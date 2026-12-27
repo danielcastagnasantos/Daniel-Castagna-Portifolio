@@ -55,9 +55,9 @@ export type Pose = {
   hx: number; hy: number; lean: number; cab: number; vira: number; olhar: V;
   bN: V; bL: V; rN: number; rL: number; pN: [number, number, number]; pL: [number, number, number];
   sob: number; sobY: number; olho: number; saia: number; mN: Mao; mL: Mao; boca: Boca; fala: number; suor: number; aperta: number;
-  frenteL: boolean; arma: number; escudo: number;
+  frenteL: boolean; trasN: boolean; arma: number; escudo: number;
 };
-export const NEUTRA: Pose = { hx: 0, hy: 0, lean: 0, cab: 0, vira: 1, olhar: [0.35, 0], bN: [-9, 14], bL: [12, 12], rN: 0, rL: 0, pN: [-48, 0, 0], pL: [50, -8, 0], sob: -3, sobY: 0, olho: .88, saia: 0, mN: 'relax', mL: 'relax', boca: 'neutra', fala: 0, suor: 0, aperta: 0, frenteL: false, arma: 90, escudo: 0 };
+export const NEUTRA: Pose = { hx: 0, hy: 0, lean: 0, cab: 0, vira: 1, olhar: [0.35, 0], bN: [-9, 14], bL: [12, 12], rN: 0, rL: 0, pN: [-48, 0, 0], pL: [50, -8, 0], sob: -3, sobY: 0, olho: .88, saia: 0, mN: 'relax', mL: 'relax', boca: 'neutra', fala: 0, suor: 0, aperta: 0, frenteL: false, trasN: false, arma: 90, escudo: 0 };
 export const pose = (p: Partial<Pose>, base: Pose = NEUTRA): Pose => ({ ...base, ...p });
 /** Mistura numérica de poses. Itens discretos (mão, boca) trocam na metade. */
 export function misturaPose(a: Pose, b: Pose, t: number): Pose {

@@ -1,0 +1,9 @@
+{
+  "codigo": "EP02", "titulo": "Quem é Lia",
+  "vida": {"atual": 4, "max": 100},
+  "exercito": {"antes": 3472, "chamados": 1, "disponiveis": 3471, "sobComando": 1},
+  "escolheram": {"letra": "B", "texto": "Fugir pela passagem"},
+  "pergunta": "O QUE EU FAÇO?", "chamada": "COMENTA SÓ A LETRA",
+  "opcoes": [{"letra": "A", "texto": "Entregar a marca", "custo": "Perco a mão", "icone": "mao"}, {"letra": "B", "texto": "Chamar mais um", "custo": "O Ivo me esquece", "icone": "soldado"}, {"letra": "C", "texto": "Lutar com a Lia", "custo": "Perco a Lia", "icone": "fogo"}],
+  "capa": {"titulo": "QUEM É LIA?", "selo": "EP02"}
+}
