@@ -25,4 +25,4 @@ def quadro(t):
     return im.resize((1024, 1024), Image.LANCZOS).transpose(Image.FLIP_TOP_BOTTOM)
 if __name__ == "__main__":
     os.makedirs(os.path.join(AQUI, "painel"), exist_ok=True)
-    for f in range(60): quadro(f / 60).save(os.path.join(AQUI, "painel", f"{f:04d}.png"))
+    for f in range(67): quadro(f / 60).save(os.path.join(AQUI, "painel", f"{f:04d}.png"))
