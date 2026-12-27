@@ -80,5 +80,7 @@ O EP09 e o EP10 são as Partes 1 e 2 de uma história: Santa Fidélia à noite e
 
 O EP11 volta a Santa Fidélia de dia: objetos em `src/props/Verdade.tsx`, e `npm run audio:ep11`, `render:ep11`, `capa:ep11`.
 
+O EP12 tem cenários em `src/environments/CasaDuda.tsx`, objetos em `src/props/Bilhetes.tsx`, e `npm run audio:ep12`, `render:ep12`, `capa:ep12`.
+
 ## Criar o próximo episódio
 Veja `episodes/_MODELO/COMO-CRIAR.md`. As próximas histórias estão em `episodes/PROXIMOS.md`.

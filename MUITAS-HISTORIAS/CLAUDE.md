@@ -146,5 +146,15 @@ Pedido do dono do projeto em 25/12/2026. Em todo vídeo, mande só três coisas:
 - **Áudio-assinatura** a 1,25x, com 0,95x na cidade muda e 0,85x no suspense. Frases cantadas: "I don't know what to do" (avião), "But I finally got a girlfriend" (festa), "I got a nice mom" (depois de "MÃE?!").
 - **Vozes** (ElevenLabs, nenhuma clonada): Nando = "Micael"; Marina = "Rebeca"; mãe = "Marilita"; prefeito = "Davi"; padeiro = "Pedro"; florista = "Prister"; médico = "Manoel Lopes". O coro de "SURPRESA!" soma as seis últimas.
 
+## Decisões do EP12
+- **Independente**: Duda (narradora), Beto (o "marido"), diretor e equipe. O Orelha faz uma ponta como ator (sexto emprego, depois das cinco vidas do EP03).
+- **Virada**: a casa é cenário; a Duda contrata um mistério por dia e paga para esquecer.
+- **Sete pistas, nunca comentadas** antes de o céu cair: nuvem no barbante, crachá ELENCO, zíper do monstro, microfone na cozinha, X de fita no chão, palma da mão do Beto e refletor no espelho. O post pergunta quantas são: **não acrescente outro sinal de cenário** antes da batida 104.
+- **Objetos** em `src/props/Bilhetes.tsx`; cenários em `src/environments/CasaDuda.tsx` (casa, `Estudio`, `CampoFalso`).
+- **Efeitos novos**: `monstro`, `papelao`, `claquete`, `cenario_cai`, `toctoc`.
+- **Laço**: o botão ESQUECER vira o primeiro quadro; a música termina na batida 79 e recomeça na 79.
+- **Áudio-assinatura** a 1,25x, com 0,85x a 0,95x no bilhete, no banheiro e no vídeo. Frase cantada: "I don't know what to do" (corrida até o banheiro). Silêncio depois de "SOZINHA" e quando o céu cai.
+- **Vozes** (ElevenLabs, nenhuma clonada): Duda = "Celina"; Beto = "João"; diretor = "Elvis"; Orelha = "Sergio Funny".
+
 ## Segurança
 Chaves de API nunca entram no repositório. Nada é publicado automaticamente em rede social.

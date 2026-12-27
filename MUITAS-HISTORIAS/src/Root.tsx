@@ -31,9 +31,12 @@ import { EP09 } from './episodes/EP09/Episodio';
 import { DURACAO as DUR09 } from './episodes/EP09/planos';
 import { CapaEP10 } from './episodes/EP10/Capa';
 import { CapaEP11 } from './episodes/EP11/Capa';
+import { CapaEP12 } from './episodes/EP12/Capa';
 import { EP10 } from './episodes/EP10/Episodio';
 import { DURACAO as DUR10 } from './episodes/EP10/planos';
 import { EP11 } from './episodes/EP11/Episodio';
+import { EP12 } from './episodes/EP12/Episodio';
+import { DURACAO as DUR12 } from './episodes/EP12/planos';
 import { DURACAO as DUR11 } from './episodes/EP11/planos';
 import { FolhaEP07 } from './FolhaEP07';
 import { FolhaEP05 } from './FolhaEP05';
@@ -52,11 +55,13 @@ export const Root: React.FC = () => (
     <Composition id="EP09" component={EP09} width={L} height={A} fps={FPS} durationInFrames={Math.round(DUR09 * FPS)} defaultProps={{ som: false, legendas: true }} />
     <Composition id="EP10" component={EP10} width={L} height={A} fps={FPS} durationInFrames={Math.round(DUR10 * FPS)} defaultProps={{ som: false, legendas: true }} />
     <Composition id="EP11" component={EP11} width={L} height={A} fps={FPS} durationInFrames={Math.round(DUR11 * FPS)} defaultProps={{ som: false, legendas: true }} />
+    <Composition id="EP12" component={EP12} width={L} height={A} fps={FPS} durationInFrames={Math.round(DUR12 * FPS)} defaultProps={{ som: false, legendas: true }} />
     <Composition id="EP06" component={EP06} width={L} height={A} fps={FPS} durationInFrames={Math.round(DUR06 * FPS)} defaultProps={{ som: false, legendas: true }} />
     <Still id="EP08-Capa" component={CapaEP08} width={L} height={A} />
     <Still id="EP09-Capa" component={CapaEP09} width={L} height={A} />
     <Still id="EP10-Capa" component={CapaEP10} width={L} height={A} />
     <Still id="EP11-Capa" component={CapaEP11} width={L} height={A} />
+    <Still id="EP12-Capa" component={CapaEP12} width={L} height={A} />
     <Still id="EP07-Capa" component={CapaEP07} width={L} height={A} />
     <Still id="EP06-Capa" component={CapaEP06} width={L} height={A} />
     <Still id="EP05-Capa" component={CapaEP05} width={L} height={A} />
