@@ -10,9 +10,21 @@ Série vertical de RPG "você decide". Universo, voz e trilha próprios: não mi
 ## "EP01 ganhou B, produz o EP02"
 1. `npm run campanha -- resultado EP01 B` (recusa letra inválida; repetir não altera nada).
 2. Crie `campanha/episodios/EP02.json` e `src/episodios/ep02/` (config.json, linha.json, Episodio.tsx), registre em `src/Raiz.tsx`.
-3. Abra no caos, já com a consequência do voto e o custo cobrado. O contexto vem depois, curto. Termine com três novas escolhas e a votação aberta.
+3. Abra no caos, já com a consequência do voto e o custo cobrado. A história segue dali para a frente, sem voltar no tempo (veja Roteiro). Termine com três novas escolhas e a votação aberta.
    - Toda opção perde algo de verdade e divide opinião. O custo vai em `opcoes[].custo` e aparece no menu quando é narrado. Se uma opção parece segura, reescreva.
 4. Produza inteiro, confira e entregue sem esperar aprovação.
+
+## Roteiro
+Aprendido com a retenção do EP01: o gancho funcionou, e a maior perda veio na volta "1 hora antes", quando a cena de perigo parou para contar a origem. Quem passou dali quase não saiu mais. O EP01 fica como está; isto vale do EP02 em diante.
+- O gancho é a primeira cena da história, não um trailer. A cena seguinte continua a mesma situação e a piora. Nada de "horas antes", recomeço ou apresentação de personagem depois dele.
+- Passado e regra do mundo só em uma frase, no meio da ação, e só quando mudam a decisão daquele momento.
+- A cada 8 a 10 segundos algo muda: alguém perde, descobre, trai ou decide. Entre uma cena e outra cabe "mas" ou "por isso"; se só cabe "e aí", reescreva.
+- O gancho abre uma pergunta e a resposta só vem perto da votação. Antes de responder uma, abra outra.
+- Nilo age e a ação dele causa o próximo problema. Lia e Ivo querem coisas diferentes e batem de frente com ele.
+- Teste do corte: tire a cena; se a história continua fazendo sentido, ela sai.
+- A votação é curta: cada letra em uma frase com o custo, chamada, fim. Nada depois da chamada.
+- Alvo de 70 a 90 s, com respiro. Encurtar é tirar cena que não muda nada, nunca acelerar a voz.
+- Antes de gerar a voz, escreva a lista de viradas com os segundos de cada uma e confira estas regras.
 
 ## Produção
 - Visual 100% por código. ElevenLabs só para áudio: voz, trilha e efeitos. Não comprar créditos nem planos. Não repetir geração sem conferir se a anterior saiu.
