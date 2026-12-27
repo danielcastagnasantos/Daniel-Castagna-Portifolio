@@ -8,7 +8,8 @@ const F1 = [["Você", 0], ["sabe", 0.453], ["o", 0.859], ["quanto", 0.952], ["tr
 const F2 = [["para", 2.833], ["chegar", 3.1], ["até", 3.483], ["aqui.", 3.715, 1]] as const;
 const falas = (l: readonly (readonly [string, number, number?])[]) => l.map(([p, t, forte]) => ({ p, t: fala(t), forte: !!forte }));
 
-export const Previa: React.FC<{ som?: boolean }> = ({ som = true }) => {
+const PREV_FIM = 330;
+export const Previa: React.FC<{ som?: boolean; fimLegenda?: number }> = ({ som = true, fimLegenda = PREV_FIM }) => {
   const f = useCurrentFrame(), { porta, partida, frontal } = CORTE;
   // 1. o risco de luz do farol se abre como uma fenda e revela a porta
   const fenda = entre(f, porta - 1, porta + 8, passa), brilho = entre(f, porta - 13, porta, passa) * (1 - entre(f, porta + 3, porta + 15, pousa)), yF = 1118, yS = mix(yF, -230, fenda), yI = mix(yF, 2150, fenda);
@@ -32,11 +33,10 @@ export const Previa: React.FC<{ som?: boolean }> = ({ som = true }) => {
         </div>
       </AbsoluteFill>}
       <Sombra y={1505} h={170} k={0.62 * entre(f, 30, 60) * (1 - entre(f, 280, 299))} />
-      {f >= frontal && <Titulo f={f} t={frontal + 9} />}
+      {f >= frontal && <Titulo f={f} t={frontal + 3} />}
       <Legenda f={f} de={fala(0)} ate={partida + 40} falas={falas(F1)} />
-      <Legenda f={f} de={fala(2.833)} ate={PREV_FIM} falas={falas(F2)} />
+      <Legenda f={f} de={fala(2.833)} ate={fimLegenda} falas={falas(F2)} />
       {som && <Audio src={staticFile("audio/previa.flac")} />}
     </AbsoluteFill>
   );
 };
-const PREV_FIM = 330;

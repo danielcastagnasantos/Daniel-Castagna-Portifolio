@@ -31,7 +31,20 @@ Conceito: **Toda conquista merece proteção.** 9:16, 1080x1920, 60 quadros por 
 | 2,45 | O painel acende e os ponteiros varrem | Partida do motor | para chegar até aqui. |
 | 3,35 | Frente do carro; a luz da parede vira laranja | Cordas abrem, grave | **Quanto vale a sua conquista?** |
 
-A chave na mão, prevista no roteiro, pede uma cena com pessoa e entra junto com as outras cenas de gente, depois da aprovação.
+## Comercial completo (30 s)
+
+| Tempo | Imagem | Texto |
+|---|---|---|
+| 0,00 | A abertura acima | **Quanto vale a sua conquista?** |
+| 4,72 | Sai de casa com a chave na mão; motociclista na cidade | **Seu trabalho.** / **Sua liberdade.** |
+| 7,12 | Bike elétrica no caminho; caminhoneiro na estrada | **Sua liberdade.** / **Seu patrimônio.** |
+| 9,52 | A linha de luz desenha o símbolo da marca, se estica e vira a luz do chão | |
+| 11,2 | Bike, moto, carro e caminhão, cada um percorrido pela luz | **Bike elétrica / Moto / Carro / Caminhão** |
+| 17,10 | Guincho chegando à noite | **Imprevistos acontecem.** |
+| 19,60 | Atendimento; três ícones desenhados no toque do som | **Estar preparado faz a diferença.** |
+| 22,30 | Assinatura em grafite, logomarca original, contato por mais de 5 s | **TODA CONQUISTA MERECE PROTEÇÃO.** |
+
+O som manda no corte: `audio/comercial.py` grava `src/falas.json` e a imagem lê os tempos dali.
 
 ## Regras de conteúdo
 
