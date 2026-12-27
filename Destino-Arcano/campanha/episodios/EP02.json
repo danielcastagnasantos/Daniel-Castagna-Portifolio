@@ -1,0 +1,202 @@
+{
+  "versao": 1,
+  "episodio": "EP02",
+  "titulo": "Quem é Lia",
+  "decisao": {
+    "episodio": "EP01",
+    "letra": "B",
+    "texto": "Fugir pela passagem",
+    "custo": "Perco a Lia"
+  },
+  "estadoAnterior": {
+    "protagonista": {
+      "id": "nilo",
+      "idade": 18,
+      "nivel": 1,
+      "classe": "Monarca das Almas",
+      "vida": [
+        4,
+        100
+      ],
+      "mana": [
+        30,
+        30
+      ],
+      "xp": 0,
+      "ferimentos": [
+        "golpe de espada"
+      ]
+    },
+    "inventario": [
+      "roupa de cerimônia"
+    ],
+    "magia": [
+      "Vincular alma (inimigo derrotado por Nilo)"
+    ],
+    "exercito": {
+      "disponiveis": 3472,
+      "sobComando": 0
+    },
+    "relacoes": {
+      "ivo": "melhor amigo, enfrentou a guarda por Nilo",
+      "lia": "irmã, abriu a passagem e segura a porta",
+      "rei": "hostil"
+    },
+    "vivos": [
+      "nilo",
+      "lia",
+      "ivo",
+      "rei"
+    ],
+    "mortos": [],
+    "localizacao": "Câmara da pedra ritual, passagem aberta à esquerda",
+    "dividas": [
+      "Nilo deve a vida a Ivo"
+    ],
+    "pistas": [
+      "O dado chegou em uma caixa sem remetente",
+      "Mural atrás do trono mostra o antigo monarca",
+      "O exército já estava disponível para Nilo",
+      "A primeira ordem custa a alma do Ivo"
+    ],
+    "consequencias": [
+      "Doze guardas reais seguem na câmara",
+      "Ivo se opôs à ordem do rei"
+    ]
+  },
+  "eventos": [
+    {
+      "id": "ep02-01",
+      "tipo": "passagem",
+      "quem": "nilo",
+      "nota": "Fugiu com o Ivo e soltou a mão da Lia. A porta fechou com ela do outro lado."
+    },
+    {
+      "id": "ep02-02",
+      "tipo": "relacao",
+      "quem": "ivo",
+      "valor": "com raiva do Nilo",
+      "nota": "Jogou o Nilo na parede e leu o preço da ordem inteira: a alma dele. Aceitou pagar pela Lia."
+    },
+    {
+      "id": "ep02-03",
+      "tipo": "exercito",
+      "disponiveis": 3471,
+      "sobComando": 1,
+      "nota": "Nilo pediu um soldado em vez de três mil. O preço apareceu como ??? e ele apertou mesmo assim."
+    },
+    {
+      "id": "ep02-04",
+      "tipo": "custo",
+      "quem": "ivo",
+      "valor": "a lembrança da Lia",
+      "nota": "O Ivo ficou vivo e perguntou quem é Lia."
+    },
+    {
+      "id": "ep02-05",
+      "tipo": "relacao",
+      "quem": "lia",
+      "valor": "guarda do rei",
+      "nota": "Derreteu a porta do túnel e entrou viva, com a armadura do rei."
+    },
+    {
+      "id": "ep02-06",
+      "tipo": "bloqueio",
+      "quem": "ivo",
+      "valor": 0,
+      "nota": "Levantou o escudo contra a Lia sem reconhecer quem era."
+    },
+    {
+      "id": "ep02-07",
+      "tipo": "proposta",
+      "quem": "lia",
+      "valor": "a marca em troca da volta pra casa",
+      "nota": "A promessa é do rei. Ninguém confirmou. A marca só sai com a mão."
+    }
+  ],
+  "estadoFinal": {
+    "protagonista": {
+      "id": "nilo",
+      "idade": 18,
+      "nivel": 1,
+      "classe": "Monarca das Almas",
+      "vida": [
+        4,
+        100
+      ],
+      "mana": [
+        30,
+        30
+      ],
+      "xp": 0,
+      "ferimentos": [
+        "golpe de espada"
+      ]
+    },
+    "inventario": [
+      "roupa de cerimônia"
+    ],
+    "magia": [
+      "Vincular alma (inimigo derrotado por Nilo)",
+      "Chamar um soldado da cripta (custa uma lembrança de quem está ao lado)"
+    ],
+    "exercito": {
+      "disponiveis": 3471,
+      "sobComando": 1
+    },
+    "relacoes": {
+      "ivo": "melhor amigo, sabe o preço do exército e esqueceu a Lia",
+      "lia": "irmã, veste a armadura do rei e pede a marca",
+      "rei": "hostil, promete levar os três pra casa em troca da marca"
+    },
+    "vivos": [
+      "nilo",
+      "lia",
+      "ivo",
+      "rei"
+    ],
+    "mortos": [],
+    "localizacao": "Túnel atrás da passagem, com a porta derretida",
+    "dividas": [
+      "Nilo deve a vida a Ivo",
+      "Nilo deve ao Ivo a lembrança da Lia"
+    ],
+    "pistas": [
+      "O dado chegou em uma caixa sem remetente",
+      "Mural atrás do trono mostra o antigo monarca",
+      "O exército já estava disponível para Nilo",
+      "A primeira ordem custa a alma do Ivo",
+      "Um soldado por vez custa uma lembrança de quem está ao lado",
+      "Há mortos emparedados no túnel",
+      "A marca só sai com a mão"
+    ],
+    "consequencias": [
+      "Doze guardas reais seguem na câmara",
+      "Ivo se opôs à ordem do rei",
+      "A Lia ficou para trás e entrou na guarda do rei",
+      "O Ivo não reconhece a Lia",
+      "Um morto da cripta obedece ao Nilo",
+      "A guarda pode entrar no túnel pela porta derretida"
+    ]
+  },
+  "rolagens": [],
+  "votacao": {
+    "status": "aberta",
+    "prazo": {
+      "publicacao": null,
+      "regra": "até as 15h do dia seguinte à publicação",
+      "fuso": "America/Sao_Paulo"
+    },
+    "opcoes": {
+      "A": "Entregar a marca",
+      "B": "Chamar mais um",
+      "C": "Lutar com a Lia"
+    },
+    "custos": {
+      "A": "Perco a mão",
+      "B": "O Ivo me esquece",
+      "C": "Perco a Lia"
+    },
+    "resultado": null
+  }
+}

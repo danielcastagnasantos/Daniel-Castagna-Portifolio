@@ -42,5 +42,37 @@
       "vozCorpo": "H3cmGC4FUgkqcacEq22I",
       "vozAbertura": "MH1wKlmbzZGJwRFosQzS"
     }
+  },
+  "ep02": {
+    "flow": "dMdia82Ugr8cYCMyX6rr",
+    "nota": "Mesma regra do EP01: trilha e efeitos crus fora do git, voz e mix pronto dentro.",
+    "voz": {
+      "id": "x6AOy3wfx0JhkJEuross",
+      "alternativa": "EMe54C2ID29vMkRuRbAM",
+      "nota": "ritmo original, sem aceleração; as pausas extras ficam em linha.json"
+    },
+    "trilha": {
+      "modelo": "eleven_music_v2_5",
+      "corpo": "KkenOX8C3sYANjcbFgDk",
+      "votacao": "a mesma do EP01",
+      "nota": "os trechos e volumes ficam em trilhas, no linha.json"
+    },
+    "efeitos": {
+      "modelo": "eleven_text_to_sound_v3",
+      "arquivos": "fontes-audio/ep02/",
+      "batida": "Bw0VpffNy8knG8B3ebzY",
+      "murros": "1NnrgSxYwrYS7UhUeBLS",
+      "contador": "jQdDGJuIOsIu5tKkMgSN",
+      "emerge": "XbUpj9Bo7tFKia4uF7KQ",
+      "ajoelha": "anUFg0ziydqwa66CSqOi",
+      "lembranca": "8AIY6F8XIIrjAwR6tPpV",
+      "derrete": "FptyMq3zwUFqBdlqrvIO",
+      "estoura": "MGnF8nB172MbSbN13C2Y",
+      "armadura": "FA6jVGQzwvqs8JsQOB74",
+      "lamina": "OwTpW4YQtCTgVi402Cda",
+      "coracao": "OvW3OZKnzHwSRSkrVq1T",
+      "ambiente": "kXugtszAKRQ9Yt6RyFHf",
+      "nota": "os que não estão nesta lista vieram do EP01"
+    }
   }
 }

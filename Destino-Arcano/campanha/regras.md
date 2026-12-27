@@ -9,7 +9,9 @@ Cada regra só entra em cena quando afeta uma decisão. O voto define a ação. 
 | Subclasse | Escolha no nível 5, por votação. |
 | Magia | Custa mana. Vincular uma alma comum custa 5. Descanso completo recupera tudo. |
 | Alma vinculada | Precisa ser inimigo derrotado por Nilo. Luta, mas não devolve a pessoa à vida. |
-| Exército da cripta | 3.472 guerreiros. A primeira ordem pode despertá-los. No nível 1 Nilo não controla cada um. A primeira ordem cobra a alma de quem está ao lado do Nilo, e o preço aparece na tela antes da escolha. |
+| Exército da cripta | Eram 3.472 guerreiros. A ordem inteira cobra a alma de quem está ao lado do Nilo. Um soldado por vez cobra uma lembrança dessa pessoa, e o painel só mostra ???. Sempre some quem ela mais ama entre os que ainda lembra. No nível 1 Nilo não controla a tropa toda. |
+| Marca | Fica na palma direita do Nilo e só sai com a mão. Quem está sem a marca não dá ordem ao exército. |
+| Lembrança cobrada | Não volta com descanso nem conversa. A pessoa segue sendo quem é, com um buraco no lugar. |
 | Escolha | Toda opção da votação tira algo de verdade: uma pessoa, uma parte do corpo, um poder ou um segredo. O custo está escrito no menu e é cobrado na abertura do episódio seguinte. Não existe opção segura. |
 | Equipamento | Só existe se estiver no inventário do estado. Um item na mão, uma armadura no corpo. |
 | Aliados | Agem por vontade própria e podem recusar um pedido. |

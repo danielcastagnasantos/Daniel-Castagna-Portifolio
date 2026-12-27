@@ -46,6 +46,6 @@ const junta = (nome, saida, args) => roda('ffmpeg', ['-y', '-v', 'error', ...par
 junta('mix.wav', path.join(OUT, 'mix.m4a'), ['-c:a', 'aac', '-b:a', '256k', '-ar', `${SR}`]);
 // SRT e narração limpa
 const P = pastaFinal(ep.toUpperCase()); fs.mkdirSync(P, {recursive: true}); const h = t => { const m = Math.round(t * 1000); return `${String(Math.floor(m / 3600000)).padStart(2, 0)}:${String(Math.floor(m / 60000) % 60).padStart(2, 0)}:${String(Math.floor(m / 1000) % 60).padStart(2, 0)},${String(m % 1000).padStart(3, 0)}`; };
-const fr = []; let des = 0; for (const p of partes) { let ac = []; for (const w0 of p.palavras) { const w = {...w0, i: w0.i + des, f: w0.f + des}; ac.push(w); if (/[.?!…]$/.test(w.p) || ac.length >= 13) { fr.push(ac); ac = []; } } if (ac.length) fr.push(ac); des += p.dur; }
+const fr = []; let des = 0; for (const p of partes) { let ac = []; for (const w0 of p.palavras) { const w = {...w0, i: w0.i + des, f: w0.f + des}; ac.push(w); if (/[.?!…][”"]?$/.test(w.p) || ac.length >= 13) { fr.push(ac); ac = []; } } if (ac.length) fr.push(ac); des += p.dur; }
 fs.writeFileSync(path.join(P, 'legenda.srt'), fr.map((g, i) => `${i + 1}\n${h(g[0].i)} --> ${h(Math.min(g.at(-1).f + .2, fr[i + 1]?.[0].i ?? 1e9))}\n${g.map(w => w.p).join(' ')}\n`).join('\n'));
 junta('voz.wav', path.join(TMP, 'voz-toda.wav'), []); roda('ffmpeg', ['-y', '-v', 'error', '-i', path.join(TMP, 'voz-toda.wav'), '-af', 'highpass=f=75,loudnorm=I=-16:TP=-1.5', '-ar', '48000', path.join(P, 'narracao-limpa.wav')]); console.log('total', des.toFixed(2), 's');

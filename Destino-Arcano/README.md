@@ -10,18 +10,21 @@ npm install      # Node 22 ou mais novo, FFmpeg no PATH
 
 O Remotion baixa o navegador dele se não encontrar um. Para usar outro: `CHROME_PATH=/caminho/do/chrome`. Assar cenários e mural precisa do Playwright (`npm i -g playwright`).
 
-## Produzir o EP01 de novo
+## Produzir um episódio de novo
+
+Troque `ep02` pelo episódio.
 
 ```bash
-npm run audio        # opcional: refaz o mix (precisa da trilha e dos efeitos em fontes-audio/)
-npm run previa       # primeiros 5 segundos, em 60 FPS
-npm run episodio     # vídeo completo com música
-npm run capa
-npm run episodio -- ep01 so=3,7   # refaz só esses trechos e junta com os já renderizados
-npm run verificar    # resolução, FPS, codecs, duração, trechos pretos, volume, mono
+npm run audio -- ep02        # opcional: refaz o mix (precisa da trilha e dos efeitos em fontes-audio/)
+npm run previa -- ep02       # primeiros 5 segundos, em 60 FPS
+npm run episodio -- ep02     # vídeo completo com música
+npm run capa -- ep02
+npm run episodio -- ep02 so=3,7   # refaz só esses trechos e junta com os já renderizados
+npm run verificar -- ep02    # resolução, FPS, codecs, duração, trechos pretos, volume, mono
+node scripts/quadros.mjs EP02 pasta 60,120,300 .4   # quadros soltos para conferir, em escala 0,4
 ```
 
-Saída: `Vídeos finalizados/Destino Arcano/T01/EP01/`. Os MP4 e WAV não vão para o git.
+Saída: `Vídeos finalizados/Destino Arcano/T01/EP02/`. Os MP4 e WAV não vão para o git.
 
 ## Outros comandos
 
@@ -55,7 +58,8 @@ npm run campanha -- rolar EP02 fuga-porta 12 "passa sem ruído" "a porta prende 
 | `src/rig/` | esqueleto, poses, caminhada, rosto e mãos, para qualquer personagem |
 | `src/personagens/` | desenho de cada personagem |
 | `src/cenarios/` | castelo e cripta em shader, câmeras e projeção |
-| `src/fx/`, `src/ui/` | fogo, faíscas, magia, placas, vida, dano, fichas, legendas e votação |
+| `src/plano.ts` | atalhos para montar um plano: ator em cena, câmera de perto, mistura de luz |
+| `src/fx/`, `src/ui/` | fogo, faíscas, magia, porta que derrete, bolha de lembrança, placas, vida, dano, fichas, legendas e votação |
 | `src/pecas/` | D20 em 3D, caixa, vórtice e objetos do quarto do Nilo |
-| `src/episodios/ep01/` | roteiro com tempos (`linha.json`), números e opções (`config.json`), a ordem dos 37 planos (`Episodio.tsx`) e os planos: casa, castelo e perda |
+| `src/episodios/epXX/` | roteiro com tempos (`linha.json`), números e opções (`config.json`), a ordem dos planos (`Episodio.tsx`), os planos e a capa |
 | `campanha/` | regras, arcos e um JSON por episódio |

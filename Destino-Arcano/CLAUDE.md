@@ -9,10 +9,11 @@ Série vertical de RPG "você decide". Universo, voz e trilha próprios: não mi
 
 ## "EP01 ganhou B, produz o EP02"
 1. `npm run campanha -- resultado EP01 B` (recusa letra inválida; repetir não altera nada).
-2. Crie `campanha/episodios/EP02.json` e `src/episodios/ep02/` (config.json, linha.json, Episodio.tsx), registre em `src/Raiz.tsx`.
+2. Crie `campanha/episodios/EP02.json` (com `decisao` = voto do anterior) e `src/episodios/ep02/` (config.json, linha.json, Episodio.tsx, Capa.tsx), registre em `src/Raiz.tsx`. Os testes de `testes/episodios.test.mjs` já valem para ele.
 3. Abra no caos, já com a consequência do voto e o custo cobrado. A história segue dali para a frente, sem voltar no tempo (veja Roteiro). Termine com três novas escolhas e a votação aberta.
    - Toda opção perde algo de verdade e divide opinião. O custo vai em `opcoes[].custo` e aparece no menu quando é narrado. Se uma opção parece segura, reescreva.
 4. Produza inteiro, confira e entregue sem esperar aprovação.
+5. Escreva as três aberturas do seguinte em `campanha/privado/` e, no roteiro novo, compare o gráfico de retenção com o anterior nos mesmos segundos.
 
 ## Roteiro
 Aprendido com a retenção do EP01: o gancho funcionou, e a maior perda veio na volta "1 hora antes", quando a cena de perigo parou para contar a origem. Quem passou dali quase não saiu mais. O EP01 fica como está; isto vale do EP02 em diante.
@@ -31,6 +32,7 @@ Aprendido com a retenção do EP01: o gancho funcionou, e a maior perda veio na 
 - Voz do Nilo e origem dos sons: `config/audio.json`. Mesma voz para falas citadas.
 - 1080×1920, 60 FPS, H.264 yuv420p, AAC 48 kHz, 60 a 120 s. O EP01 abre no golpe, volta "1 hora antes" e termina na votação (1min50). As versões anteriores estão em `versao-1/` (82 s) e `versao-2/` (56 s).
 - Ritmo com respiro: a versão de 56 s foi reprovada por parecer apressada. Voz em ritmo de conversa, sem acelerar, com pausa de verdade nas viradas, e cada ideia com a sua cena.
+- Antes de desenhar algo novo, procure em `src/plano.ts`, `src/fx/` e `src/cenarios/`: porta que derrete, bolha de lembrança, legião, fogo e nicho já existem.
 - Personagens só pelo rig: `src/personagens/elenco.tsx` + poses com `atuar()`. A marca fica na palma DIREITA do Nilo (braço N). Proteja a identidade: não mude rosto, cabelo ou cores.
 - Origem: os três são do mundo real e foram puxados pelo D20 no aniversário do Nilo. Só voltam zerando o jogo; quem morre lá morre de verdade. Roupas de casa (`niloCasa`, `liaCasa`, `ivoCasa`) só em cenas do mundo real.
 - Quem chega agora precisa entender: nos primeiros segundos de cada episódio, diga ou mostre o que está em jogo sem depender do anterior.
