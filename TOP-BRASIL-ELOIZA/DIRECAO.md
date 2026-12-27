@@ -13,7 +13,7 @@ Conceito: **Toda conquista merece proteção.** 9:16, 1080x1920, 60 quadros por 
 | 5 | Oito segundos na mesma cena de grupo, quase parada | Nenhum plano passa de cerca de 2 s sem mudança de imagem ou de informação |
 | 6 | Fechamento laranja chapado e estático, sem Instagram | Grafite com luz laranja, marca construída em cena, WhatsApp e Instagram por 5 s ou mais |
 | 7 | Luz aproximada de tempo real, vidros opacos, sem interior | Luz calculada fisicamente: vidro, cabine, painel, desfoque de lente reais |
-| 8 | Trilha toda sintetizada | Piano de cauda, violoncelo, violino e contrabaixo gravados |
+| 8 | Trilha toda sintetizada | Música animada a 120 por minuto, com os cortes na batida |
 
 ## Imagem
 
@@ -22,27 +22,22 @@ Conceito: **Toda conquista merece proteção.** 9:16, 1080x1920, 60 quadros por 
 - Transições nascem da cena: o risco do farol se abre e vira a porta; a barra a 45 graus do símbolo da Top Brasil troca o painel pela frente do carro.
 - Letra Inter, peso 620, entrada por máscara. Textos curtos, dentro da área segura de Stories e Reels.
 
-## Prévia (5 s)
+## Tom (segunda versão)
 
-| Tempo | Imagem | Som | Texto |
-|---|---|---|---|
-| 0,00 | Garagem; a assinatura de luz desperta e os faróis acendem | Ar da sala, piano, relé do farol | Você sabe o quanto trabalhou |
-| 1,75 | A porta fecha; batida em 2,15 | Porta | |
-| 2,45 | O painel acende e os ponteiros varrem | Partida do motor | para chegar até aqui. |
-| 3,35 | Frente do carro; a luz da parede vira laranja | Cordas abrem, grave | **Quanto vale a sua conquista?** |
+A primeira versão tinha voz feminina séria, piano e cordas, e soou solene demais. Agora: locução masculina empolgada, música animada, um plano por segundo na parte da rua, imagem mais clara e quente, pulso leve de zoom a cada batida e a marca entrando em laranja cheio.
 
-## Comercial completo (30 s)
+## Comercial (26,5 s)
 
 | Tempo | Imagem | Texto |
 |---|---|---|
-| 0,00 | A abertura acima | **Quanto vale a sua conquista?** |
-| 4,72 | Sai de casa com a chave na mão; motociclista na cidade | **Seu trabalho.** / **Sua liberdade.** |
-| 7,12 | Bike elétrica no caminho; caminhoneiro na estrada | **Sua liberdade.** / **Seu patrimônio.** |
-| 9,52 | A linha de luz desenha o símbolo da marca, se estica e vira a luz do chão | |
-| 11,2 | Bike, moto, carro e caminhão, cada um percorrido pela luz | **Bike elétrica / Moto / Carro / Caminhão** |
-| 17,10 | Guincho chegando à noite | **Imprevistos acontecem.** |
-| 19,60 | Atendimento; três ícones desenhados no toque do som | **Estar preparado faz a diferença.** |
-| 22,30 | Assinatura em grafite, logomarca original, contato por mais de 5 s | **TODA CONQUISTA MERECE PROTEÇÃO.** |
+| 0,00 | Garagem, o farol acende; a porta fecha em 1,5; painel em 1,75 | |
+| 2,50 | Frente do carro; a luz da parede vira laranja | **Quanto vale a sua conquista?** |
+| 4,00 | A música entra cheia. Chave na mão, moto (5,0), bike (6,0), caminhão (7,0) | **Seu trabalho.** / **Sua liberdade.** / **Seu patrimônio.** |
+| 8,00 | Fundo laranja, o símbolo da marca se monta, se estica e vira a luz do chão | |
+| 9,50 | Bike, moto (12,0), carro (12,5) e caminhão (13,0), cada um na palavra da voz | **Bike elétrica / Moto / Carro / Caminhão** |
+| 14,00 | Guincho à noite; a música abafa | **Imprevistos acontecem.** |
+| 16,00 | Atendimento; a música volta; três ícones no toque do som | **Estar preparado faz a diferença.** |
+| 18,50 | Assinatura, logomarca original, contato por mais de 5 s; golpe final em 24,5 | **TODA CONQUISTA MERECE PROTEÇÃO.** |
 
 O som manda no corte: `audio/comercial.py` grava `src/falas.json` e a imagem lê os tempos dali.
 

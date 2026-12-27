@@ -1,100 +1,58 @@
-"""Som do comercial completo (30 s): narração, piano e cordas gravados, base eletrônica discreta e efeitos.
+"""Som do comercial (26,5 s): locução masculina, música animada a 120 por minuto e efeitos. O corte do filme cai na batida.
    python audio/comercial.py          grava public/audio/comercial.flac, comercial-voz.flac e src/falas.json"""
-import json, os, subprocess, sys
+import json, os, sys
 import numpy as np, soundfile as sf
 from scipy.signal import butter, sosfiltfilt, resample_poly
 from scipy.ndimage import uniform_filter1d, minimum_filter1d
 AQUI = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, AQUI)
-import previa as P
-from previa import SR, ler, filtro, env, som, nota, cordas, reverb, norm, midi
-DUR = 30.0; N = int(DUR * SR); P.N = N; RITMO = 1.05
-FONTE = f"{AQUI}/fontes/voz-comercial.mp3"
-# (entrada no filme, início e fim na gravação, respirações encurtadas: (de, até, quanto fica))
-TRECHOS = [(4.70, 0.0, 5.13, [(2.53, 2.84, .16), (3.75, 4.05, .16)]),
-           (9.62, 6.36, 15.13, [(7.80, 8.21, .14), (9.70, 10.01, .17), (11.60, 12.16, .36), (12.66, 13.20, .32), (13.62, 14.21, .28)]),
-           (17.30, 16.36, 21.97, [(16.84, 17.21, .20), (18.79, 19.22, .26)]),
-           (22.62, 23.33, 28.38, [(24.98, 25.34, .14), (26.34, 26.87, .24)]),
-           (27.22, 29.22, 31.0, [])]
-PALAVRAS = [("Seu", 0), ("veículo", .313), ("faz", .882), ("parte", 1.231), ("da", 1.579), ("sua", 1.741), ("rotina,", 1.939), ("do", 2.84), ("seu", 2.995), ("trabalho", 3.204), ("e", 4.05), ("dos", 4.145), ("seus", 4.296), ("planos.", 4.574),
-    ("Com", 6.38), ("a", 6.641), ("Top", 6.86), ("Brasil,", 7.175), ("você", 8.21), ("encontra", 8.51), ("proteção", 9.009), ("para", 10.01), ("sua", 10.263), ("bike", 10.565), ("elétrica,", 10.925), ("moto,", 12.16), ("carro", 13.2), ("ou", 14.21), ("caminhão.", 14.454),
-    ("Porque,", 16.38), ("diante", 17.218), ("de", 17.764), ("um", 17.868), ("imprevisto,", 18.019), ("faz", 19.22), ("toda", 19.621), ("a", 19.993), ("diferença", 20.062), ("ter", 20.85), ("com", 21.072), ("quem", 21.258), ("contar.", 21.456),
-    ("Fale", 23.35), ("agora", 23.638), ("com", 24.021), ("a", 24.207), ("Eloiza,", 24.312), ("da", 25.34), ("Top", 25.542), ("Brasil,", 25.832), ("e", 26.87), ("solicite", 26.982), ("sua", 27.574), ("cotação.", 27.783), ("Proteja", 29.25), ("o", 29.861), ("que", 29.931), ("você", 30.047), ("conquistou.", 30.372)]
-def tempo(t):
-    for ini, a, b, cortes in TRECHOS:
-        if a - .01 <= t < b: return ini + (t - a - sum((min(t, y) - x) - q if t >= y else 0 for x, y, q in cortes)) / RITMO
-def fala_nova():
-    bruto = ler(FONTE).mean(0); o = np.zeros((2, N)); k = int(.012 * SR); fins = []
-    for ini, a, b, cortes in TRECHOS:
-        ps, t = [], a
-        for x, y, q in cortes: ps.append((t, x + q / 2)); t = y - q / 2
-        ps.append((t, b)); s = np.zeros(0)
-        for a0, b0 in ps:
-            i, j = int(a0 * SR), int(b0 * SR); q = bruto[max(0, i - (k if len(s) else 0)):j].copy()
-            if len(s): r = np.linspace(0, 1, k); s[-k:] = s[-k:] * (1 - r) + q[:k] * r; s = np.r_[s, q[k:]]
-            else: s = q
-        r = subprocess.run(["ffmpeg", "-v", "error", "-f", "f32le", "-ac", "1", "-ar", str(SR), "-i", "-", "-af", f"rubberband=tempo={RITMO}:formant=preserved:pitchq=quality:transients=smooth", "-f", "f32le", "-"], input=s.astype(np.float32).tobytes(), capture_output=True, check=True).stdout
-        s = np.frombuffer(r, np.float32).astype(float).copy(); s *= env(len(s), .008, .03); s = trata(s); fins.append(round(ini + len(s) / SR, 2)); som(o, np.stack([s, s]), ini)
-    print("fim de cada trecho", fins); return o + .035 * (reverb(o, 1) - o)
-def trata(x):                                                    # mesma cadeia da abertura
-    x = filtro(x, "highpass", 75); corpo = filtro(x, "bandpass", [130, 260], 1); brilho = filtro(x, "highpass", 5200, 1); x = x + .10 * corpo + .16 * brilho
-    e = np.sqrt(np.maximum(sosfiltfilt(butter(1, 14, fs=SR, output="sos"), x ** 2), 1e-9)); x = x * np.minimum((e / .085) ** (1 / 2.6 - 1), 1); return x / np.sqrt((x[np.abs(x) > .01] ** 2).mean()) * .125
-# ---------------------------------------------------------------- música: 100 por minuto a partir de 4,72 s
-B0, T = 4.72, .6
-ACORDES = [(4.72, "D2", ("D3", "A3", "D4", "F4")), (7.12, "As1", ("As2", "F3", "D4", "F4")), (9.52, "F2", ("F3", "C4", "F4", "A4")), (11.92, "C2", ("E3", "C4", "E4", "G4")), (14.32, "As1", ("F3", "As3", "D4", "F4")),
-           (17.10, "G1", ("G3", "As3", "D4", "G4")), (19.52, "As1", ("F3", "As3", "D4", "F4")), (20.92, "C2", ("E3", "C4", "E4", "G4")), (22.30, "F2", ("F3", "C4", "F4", "A4")), (24.72, "As1", ("F3", "As3", "D4", "F4")), (26.52, "C2", ("G3", "C4", "E4", "G4")), (28.62, "F2", ("F3", "C4", "F4", "A4"))]
+import base as P
+from base import SR, ler, filtro, env, som, reverb, norm
+DUR = 26.5; N = int(DUR * SR)
+F = f"{AQUI}/fontes/"
+# (entrada no filme, início e fim na gravação)
+TRECHOS = [(.45, 0., 2.95), (4.08, 3.10, 7.25), (8.35, 7.31, 12.74), (14.05, 12.83, 16.94), (18.58, 17.03, 20.84), (22.55, 20.92, 22.78)]
+PALAVRAS = [("Você", .02), ("sabe", .36), ("o", .70), ("quanto", .99), ("trabalhou", 1.26), ("para", 1.76), ("chegar", 1.94), ("até", 2.20), ("aqui.", 2.42),
+    ("Seu", 3.16), ("veículo", 3.38), ("faz", 3.76), ("parte", 4.08), ("da", 4.32), ("sua", 4.46), ("rotina,", 4.62), ("do", 5.30), ("seu", 5.40), ("trabalho", 5.54), ("e", 6.19), ("dos", 6.28), ("seus", 6.40), ("planos.", 6.66),
+    ("Com", 7.37), ("a", 7.50), ("Top", 7.62), ("Brasil,", 7.82), ("você", 8.46), ("encontra", 8.64), ("proteção", 9.04), ("para", 9.60), ("sua", 9.80), ("bike", 10.0), ("elétrica,", 10.26), ("moto,", 10.97), ("carro", 11.46), ("ou", 11.91), ("caminhão.", 12.06),
+    ("Porque,", 12.88), ("diante", 13.42), ("de", 13.70), ("um", 13.82), ("imprevisto,", 13.92), ("faz", 14.60), ("toda", 15.04), ("a", 15.30), ("diferença", 15.40), ("ter", 15.90), ("com", 16.06), ("quem", 16.22), ("contar.", 16.36),
+    ("Fale", 17.07), ("agora", 17.32), ("com", 17.66), ("a", 17.82), ("Eloiza,", 17.92), ("da", 18.48), ("Top", 18.65), ("Brasil,", 18.86), ("e", 19.38), ("solicite", 19.50), ("sua", 19.94), ("cotação.", 20.10), ("Proteja", 20.97), ("o", 21.50), ("que", 21.58), ("você", 21.68), ("conquistou.", 21.98)]
+def tempo(t): return next(ini + t - a for ini, a, b in TRECHOS if a - .01 <= t < b)
+# ---- pontos de corte, todos na batida (meio segundo); o Remotion lê os mesmos números em src/falas.json
+M = dict(porta=1.1, batida=1.5, partida=1.75, frontal=2.5, c2=4., moto=5., bike=6., cam=7., c3=8., i1=11., i2=12., i3=12.5, i4=13., c4=14., at=16., c5=18.5, fim=24.5, tics=[16.25, 16.6, 16.95])
+def voz():
+    x = ler(F + "voz-gabriel.mp3").mean(0); x = filtro(x, "highpass", 70); x = x + .22 * filtro(x, "bandpass", [100, 230], 1) + .06 * filtro(x, "highpass", 5200, 1)     # mais corpo
+    e = np.sqrt(np.maximum(sosfiltfilt(butter(1, 14, fs=SR, output="sos"), x ** 2), 1e-9)); x = x * np.minimum((e / .085) ** (1 / 2.8 - 1), 1); x = x / np.sqrt((x[np.abs(x) > .01] ** 2).mean()) * .135; o = np.zeros((2, N))
+    for ini, a, b in TRECHOS: s = x[int(a * SR):int(b * SR)] ; s = s * env(len(s), .006, .03); som(o, np.stack([s, s]), ini)
+    return o + .025 * (reverb(o, 1) - o)
 def musica():
-    abre = P.musica() * 1.0; fd = np.ones(N); i, j = int(4.6 * SR), int(6.6 * SR); fd[i:j] = np.cos(np.linspace(0, np.pi / 2, j - i)); fd[j:] = 0
-    p, c, el = np.zeros((2, N + 4 * SR)), np.zeros((2, N + 4 * SR)), np.zeros((2, N + 4 * SR)); fim = [a[0] for a in ACORDES[1:]] + [30.6]
-    forca = lambda t: float(np.interp(t, [4.7, 9.5, 14, 16.8, 17.1, 19.5, 22.2, 22.3, 28.6], [.62, .80, 1.0, 1.05, .52, .62, .88, 1.0, 1.05]))
-    for (t, baixo, notas), t1 in zip(ACORDES, fim):
-        d, f = t1 - t, forca(t + .1); x = nota("piano", baixo, 5); som(p, x * env(x.shape[1], .001, .4), t, .075 * f, -.1); x = nota("piano", notas[0], 4); som(p, x * env(x.shape[1], .001, .4), t, .040 * f)
-        cordas(c, "contrabass", baixo, t - .1, d + .5, .050 * f, .35, .6); cordas(c, "cello", notas[0], t - .1, d + .5, .040 * f, .4, .6, -.2); cordas(c, "cello", notas[1], t - .05, d + .45, .032 * f, .45, .6, .2)
-        if t > 9 and not 17 < t < 19.4: cordas(c, "violin", notas[2], t, d + .4, .020 * f, .5, .6, .3)
-        n = int(round(d / (T / 2)))
-        for i in range(n):                                       # colcheias do piano: o pulso que leva o filme
-            tt = t + i * d / n; m = notas[[0, 2, 1, 3, 2, 1, 3, 2][i % 8]]; x = nota("piano", m, 1.6); som(p, x * env(x.shape[1], .001, .5), tt + .004 * ((i * 7) % 3), .040 * forca(tt) * (1.2 if i % 4 == 0 else .82), .35 * np.sin(i * 1.3))
-    mel = [(9.52, "A4", 1.7), (11.32, "C5", .6), (11.92, "G4", 1.7), (13.72, "A4", .6), (14.32, "As4", 1.2), (15.52, "D5", 1.5), (22.30, "A4", 1.2), (23.50, "C5", 1.2), (24.72, "D5", .9), (25.62, "F5", .9), (26.52, "E5", 1.0), (27.52, "G5", 1.1), (28.62, "F5", 1.9)]
-    for t, n, d in mel: cordas(c, "violin", n, t - .05, d + .25, .034 * forca(t), .22, .45, .15)
-    # base eletrônica: bumbo macio, sub e um tique, só enquanto há movimento
-    q = np.arange(int(.5 * SR)) / SR; bumbo = np.sin(2 * np.pi * np.cumsum(46 + 70 * np.exp(-q / .022)) / SR) * np.exp(-q / .14); tq = filtro(P.rng.standard_normal((2, int(.06 * SR))), "highpass", 7000) * np.exp(-np.arange(int(.06 * SR)) / SR / .012)
-    t = B0
-    while t < 28.5:
-        if t < 16.6 or t > 22.2:
-            k = forca(t); som(el, np.stack([bumbo] * 2), t, .095 * k)
-            for u, g in ((T / 2, 1), (T * .75, .5)): som(el, tq, t + u, .016 * k * g, .3)
-        t += T
-    for (t, baixo, _), t1 in zip(ACORDES, fim):
-        d = t1 - t; q = np.arange(int(d * SR)) / SR; fz = 440 * 2 ** ((midi(baixo) - 69) / 12); w = np.tanh(1.5 * np.sin(2 * np.pi * fz * q)) + .25 * np.sin(4 * np.pi * fz * q); som(el, filtro(np.stack([w, w]) * env(len(w), .03, .12), "lowpass", 260), t, .030 * forca(t))
-    corpo = reverb(filtro(p, "lowpass", 7800), .30) + reverb(filtro(c, "lowpass", 5600), .40) + el; ent = np.zeros(corpo.shape[1]); i = int(4.60 * SR); ent[i:] = 1; ent[i:i + int(.1 * SR)] = np.linspace(0, 1, int(.1 * SR)); corpo *= ent
-    # assinatura: três notas que fecham na tônica junto com a marca
-    s = np.zeros_like(corpo)
-    for t, n, v in ((28.62, "C5", .7), (28.92, "F5", .8), (29.22, "A5", 1.0), (29.22, "F4", .5), (28.62, "F2", .9)): x = nota("piano", n, 3); som(s, x * env(x.shape[1], .001, .4), t, .085 * v)
-    return (abre * fd) + (corpo + reverb(s, .6))[:, :N]
-def sobe(d, a=300, b=5000):                                      # ar que cresce até o corte
-    n = int(d * SR); x = P.rng.standard_normal((2, n)); q = np.linspace(0, 1, n); return norm(filtro(filtro(x, "highpass", a), "lowpass", b), 1) * q ** 3 * np.minimum(1, (1 - q) / .04)
-def efeitos(M):
-    e = np.zeros((2, N + 4 * SR)); a = P.efeitos(); fd = np.ones(N); i, j = int(4.4 * SR), int(5.3 * SR); fd[i:j] = np.linspace(1, 0, j - i); fd[j:] = 0; e[:, :N] += a * fd
-    f = lambda n: ler(f"{AQUI}/fontes/{n}.mp3")
-    def pega(n, t, pico, d=None, r=.35, pan=0.): x = f(n); x = x[:, :int((d or 99) * SR)]; som(e, norm(x, pico) * env(x.shape[1], .02, r), t, 1, pan)
-    for t in (M["c2"], M["c3"], M["c4"], M["c5"]): x = sobe(.55); som(e, x, t - .55, .050)
-    pega("carro", M["moto"] - .35, .10, 1.5); pega("moto", M["moto"], .13, 1.2, .5); pega("bike", M["bike"], .10, 1.2); pega("caminhao", M["cam"] + .1, .13, 1.4, .6)
-    x = f("impacto"); som(e, norm(x, .20) * env(x.shape[1], .002, .6), M["c3"]); som(e, norm(x, .24) * env(x.shape[1], .002, .8), M["c5"]); som(e, norm(x, .13)[:, :int(1.2 * SR)] * env(int(min(x.shape[1], 1.2 * SR)), .002, .7), M["c4"])
-    for n, t in zip(("whoosh1", "whoosh2", "whoosh1", "whoosh2"), (M["i1"], M["i2"], M["i3"], M["i4"])): x = f(n); pk = np.argmax(np.abs(x).max(0)) / SR; som(e, norm(x, .085), t - pk)
-    q = np.arange(int(.05 * SR)) / SR; tic = np.sin(2 * np.pi * 1900 * q) * np.exp(-q / .007) + .5 * np.sin(2 * np.pi * 3100 * q) * np.exp(-q / .004)
-    for t in M["tics"]: som(e, np.stack([tic, tic]), t, .030)
+    x = ler(F + "musica.mp3"); FORTE, FIM = 8.245, 24.246; o = np.zeros((2, N + SR)); k = int(.012 * SR)
+    def bloco(de, ate, t, g=1.):                                 # emendas de 12 ms, sempre em cima do bumbo
+        i, n = int(de * SR) - k, int((ate - de) * SR) + 2 * k; b = x[:, i:i + n].copy(); r = np.sin(np.linspace(0, np.pi / 2, 2 * k)); b[:, :2 * k] *= r; b[:, -2 * k:] *= r[::-1]; som(o, b * g, t - k / SR if t else 0)
+    bloco(FORTE - 4 + k / SR, FORTE, 0, 2.1); bloco(FORTE, FORTE + 14.5, 4); bloco(FIM - 6, FIM + 2.6, 18.5)
+    o = o[:, :N]; t = np.arange(N) / SR                          # "imprevistos": a música abafa e volta com tudo no atendimento
+    ab = np.interp(t, [13.98, 14.06, 15.3, 15.98, 16.0], [0, 1, 1, .35, 0]); o = o * (1 - ab) + 1.25 * filtro(o, "lowpass", 520) * ab
+    return o / np.sqrt((o[:, 5 * SR:13 * SR] ** 2).mean()) * .085
+def sobe(d, a=300, b=6000): n = int(d * SR); x = P.rng.standard_normal((2, n)); q = np.linspace(0, 1, n); return norm(filtro(filtro(x, "highpass", a), "lowpass", b), 1) * q ** 3 * np.minimum(1, (1 - q) / .04)
+def efeitos():
+    e = np.zeros((2, N + 4 * SR)); f = lambda n: ler(f"{F}{n}.mp3")
+    def pega(n, t, pico, d=9., r=.35): x = f(n)[:, :int(d * SR)]; som(e, norm(x, pico) * env(x.shape[1], .02, r), t)
+    pega("farol", .12, .13, 1., .5); p = f("porta"); som(e, norm(p, .42), M["batida"] - np.argmax(np.abs(p).max(0)) / SR); pega("motor", M["partida"], .30, 2.4, .7)
+    for t, d, g in ((M["c2"], 1.4, .075), (M["c3"], .6, .05), (M["at"], 1.2, .075), (M["c5"], .9, .065)): som(e, sobe(d), t - d, g)
+    q = np.arange(int(1.2 * SR)) / SR; grave = np.tanh(1.6 * np.sin(2 * np.pi * np.cumsum(40 + 50 * np.exp(-q / .05)) / SR)) * np.exp(-q / .36); x = f("impacto"); x = norm(x, 1) * env(x.shape[1], .002, .6)
+    for t, g in ((M["frontal"], .15), (M["c2"], .22), (M["c3"], .15), (M["c4"], .20), (M["at"], .14), (M["c5"], .24), (M["fim"], .18)): som(e, x, t, g); som(e, np.stack([grave] * 2), t, g * .6)
+    pega("carro", M["c2"] + .2, .10, 1.); pega("moto", M["moto"] - .05, .17, 1.2, .5); pega("bike", M["bike"], .10, 1.); pega("caminhao", M["cam"], .17, 1.2, .5)
+    for n, t in zip(("whoosh2", "whoosh1", "whoosh2", "whoosh1", "whoosh2", "whoosh1"), (M["moto"], M["bike"], M["cam"], M["i2"], M["i3"], M["i4"])): x = f(n); som(e, norm(x, .11), t - np.argmax(np.abs(x).max(0)) / SR)
+    q = np.arange(int(.06 * SR)) / SR; tic = np.sin(2 * np.pi * 1900 * q) * np.exp(-q / .009) + .5 * np.sin(2 * np.pi * 3100 * q) * np.exp(-q / .005)
+    for t in M["tics"]: som(e, np.stack([tic, tic]), t, .05)
     return e[:, :N]
-def marcas():
-    """Pontos de corte do filme; o Remotion lê os mesmos números em src/falas.json."""
-    w = lambda n, k=0: [tempo(t) for p, t in PALAVRAS if p.startswith(n)][k]
-    m = dict(c2=4.72, moto=5.92, bike=7.12, cam=8.32, c3=9.52, i1=w("bike") - .22, i2=w("moto") - .16, i3=w("carro") - .16, i4=w("ou") - .02, c4=17.10, at=w("faz", 1) - .1, c5=22.30); m["tics"] = [m["at"] + .5 + .34 * i for i in range(3)]; return m
 if __name__ == "__main__":
-    M = marcas(); json.dump(dict(marcas=M, palavras=[[p, round(tempo(t), 3)] for p, t in PALAVRAS]), open(f"{AQUI}/../src/falas.json", "w"), ensure_ascii=False, indent=1); print({k: v if isinstance(v, list) else round(v, 2) for k, v in M.items()})
-    v = P.voz(); v = v + fala_nova(); m, e = musica() * .46, efeitos(M)
-    en = sosfiltfilt(butter(1, 2.2, fs=SR, output="sos"), np.abs(v).max(0)); en = np.clip(en / np.percentile(en, 92), 0, 1); mix = v + m * (1 - .42 * en) + e * (1 - .3 * en); q = int(.5 * SR); mix[:, -q:] *= np.cos(np.linspace(0, np.pi / 2, q)) ** .8
+    json.dump(dict(marcas=M, duracao=DUR, palavras=[[p, round(tempo(t), 3)] for p, t in PALAVRAS]), open(f"{AQUI}/../src/falas.json", "w"), ensure_ascii=False, indent=1)
+    v, m, e = voz(), musica(), efeitos(); en = sosfiltfilt(butter(1, 3, fs=SR, output="sos"), np.abs(v).max(0)); en = np.clip(en / np.percentile(en, 85), 0, 1)
+    meio = filtro(m, "bandpass", [500, 4500], 1); m = (m - .42 * meio * en) * (1 - .30 * en); mix = v + m + e * (1 - .35 * en); q = int(.5 * SR); mix[:, -q:] *= np.cos(np.linspace(0, np.pi / 2, q)) ** .8    # a música abre espaço só onde a voz fala
     import pyloudnorm as pln
     med = pln.Meter(SR); teto = 10 ** (-1.4 / 20); w = int(.004 * SR * 4)
     for _ in range(4):
         mix *= 10 ** ((-14 - med.integrated_loudness(mix.T)) / 20); up = resample_poly(mix, 4, 1, axis=1); need = np.minimum(1, teto / np.maximum(np.abs(up).max(0), 1e-9)); need = uniform_filter1d(minimum_filter1d(need, 2 * w + 1), w); mix = resample_poly(up * need, 1, 4, axis=1)[:, :N]
     out = f"{AQUI}/../public/audio"; os.makedirs(out, exist_ok=True); sf.write(f"{out}/comercial.flac", mix.T, SR, subtype="PCM_24"); sf.write(f"{out}/comercial-voz.flac", np.clip(v, -1, 1).T, SR, subtype="PCM_24")
-    r = lambda x: round(20 * np.log10(np.sqrt((x ** 2).mean()) + 1e-9), 1); print("LUFS", round(med.integrated_loudness(mix.T), 2), "pico", round(20 * np.log10(np.abs(resample_poly(mix, 4, 1, axis=1)).max()), 2))
-    for a, b in ((.8, 4.4), (4.8, 9.2), (9.7, 16.7), (17.4, 22), (22.7, 29)): f = slice(int(a * SR), int(b * SR)); print(a, b, "voz/música/efeitos", r(v[:, f]), r((m * (1 - .42 * en))[:, f]), r(e[:, f]))
+    r = lambda x: round(20 * np.log10(np.sqrt((x ** 2).mean()) + 1e-9), 1); print("LUFS", round(med.integrated_loudness(mix.T), 2), "pico", round(20 * np.log10(np.abs(resample_poly(mix, 4, 1, axis=1)).max()), 2), "duração", N / SR)
+    for a, b in ((.5, 3.3), (4.1, 8), (8.4, 13.6), (14.1, 18), (18.6, 22.2), (22.6, 24.2)): s = slice(int(a * SR), int(b * SR)); print(a, b, "voz/música/efeitos", r(v[:, s]), r(m[:, s]), r(e[:, s]))

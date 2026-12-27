@@ -1,20 +1,21 @@
 import { AbsoluteFill, Audio, staticFile, useCurrentFrame } from "remotion";
+import { Abertura } from "./Abertura";
 import { Final } from "./Final";
 import { Plano, Sombra } from "./Filme";
-import { Previa } from "./Previa";
 import { CHAO, LuzDaMarca } from "./Simbolo";
 import { FONTE, Legenda, Titulo } from "./Texto";
 import { Chicote, Corte45, Fenda } from "./Transicao";
-import { entre, M, mix, PALAVRAS, pousa, TICS, vai } from "./ritmo";
+import { entre, M, mix, PALAVRAS, pousa, pulso, TICS, vai } from "./ritmo";
 
-const Clipe: React.FC<{ nome: string; f: number; n: number; style?: React.CSSProperties }> = ({ nome, f, n, style }) => <Plano nome={nome} f={f} total={n} ext="jpg" style={style} />;
+const Clipe: React.FC<{ nome: string; f: number; n: number; style?: React.CSSProperties }> = ({ nome, f, n, style }) => { const bate = pulso(useCurrentFrame()); return <Plano nome={nome} f={f} total={n} ext="jpg" style={{ transform: `scale(${1 + 0.02 * bate})`, ...style }} />; };
 const falas = (a: number, b: number, fortes: string[] = []) => PALAVRAS.slice(a, b).map((w) => ({ ...w, forte: fortes.includes(w.p) }));
-/** legendas: [primeira palavra, última, fim em quadros, palavras em destaque] */
-const LEGENDAS: [number, number, number, string[]][] = [[0, 7, M.moto + 74, ["rotina,"]], [7, 10, 494, ["trabalho"]], [10, 14, M.c3 + 2, ["planos."]], [14, 18, 663, ["Top", "Brasil,"]], [18, 21, 757, ["proteção"]], [21, 25, M.i2 + 4, ["bike", "elétrica,"]], [25, 29, M.c4 + 2, []], [29, 34, M.at + 1, ["imprevisto,"]], [34, 38, 1271, ["diferença"]], [38, 42, M.c5, ["contar."]]];
+/** legendas: [primeira palavra, última, palavras em destaque]; cada uma sai quando a próxima entra */
+const LEGENDAS: [number, number, string[]][] = [[0, 5, ["trabalhou"]], [5, 9, ["aqui."]], [9, 16, ["rotina,"]], [16, 19, ["trabalho"]], [19, 23, ["planos."]], [23, 27, ["Top", "Brasil,"]], [27, 30, ["proteção"]], [30, 34, ["bike", "elétrica,"]], [34, 38, []], [38, 43, ["imprevisto,"]], [43, 47, ["diferença"]], [47, 51, ["contar."]]];
+const fimDa = (i: number) => (i + 1 < LEGENDAS.length ? PALAVRAS[LEGENDAS[i + 1][0]].t - 6 : M.c5);
 
 /** Nome do veículo com a linha de luz que corre embaixo. */
 const Nome: React.FC<{ f: number; t: number; ate: number; children: string }> = ({ f, t, ate, children }) => {
-  if (f < t || f >= ate) return null; const k = entre(f, t, t + 22, pousa), l = entre(f, t + 3, t + 34, vai), v = (entre(f + 1, t, t + 22, pousa) - k) * 150;
+  if (f < t || f >= ate) return null; const k = entre(f, t, t + 16, pousa), l = entre(f, t + 3, t + 26, vai), v = (entre(f + 1, t, t + 16, pousa) - k) * 150;
   return (
     <div style={{ position: "absolute", left: 0, right: 0, top: 286, display: "flex", flexDirection: "column", alignItems: "center", fontFamily: FONTE }}>
       <div style={{ overflow: "hidden", padding: "0 20px 26px" }}><div style={{ fontSize: 138, lineHeight: 1.08, letterSpacing: "-0.05em", color: "#fff", whiteSpace: "nowrap", fontVariationSettings: '"wght" 640, "opsz" 32', transform: `translateY(${mix(112, 0, k)}%)`, filter: v > 0.7 ? `blur(${Math.min(6, v * 0.3)}px)` : undefined }}>{children}</div></div>
@@ -38,10 +39,10 @@ export const Comercial: React.FC<{ som?: boolean }> = ({ som = true }) => {
   const f = useCurrentFrame(), n = 78;
   const chave = <Clipe nome="chave" f={f - M.c2} n={n} />, moto = <Clipe nome="moto" f={f - M.moto} n={n} />, bike = <Clipe nome="bike" f={f - M.bike} n={n} />, cam = <Clipe nome="caminhao" f={f - M.cam} n={n} />;
   const rua = f < M.moto + 10 ? <Chicote f={f} t={M.moto} de={chave} para={moto} /> : f < M.bike + 10 ? <Chicote f={f} t={M.bike} sinal={-1} de={moto} para={bike} /> : <Chicote f={f} t={M.cam} eixo="y" de={bike} para={cam} />;
-  const bikeLuz = M.c3 + 100, abre = entre(f, bikeLuz - 6, bikeLuz + 16);
+  const bikeLuz = M.c3 + 90, abre = entre(f, bikeLuz - 6, bikeLuz + 16);
   return (
     <AbsoluteFill style={{ background: "#050608" }}>
-      {f < M.c2 + 13 && <Previa som={false} fimLegenda={M.c2 - 6} />}
+      {f < M.c2 + 13 && <Abertura f={f} />}
       {f >= M.c2 && f < M.c3 + 13 && <Corte45 f={f} t={M.c2}>{rua}<AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(5,6,8,.62) 0%, rgba(5,6,8,.46) 16%, rgba(5,6,8,.2) 25%, rgba(5,6,8,0) 34%)" }} /></Corte45>}
       {f >= M.c3 && f < M.i2 + 10 && <Corte45 f={f} t={M.c3} volta><AbsoluteFill style={{ background: "#050608" }}>{f >= bikeLuz - 6 && <Clipe nome="bike-luz" f={f - bikeLuz + 6} n={198} style={{ opacity: abre }} />}<LuzDaMarca f={f} /></AbsoluteFill></Corte45>}
       {f >= M.i2 && f < M.i3 + 10 && <Corte45 f={f} t={M.i2} dur={10} larg={420}><Clipe nome="moto-luz" f={f - M.i2} n={54} /></Corte45>}
@@ -50,7 +51,7 @@ export const Comercial: React.FC<{ som?: boolean }> = ({ som = true }) => {
       {f >= M.c4 && f < M.at + 12 && <Corte45 f={f} t={M.c4} volta><Clipe nome="guincho" f={f - M.c4} n={156} /></Corte45>}
       {f >= M.at - 10 && f < M.c5 + 13 && <Fenda f={f} t={M.at} y={1080}><Clipe nome="atendente" f={f - M.at} n={168} /><AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(5,6,8,.72) 0%, rgba(5,6,8,.35) 27%, rgba(5,6,8,0) 36%, rgba(5,6,8,0) 48%, rgba(5,6,8,.72) 64%, rgba(5,6,8,.86) 100%)" }} /></Fenda>}
 
-      {f >= M.c2 && f < M.c5 && <Sombra y={1505} h={175} k={0.66} />}
+      {f >= M.c2 && f < M.c5 && <Sombra y={1505} h={175} k={0.66 * (1 - 0.6 * entre(f, M.c3, M.c3 + 8) * (1 - entre(f, M.c3 + 74, M.c3 + 90)))} />}
       <Titulo f={f} t={M.c2 + 8} ate={M.moto + 1} linhas={[["Seu", "trabalho."]]} chave="trabalho." tam={150} topo={268} />
       <Titulo f={f} t={M.moto + 8} ate={M.cam + 1} linhas={[["Sua", "liberdade."]]} chave="liberdade." tam={146} topo={268} />
       <Titulo f={f} t={M.cam + 8} ate={M.c3 + 1} linhas={[["Seu", "patrimônio."]]} chave="patrimônio." tam={140} topo={268} />
@@ -61,7 +62,7 @@ export const Comercial: React.FC<{ som?: boolean }> = ({ som = true }) => {
       <Titulo f={f} t={M.c4 + 9} ate={M.at + 1} linhas={[["Imprevistos"], ["acontecem."]]} chave="acontecem." tam={128} />
       <Titulo f={f} t={M.at + 5} ate={M.c5 + 2} linhas={[["Estar", "preparado"], ["faz", "a", "diferença."]]} chave="diferença." tam={104} topo={268} />
       {f >= M.at && f < M.c5 + 6 && <Beneficios f={f} />}
-      {LEGENDAS.map(([a, b, fim, fortes]) => <Legenda key={a} f={f} de={PALAVRAS[a].t} ate={fim} falas={falas(a, b, fortes)} />)}
+      {LEGENDAS.map(([a, b, fortes], i) => <Legenda key={a} f={f} de={PALAVRAS[a].t} ate={fimDa(i)} falas={falas(a, b, fortes)} />)}
       {f >= M.c5 && <Corte45 f={f} t={M.c5}><Final f={f} /></Corte45>}
       {som && <Audio src={staticFile("audio/comercial.flac")} />}
     </AbsoluteFill>

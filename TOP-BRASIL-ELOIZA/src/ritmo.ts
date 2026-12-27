@@ -1,10 +1,6 @@
 import dados from "./falas.json";
 /** Tudo que é tempo mora aqui, em quadros a 60 por segundo. */
 export const FPS = 60;
-export const PREVIA = 300;
-/** entrada de cada plano; o som usa os mesmos pontos (audio/previa.py) */
-export const CORTE = { garagem: 0, porta: 105, partida: 147, frontal: 201 } as const;
-export const BATIDA = 129;
 export const seg = (s: number) => s * FPS;
 
 /** curva de Bézier cúbica resolvida por Newton, para as curvas próprias do filme */
@@ -17,8 +13,11 @@ export const pousa = curva(0.16, 1, 0.3, 1), passa = curva(0.76, 0, 0.18, 1), va
 export const entre = (f: number, a: number, b: number, c: (x: number) => number = (x) => x) => c(Math.min(1, Math.max(0, (f - a) / (b - a))));
 export const mix = (a: number, b: number, k: number) => a + (b - a) * k;
 
-/** O comercial inteiro usa os mesmos pontos do som (audio/comercial.py grava src/falas.json). */
-export const COMERCIAL = 1800;
-export const M = Object.fromEntries(Object.entries(dados.marcas).filter(([, v]) => typeof v === "number").map(([k, v]) => [k, Math.round((v as number) * FPS)])) as Record<"c2" | "moto" | "bike" | "cam" | "c3" | "i1" | "i2" | "i3" | "i4" | "c4" | "at" | "c5", number>;
+/** O filme inteiro usa os mesmos pontos do som: audio/comercial.py grava src/falas.json, com os cortes na batida da música (120 por minuto). */
+type Marca = "porta" | "batida" | "partida" | "frontal" | "c2" | "moto" | "bike" | "cam" | "c3" | "i1" | "i2" | "i3" | "i4" | "c4" | "at" | "c5" | "fim";
+export const COMERCIAL = Math.round(dados.duracao * FPS);
+export const M = Object.fromEntries(Object.entries(dados.marcas).filter(([, v]) => typeof v === "number").map(([k, v]) => [k, Math.round((v as number) * FPS)])) as Record<Marca, number>;
 export const TICS = dados.marcas.tics.map((t) => Math.round(t * FPS));
 export const PALAVRAS = (dados.palavras as [string, number][]).map(([p, t]) => ({ p, t: t * FPS }));
+/** pulso curto a cada batida, para a imagem respirar junto com a música */
+export const pulso = (f: number) => Math.exp(-(f % 30) / 6);

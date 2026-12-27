@@ -6,7 +6,6 @@
   "engines": { "node": ">=22" },
   "scripts": {
     "studio": "remotion studio",
-    "previa": "node ferramentas/montar.mjs",
     "comercial": "node ferramentas/montar.mjs --filme=Comercial",
     "typecheck": "tsc --noEmit"
   },

@@ -2,7 +2,7 @@
 
 Comercial da consultora Eloiza, Top Brasil Proteção Veicular. Projeto independente: nada aqui altera `topbrasil-anuncio/`.
 
-Comercial completo: 30 s, 1080x1920, 60 quadros por segundo. Nome, telefone e Instagram ficam só em `src/dados.ts`. Direção e crítica em `DIRECAO.md`, licenças em `CREDITOS.md`.
+Comercial completo: 26,5 s, 1080x1920, 60 quadros por segundo. Nome, telefone e Instagram ficam só em `src/dados.ts`. Direção e crítica em `DIRECAO.md`, licenças em `CREDITOS.md`.
 
 ```bash
 npm install
@@ -15,4 +15,4 @@ npm run comercial                                         # Remotion + FFmpeg, 6
 npm run comercial -- --quadros=320,700 --pasta=out/provas # só imagens de conferência
 ```
 
-Python: `bpy opencv-python-headless OpenEXR onnxruntime pillow` para `cinema/`; `numpy scipy soundfile pyloudnorm` (e o programa rubberband) para `audio/`. Vídeos em `Vídeos finalizados/Top Brasil/Eloiza/`, na raiz do repositório.
+Python: `bpy opencv-python-headless OpenEXR onnxruntime pillow` para `cinema/`; `numpy scipy soundfile pyloudnorm` para `audio/`. Vídeos em `Vídeos finalizados/Top Brasil/Eloiza/`, na raiz do repositório.
