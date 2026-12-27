@@ -24,6 +24,8 @@ npm run verificar -- ep02    # resolução, FPS, codecs, duração, trechos pret
 node scripts/quadros.mjs EP02 pasta 60,120,300 .4   # quadros soltos para conferir, em escala 0,4
 ```
 
+O vídeo completo leva uns 12 minutos em 4 núcleos. O corpo é dividido em 16 trechos iguais: ao usar `so=`, inclua todos os trechos que o plano alterado toca, senão aparece um pulo na emenda.
+
 Saída: `Vídeos finalizados/Destino Arcano/T01/EP02/`. Os MP4 e WAV não vão para o git.
 
 ## Outros comandos
