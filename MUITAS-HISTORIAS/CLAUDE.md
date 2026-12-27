@@ -24,6 +24,33 @@ Ficha do áudio: 60,0 s, AAC 44,1 kHz estéreo, −14,1 LUFS. Cerca de 96 BPM (b
 ## Regra permanente: o que entregar
 Pedido do dono do projeto em 25/12/2026. Em todo vídeo, mande só três coisas: o vídeo completo **com música**, a capa e uma legenda para o post com as hashtags. Não mande versão sem música nem prévia.
 
+## Regra permanente: gancho, roteiro e história
+Pedido do dono do projeto em 27/12/2026: "nos proximos melhore gancho, roteiro e historia". Vale do EP13 em diante e vem **antes** de voz, cenário e código.
+
+**O que a releitura do EP05 ao EP12 mostrou.** Quase todos abrem com o narrador explicando a premissa e seguem com uma lista de três piadas; o problema de verdade demora. O protagonista costuma assistir, e a virada chega explicada por outra pessoa. EP05 e EP12 têm a mesma virada ("era contratado"), e no EP12 ela apaga o perigo e sobra explicação. O que funcionou: EP06 (a Morte perde de propósito, há emoção) e EP08 (o Vito age e piora tudo).
+
+**Gancho**
+1. A primeira frase é um **acontecimento**, não uma premissa. "Fui tirar sangue e saiu óleo" em vez de "eu sou um robô". A imagem do primeiro quadro já mostra o absurdo sem som.
+2. A segunda frase **piora ou contradiz** a primeira. Nada de lista de exemplos logo depois do gancho.
+3. Escreva cinco ganchos de tipos diferentes (acontecimento, fala de outra pessoa, flagrante, prazo, confissão) e registre no plano por que o escolhido ganhou. Não repita o tipo do episódio anterior.
+4. O gancho promete algo que a história cumpre. Sem isca falsa.
+
+**História**
+5. Até uns 10 s o público sabe o que o protagonista **quer**, o que o **impede** e o que ele **perde** se falhar.
+6. Cenas ligadas por "por isso" ou "só que", nunca por "e depois". Cena que pode sair sem quebrar a história, sai.
+7. O protagonista **tenta** pelo menos duas vezes, e cada tentativa piora a situação.
+8. A virada nasce de uma ação dele, muda o sentido do que já foi visto e cabe em **uma imagem e uma frase**. Depois dela, no máximo duas falas de explicação.
+9. Virada proibida por repetição: contratado, encenado, sonho, "todo mundo já sabia". Ela nunca pode anular o que estava em jogo.
+10. Termina com uma **escolha** do protagonista e um sentimento de verdade; a última piada vem depois. Laço só quando a história pedir.
+
+**Roteiro**
+11. Cada fala faz avançar, revela alguém ou faz rir. Se a imagem já mostra, corte a fala.
+12. Cada personagem fala de um jeito que dá para reconhecer sem ver quem é. Ninguém explica o que os dois já sabem.
+13. Uma pergunta nova abre antes de a anterior fechar, do começo ao fim.
+14. Duração é a que a história pede; na dúvida, mais curto.
+
+**Trava.** `plano_de_direcao.md` começa com: os cinco ganchos, uma frase de quer / impede / perde, a corrente de "por isso" e "só que", a virada em uma frase e a escolha final. Depois, leia o roteiro inteiro em voz de crítico e reescreva pelo menos uma vez. Só então gere as vozes.
+
 ## Regras de direção (skill em `scripts/SKILL-diretor.md`)
 1. Plano escrito antes do código (`episodes/EPxx/roteiro/plano_de_direcao.md`): movimento, luz, câmera e som por plano.
 2. Nada linear em gesto. Use `E.back`, `E.outExpo`, `mola`, `eco`. Antecipe todo gesto grande.
