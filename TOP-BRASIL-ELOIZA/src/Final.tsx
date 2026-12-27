@@ -12,7 +12,7 @@ const Linha: React.FC<{ a: number; t: number; top: number; tam: number; w?: numb
   return <div style={{ position: "absolute", left: 0, right: 0, top: top - tam * 0.2, height: tam * 1.5, overflow: "hidden", display: "flex", justifyContent: "center", alignItems: "center", fontFamily: FONTE, fontSize: tam, letterSpacing: esp, color: cor, whiteSpace: "nowrap", fontVariationSettings: peso(w) }}><div style={{ display: "flex", alignItems: "center", transform: `translateY(${mix(120, 0, k)}%)`, filter: v > 0.7 ? `blur(${Math.min(4, v * 0.4)}px)` : undefined }}>{children}</div></div>;
 };
 /** Logomarca original: fundo laranja, letras pretas e símbolo branco, montada parte por parte. */
-const Marca: React.FC<{ a: number; lado: number; top: number }> = ({ a, lado, top }) => {
+export const Marca: React.FC<{ a: number; lado: number; top: number }> = ({ a, lado, top }) => {
   const abre = entre(a, 2, 30, pousa), brilho = entre(a, 372, 420, vai), pulso = entre(a, 372, 392, pousa) * (1 - entre(a, 392, 450, vai)), L = 554;
   return (
     <div style={{ position: "absolute", left: 540 - lado / 2, top, width: lado, height: lado, transform: `scale(${1 + 0.022 * pulso})`, clipPath: `inset(${50 * (1 - abre)}% 0 ${50 * (1 - abre)}% 0)`, background: COR.laranja, overflow: "hidden" }}>

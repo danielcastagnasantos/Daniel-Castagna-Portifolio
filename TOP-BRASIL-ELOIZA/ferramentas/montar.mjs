@@ -10,11 +10,11 @@ import { fileURLToPath } from "node:url";
 import { bundle } from "@remotion/bundler";
 import { openBrowser, renderFrames, renderStill, selectComposition } from "@remotion/renderer";
 
-const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".."), o = { quadros: "", pasta: "out/provas", processos: "3", filme: "Previa", saida: "" };
+const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".."), o = { quadros: "", pasta: "out/provas", processos: "3", publico: "public", filme: "Previa", saida: "" };
 for (const a of process.argv.slice(2)) { const [k, v] = a.replace(/^--/, "").split("="); o[k] = v; }
 const COMPLETO = o.filme === "Comercial", SOM = COMPLETO ? "comercial" : "previa"; o.saida ||= `../Vídeos finalizados/Top Brasil/Eloiza/TopBrasil_Eloiza_${COMPLETO ? "Premium" : "Previa"}.mp4`;
 const nav = { browserExecutable: process.env.TB_CHROMIUM || null, chromiumOptions: { gl: process.env.TB_GL || null } };
-const serveUrl = await bundle({ entryPoint: path.join(RAIZ, "src/index.ts"), publicDir: path.join(RAIZ, "public"), symlinkPublicDir: true }), puppeteerInstance = await openBrowser("chrome", { ...nav, logLevel: "error" });
+const serveUrl = await bundle({ entryPoint: path.join(RAIZ, "src/index.ts"), publicDir: path.resolve(RAIZ, o.publico), symlinkPublicDir: true }), puppeteerInstance = await openBrowser("chrome", { ...nav, logLevel: "error" });
 const comum = { serveUrl, puppeteerInstance, inputProps: { som: false }, logLevel: "error", timeoutInMilliseconds: 120000, ...nav }, composition = await selectComposition({ ...comum, id: o.filme });
 if (o.quadros) {
   fs.mkdirSync(path.join(RAIZ, o.pasta), { recursive: true });
