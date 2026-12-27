@@ -2,7 +2,7 @@ import React from 'react';
 import {Mao, TINTA, V, rot, add} from './base';
 type Dedo = [V, V, number];
 /** Mão com origem no punho, dedos apontando para +y. */
-const DEDOS: Record<Mao, {palma: [number, number, number, number]; d: Dedo[]}> = {
+const DEDOS: Record<Exclude<Mao, 'nada'>, {palma: [number, number, number, number]; d: Dedo[]}> = {
   relax: {palma: [0, 19, 21, 23], d: [[[-11, 30], [-8, 53], 14], [[0, 32], [4, 57], 14], [[10, 30], [15, 52], 14], [[15, 12], [25, 32], 13]]},
   plana: {palma: [0, 19, 20, 23], d: [[[-12, 30], [-14, 62], 13.5], [[-3, 32], [-3, 68], 13.5], [[7, 31], [8, 64], 13.5], [[14, 14], [27, 33], 13]]},
   aberta: {palma: [0, 21, 23, 24], d: [[[-15, 30], [-30, 58], 13.5], [[-6, 36], [-11, 71], 13.5], [[4, 36], [8, 72], 13.5], [[14, 31], [27, 60], 13.5], [[18, 13], [41, 25], 14]]},
@@ -11,6 +11,7 @@ const DEDOS: Record<Mao, {palma: [number, number, number, number]; d: Dedo[]}> =
   aponta: {palma: [0, 20, 22, 21], d: [[[-10, 30], [-11, 34], 15], [[0, 32], [0, 37], 15], [[10, 28], [19, 74], 14], [[15, 10], [24, 22], 13]]},
 };
 export const MaoSvg: React.FC<{tipo: Mao; pele: string; sombra: string; luva?: boolean; marca?: number}> = ({tipo, pele, sombra, marca = 0}) => {
+  if (tipo === 'nada') return null;
   const {palma: [px, py, rx, ry], d} = DEDOS[tipo];
   return <g strokeLinecap="round">
     <ellipse cx={px} cy={py} rx={rx + 4.6} ry={ry + 4.6} fill={TINTA} />

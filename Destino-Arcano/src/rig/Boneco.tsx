@@ -56,7 +56,7 @@ export const Boneco: React.FC<BonecoProps> = ({f, p, t, vista = 'tq', x = 0, y =
   const pnN = tubo(qN, e.jN, e.pN, 88 * lg, 68, 56), pnL = tubo(qL, e.jL, e.pL, 84 * lg, 66, 54);
   const Mao: React.FC<{lado: 'N' | 'L'}> = ({lado}) => { const m = lado === 'N' ? e.mN : e.mL, an = lado === 'N' ? e.aN : e.aL, Arma = lado === 'N' ? f.ArmaN : f.ArmaL;
     const flip = fr && lado === 'L' ? 1 : fr ? 1 : 1; const pele = f.luva?.b ?? f.cara.pele, so = f.luva?.s ?? f.cara.sombra;
-    return <>{Arma && <Arma {...a} />}<g transform={`translate(${n2(m[0])} ${n2(m[1])}) rotate(${n2(-an)}) scale(${1.1 * flip * (fr && lado === 'L' ? -1 : 1)} 1.1)`}><MaoSvg tipo={lado === 'N' ? p.mN : p.mL} pele={pele} sombra={so} marca={lado === 'N' ? marca : 0} /></g></>; };
+    if ((lado === 'N' ? p.mN : p.mL) === 'nada') return null; return <>{Arma && <Arma {...a} />}<g transform={`translate(${n2(m[0])} ${n2(m[1])}) rotate(${n2(-an)}) scale(${1.1 * flip * (fr && lado === 'L' ? -1 : 1)} 1.1)`}><MaoSvg tipo={lado === 'N' ? p.mN : p.mL} pele={pele} sombra={so} marca={lado === 'N' ? marca : 0} /></g></>; };
   const Braco: React.FC<{lado: 'N' | 'L'}> = ({lado}) => { const tb = lado === 'N' ? tN : tL; return <g>
     <Mao lado={lado} /><Membro tb={tb} m={f.manga} />
     {f.armadura ? <><Anel tb={tb} a={.62} b={.96} m={f.punho ?? f.manga} f={1.16} /><Anel tb={tb} a={.42} b={.56} m={f.punho ?? f.manga} f={1.2} /></> : f.punho && <Anel tb={tb} a={.88} b={1} m={f.punho} f={1.14} />}
