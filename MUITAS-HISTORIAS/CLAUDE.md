@@ -137,5 +137,14 @@ Pedido do dono do projeto em 25/12/2026. Em todo vídeo, mande só três coisas:
 - **Vozes** (ElevenLabs, nenhuma clonada): Nando = "Micael"; Marina = "Rebeca"; mãe = "Marilita"; prefeito = "Davi"; florista = "Prister"; padeiro = "Pedro".
 - **Disco**: `render.mjs` e `quadros.mjs` apagam o pacote temporário ao sair; cada um copia o `assets/` inteiro para `/tmp`.
 
+## Decisões do EP11
+- **Um vídeo só, com laço**, em Santa Fidélia. Abre pelo fim: Nando coberto de bolo ao lado do sino caído.
+- **Regra do sino**: toca quando alguém mente, 12 vezes, uma por mentira (`TOQUES` em `src/episodes/EP11/voz.ts`). A primeira mentira é a frase de abertura; "Amo." não toca. O post pergunta quantas foram, então **nenhum outro som de sino** entra neste episódio, e o número nunca aparece na tela.
+- **Pistas**: curativo e placa "EM MANUTENÇÃO" no sino; bolo, balões e o chapéu do padeiro passando na janela. A mãe também mente: é de família.
+- **Objetos** em `src/props/Verdade.tsx` (sino, fita na boca, bolo na cara, avião, pombo, `Selo`, `Lembranca`); praça de dia com a torre em `PracaDia` (`cenas/comum.tsx`).
+- **Efeitos novos**: `aviao`, `mmmf`.
+- **Áudio-assinatura** a 1,25x, com 0,95x na cidade muda e 0,85x no suspense. Frases cantadas: "I don't know what to do" (avião), "But I finally got a girlfriend" (festa), "I got a nice mom" (depois de "MÃE?!").
+- **Vozes** (ElevenLabs, nenhuma clonada): Nando = "Micael"; Marina = "Rebeca"; mãe = "Marilita"; prefeito = "Davi"; padeiro = "Pedro"; florista = "Prister"; médico = "Manoel Lopes". O coro de "SURPRESA!" soma as seis últimas.
+
 ## Segurança
 Chaves de API nunca entram no repositório. Nada é publicado automaticamente em rede social.
