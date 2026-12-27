@@ -1,0 +1,287 @@
+{
+ "_leia": "Gerado por gera_montagem.py; montado por scripts/montar_sequencia.py",
+ "vel": 1.22,
+ "inicio": 0.1,
+ "fim": 0.1,
+ "falas": true,
+ "batida": [
+  0.5107999999999999,
+  0
+ ],
+ "sequencia": [
+  {
+   "t": "Eu fui tirar sangue… e saiu ÓLEO.",
+   "f": "n",
+   "p": 0.72,
+   "v": 1.16,
+   "si": 0.2
+  },
+  {
+   "t": "Ih… venceu a GARANTIA?",
+   "f": "m",
+   "p": 0.22,
+   "v": 1.12,
+   "si": 0.26
+  },
+  {
+   "t": "Garantia de QUÊ?!",
+   "f": "d",
+   "p": 0.2,
+   "v": 1.12
+  },
+  {
+   "t": "A SUA, ué.",
+   "f": "m",
+   "p": 0.95,
+   "v": 1.1
+  },
+  {
+   "t": "Boa noite, senhor Ivo! Vou estar DESLIGANDO o senhor… à MEIA-NOITE.",
+   "f": "g",
+   "p": 0.25,
+   "af": "highpass=f=330,lowpass=f=3500,acrusher=level_in=1:level_out=1:bits=10:mode=log:aa=1,equalizer=f=1700:t=q:w=1:g=4",
+   "bat": 0.5,
+   "si": 0.18,
+   "v": 1.22
+  },
+  {
+   "t": "Eu sou um ROBÔ?!",
+   "f": "d",
+   "p": 0.22,
+   "v": 1.12
+  },
+  {
+   "t": "Eu te CARREGO desde pequeno, filho!",
+   "f": "m",
+   "p": 0.5,
+   "v": 1.16
+  },
+  {
+   "t": "Então eu FUGI.",
+   "f": "n",
+   "p": 0.25,
+   "bat": 0.5,
+   "v": 1.2
+  },
+  {
+   "t": "Já COMEU?!",
+   "f": "m",
+   "p": 0.14,
+   "v": 1.16
+  },
+  {
+   "t": "Leva um CASACO!",
+   "f": "m",
+   "p": 0.16,
+   "v": 1.16
+  },
+  {
+   "t": "Te AMO!",
+   "f": "m",
+   "p": 0.3,
+   "v": 1.1
+  },
+  {
+   "t": "TÁ!",
+   "f": "d",
+   "p": 0.45,
+   "v": 1.0
+  },
+  {
+   "t": "Só que a minha própria boca… trabalhava pra FÁBRICA.",
+   "f": "n",
+   "p": 0.22,
+   "bat": 0.5,
+   "v": 1.26
+  },
+  {
+   "t": "Em cem metros… vire à ESQUERDA.",
+   "f": "g",
+   "p": 0.16,
+   "af": "highpass=f=330,lowpass=f=3500,acrusher=level_in=1:level_out=1:bits=10:mode=log:aa=1,equalizer=f=1700:t=q:w=1:g=4",
+   "si": 0.16,
+   "v": 1.22
+  },
+  {
+   "t": "Fica QUIETA!",
+   "f": "d",
+   "p": 0.3,
+   "v": 1.12
+  },
+  {
+   "t": "Você chegou… ao seu DESTINO.",
+   "f": "g",
+   "p": 0.95,
+   "af": "highpass=f=330,lowpass=f=3500,acrusher=level_in=1:level_out=1:bits=10:mode=log:aa=1,equalizer=f=1700:t=q:w=1:g=4",
+   "si": 0.24,
+   "v": 1.16
+  },
+  {
+   "t": "Eu sou GENTE!",
+   "f": "d",
+   "p": 0.2,
+   "bat": 0.5,
+   "v": 1.12
+  },
+  {
+   "t": "Não é o que consta na ETIQUETA, senhor.",
+   "f": "a",
+   "p": 0.3,
+   "v": 1.22
+  },
+  {
+   "t": "Por isso, eu ARRANQUEI a etiqueta.",
+   "f": "n",
+   "p": 0.75,
+   "v": 1.26
+  },
+  {
+   "t": "E a meia-noite… virou AGORA.",
+   "f": "n",
+   "p": 2.55,
+   "v": 1.18,
+   "si": 0.26
+  },
+  {
+   "t": "Era só entrar na van DELA… e apagar o meu CADASTRO.",
+   "f": "n",
+   "p": 0.7,
+   "bat": 0.5,
+   "v": 1.26
+  },
+  {
+   "t": "Dois itens neste ENDEREÇO.",
+   "f": "g",
+   "p": 0.35,
+   "af": "highpass=f=330,lowpass=f=3500,acrusher=level_in=1:level_out=1:bits=10:mode=log:aa=1,equalizer=f=1700:t=q:w=1:g=4",
+   "v": 1.18
+  },
+  {
+   "t": "DOIS?",
+   "f": "d",
+   "p": 2.35,
+   "v": 1.0
+  },
+  {
+   "t": "Já COMEU?",
+   "f": "m",
+   "p": 0.28,
+   "af": "aecho=0.8:0.5:95|215:0.34|0.2,lowpass=f=4200",
+   "g": -2,
+   "bat": 0.5,
+   "v": 1.16
+  },
+  {
+   "t": "Leva um CASACO!",
+   "f": "m",
+   "p": 0.3,
+   "af": "aecho=0.8:0.5:95|215:0.34|0.2,lowpass=f=4200",
+   "g": -2,
+   "v": 1.16
+  },
+  {
+   "t": "Tudo frase de FÁBRICA.",
+   "f": "n",
+   "p": 0.4,
+   "v": 1.18
+  },
+  {
+   "t": "Só que “te AMO”… não tava na LISTA.",
+   "f": "n",
+   "p": 0.7,
+   "v": 1.16,
+   "si": 0.34
+  },
+  {
+   "t": "E eu respondi… “TÁ”.",
+   "f": "n",
+   "p": 1.2,
+   "v": 1.1,
+   "si": 0.5
+  },
+  {
+   "t": "LOCALIZADA.",
+   "f": "g",
+   "p": 0.45,
+   "af": "highpass=f=330,lowpass=f=3500,acrusher=level_in=1:level_out=1:bits=10:mode=log:aa=1,equalizer=f=1700:t=q:w=1:g=4",
+   "v": 1.1
+  },
+  {
+   "t": "Vinte anos ESCONDIDA… e eu entreguei a minha mãe num CLIQUE.",
+   "f": "n",
+   "p": 0.55,
+   "v": 1.22,
+   "si": 0.2
+  },
+  {
+   "t": "PROMOÇÃO, senhor! Devolvendo ELA… o senhor renova de GRAÇA!",
+   "f": "a",
+   "p": 0.4,
+   "bat": 0.5,
+   "si": 0.16,
+   "v": 1.22
+  },
+  {
+   "t": "Assina, filho. Eu já tô VENCIDA.",
+   "f": "m",
+   "p": 2.45,
+   "v": 1.04,
+   "si": 0.34
+  },
+  {
+   "t": "O senhor não ASSINOU.",
+   "f": "a",
+   "p": 0.45,
+   "v": 1.16
+  },
+  {
+   "t": "Assinei, SIM.",
+   "f": "d",
+   "p": 1.55,
+   "v": 1.04,
+   "si": 0.26
+  },
+  {
+   "t": "Recalculando… Se é SUA, não é NOSSA.",
+   "f": "a",
+   "p": 2.1,
+   "si": 0.34,
+   "v": 1.18
+  },
+  {
+   "t": "VIVO… é com outro SETOR.",
+   "f": "a",
+   "p": 0.28,
+   "si": 0.34,
+   "v": 1.18
+  },
+  {
+   "t": "Vou estar TRANSFERINDO. Não DESLIGUE.",
+   "f": "a",
+   "p": 1.35,
+   "si": 0.16,
+   "v": 1.22
+  },
+  {
+   "t": "Eu não tenho mais GARANTIA. Eu tenho MÃE.",
+   "f": "n",
+   "p": 0.6,
+   "v": 1.16,
+   "si": 0.34
+  },
+  {
+   "t": "Mãe… te AMO.",
+   "f": "d",
+   "p": 0.7,
+   "v": 1.02,
+   "si": 0.42
+  },
+  {
+   "t": "TÁ. Já COMEU?",
+   "f": "m",
+   "p": 3.4,
+   "v": 1.06,
+   "si": 0.4
+  }
+ ]
+}

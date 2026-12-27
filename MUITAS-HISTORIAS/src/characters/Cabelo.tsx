@@ -17,6 +17,8 @@ export const CabeloTras: React.FC<{ d: Def; b: number }> = ({ d, b }) => {
       return <g transform={`rotate(${b * 1.8} 120 -110)`}><path d="M118 -128 C190 -200 268 -150 262 -60 C258 0 236 50 244 104 C196 84 172 30 176 -30 C176 -70 150 -90 118 -92 Z" fill={c} {...S} /></g>;
     case 'coque':
       return <g transform={`rotate(${b * 0.6} 0 -150)`}><circle cx={0} cy={-206} r={70} fill={c} {...S} /><Brilho d="M-34 -232 C-20 -250 6 -254 24 -246" o={0.2} /></g>;
+    case 'coqueTia':
+      return <g transform={`rotate(${b * 0.6} 0 -150)`}><path d="M-186 30 C-206 -40 -190 -120 -120 -160 L120 -160 C190 -120 206 -40 186 30 C184 66 170 84 150 92 L-150 92 C-170 84 -184 66 -186 30 Z" fill={c} {...S} /><circle cx={0} cy={-226} r={66} fill={c} {...S} /><path d="M-38 -250 q34 -34 74 -6 M-46 -216 q40 30 88 6" fill="none" stroke={COR.linha} strokeOpacity={0.35} strokeWidth={6} strokeLinecap="round" /><path d="M-60 -178 Q0 -160 60 -178" fill="none" stroke="#7A3FF2" strokeWidth={19} strokeLinecap="round" /></g>;
     case 'chanel':
       return <path d="M-188 -30 C-214 60 -206 118 -178 142 L178 142 C206 118 214 60 188 -30 Z" fill={c} {...S} />;
     default:
@@ -64,6 +66,8 @@ export const CabeloFrente: React.FC<{ d: Def; b: number }> = ({ d, b }) => {
       return <g transform={r}><path d="M-180 26 C-204 -100 -120 -198 0 -198 C120 -198 204 -100 180 26 C176 -8 168 -32 156 -50 L120 -44 L112 -56 L60 -44 L48 -58 L-4 -44 L-16 -58 L-70 -44 L-82 -56 L-150 -46 C-166 -28 -176 -4 -180 26 Z" fill={c} {...S} /><path d="M-110 -118 C-70 -152 20 -160 90 -134" stroke="#8FA8FF" strokeOpacity={0.45} strokeWidth={13} fill="none" strokeLinecap="round" /></g>;
     case 'chanel':
       return <g transform={r}><path d="M-190 60 C-220 -110 -120 -198 0 -198 C120 -198 220 -110 190 60 C182 0 166 -48 140 -76 C60 -56 -60 -56 -140 -76 C-166 -48 -182 0 -190 60 Z" fill={c} {...S} /><Brilho d="M-104 -138 C-60 -166 0 -172 40 -166" o={0.5} /></g>;
+    case 'coqueTia':
+      return <g transform={r}><path d="M-182 44 C-212 -100 -124 -190 0 -190 C124 -190 212 -100 182 44 C178 0 170 -34 150 -58 C104 -72 34 -92 -26 -142 C-62 -100 -110 -74 -150 -58 C-170 -34 -178 0 -182 44 Z" fill={c} {...S} /><path d="M-26 -142 C-10 -164 14 -178 40 -184" fill="none" stroke={COR.linha} strokeOpacity={0.35} strokeWidth={6} strokeLinecap="round" /><path d="M20 -128 C70 -96 118 -80 156 -70 M-60 -128 C-90 -100 -124 -84 -156 -70" fill="none" stroke="#fff" strokeOpacity={0.4} strokeWidth={10} strokeLinecap="round" /></g>;
     case 'vilao':
       return (
         <g transform={r}>

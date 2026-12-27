@@ -38,7 +38,7 @@ const Olho: React.FC<{ x: number; y: number; lado: number; e: Expr; ab: number; 
   const sx = k > 1 ? 1 + (k - 1) * 0.55 : 1;
   const w = rx * sx * ex, h = ry * sy;
   const r = 30 * e.pup;
-  const px = x + clamp(olhar[0], -1, 1) * (w - r * 0.86), py = y + clamp(olhar[1], -1, 1) * (h - r * 0.86) * (k < 1 ? 0.6 : 1);
+  const px = x + clamp(olhar[0] - lado * e.vesgo, -1, 1) * (w - r * 0.86), py = y + clamp(olhar[1], -1, 1) * (h - r * 0.86) * (k < 1 ? 0.6 : 1);
   const cai = -h - 6 + e.palp * h * 2;
   return (
     <g>

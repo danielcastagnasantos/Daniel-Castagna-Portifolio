@@ -1,5 +1,5 @@
 /** Elenco. Cada definição é só dados: para criar alguém novo, copie uma linha e troque cabelo, cores e medidas. */
-export type EstiloCabelo = 'leo' | 'curto' | 'coque' | 'longo' | 'black' | 'rabo' | 'cacheado' | 'bone' | 'careca' | 'franja' | 'topete' | 'vilao' | 'chanel' | 'leoCrianca';
+export type EstiloCabelo = 'leo' | 'curto' | 'coque' | 'longo' | 'black' | 'rabo' | 'cacheado' | 'bone' | 'careca' | 'franja' | 'topete' | 'vilao' | 'chanel' | 'leoCrianca' | 'coqueTia';
 export type Roupa = 'moletom' | 'camiseta' | 'camisa' | 'vestido' | 'blazer' | 'vilao' | 'cardigan';
 export interface Def {
   id: string;
@@ -127,3 +127,10 @@ export const BETO = d({ id: 'beto', seed: 112, estilo: 'topete', pele: '#D39A6C'
 export const DIRETOR = d({ id: 'diretor', seed: 113, estilo: 'bone', pele: '#EDB98D', cabelo: '#2A2044', iris: '#5A3A20', roupa: 'moletom', cor: '#4B4F63', cor2: '#2A2044', calca: '#8A6748', sapato: '#F0483E', pernas: 172, tronco: 262, larg: 312, barba: '#C9CBD9', oculos: '#2A2044' });
 export const CONTRARREGRA = d({ id: 'contrarregra', seed: 114, estilo: 'black', pele: '#9C6440', cabelo: '#241618', iris: '#6B4A2A', roupa: 'camiseta', cor: '#2A2044', cor2: '#FFD93B', calca: '#6B7285', sapato: '#FFFFFF', pernas: 206, tronco: 246, larg: 240, mangaCurta: true, brinco: true });
 export const CAMERAMAN = d({ id: 'cameraman', seed: 115, estilo: 'cacheado', pele: '#F3CBA5', cabelo: '#8C4A24', iris: '#4C8DDB', roupa: 'camiseta', cor: '#2A2044', cor2: '#6FE9FF', calca: '#3D6CB5', sapato: '#F0483E', pernas: 200, tronco: 250, larg: 262, mangaCurta: true });
+/** EP13 — o Ivo, a mãe, a atendente da Fábrica de Família e a enfermeira */
+export const IVO = d({ id: 'ivo', seed: 116, estilo: 'curto', pele: '#F2BE92', cabelo: '#D2562A', iris: '#2F8F8A', roupa: 'camiseta', cor: '#FFC933', cor2: '#fff', calca: '#3D5A9E', sapato: '#FFFFFF', pernas: 204, tronco: 246, larg: 244, mangaCurta: true });
+/** Com o casaco que ela mandou levar. */
+export const IVO_CASACO = d({ ...IVO, id: 'ivo2', roupa: 'cardigan', cor: '#3E8E5A', cor2: '#FFC933', mangaCurta: false });
+export const MAE_IVO = d({ id: 'maeivo', seed: 117, estilo: 'coqueTia', pele: '#EDB48A', cabelo: '#A99BB4', iris: '#7A4A2A', roupa: 'cardigan', cor: '#E4607F', cor2: '#FFF3D9', calca: '#5E4B8B', sapato: '#FFB3CB', pernas: 176, tronco: 236, larg: 258, saia: true, oculos: '#7A3FF2' });
+export const ATENDENTE = d({ id: 'atendente', seed: 118, estilo: 'rabo', pele: '#B0714A', cabelo: '#2B2350', iris: '#0F8FA0', roupa: 'blazer', cor: '#17A2B0', cor2: '#FFFFFF', calca: '#0E6E7C', sapato: '#2A2044', pernas: 222, tronco: 244, larg: 222, saia: true, brinco: true });
+export const ENFERMEIRA = d({ id: 'enfermeira', seed: 119, estilo: 'cacheado', pele: '#8D5A3A', cabelo: '#3A1F1A', iris: '#4B2E1A', roupa: 'camisa', cor: '#8FE0D2', cor2: '#fff', calca: '#6CC7B8', sapato: '#FFFFFF', pernas: 190, tronco: 240, larg: 246 });

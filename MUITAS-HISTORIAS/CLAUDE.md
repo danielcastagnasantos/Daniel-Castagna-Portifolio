@@ -183,5 +183,18 @@ Pedido do dono do projeto em 27/12/2026: "nos proximos melhore gancho, roteiro e
 - **Áudio-assinatura** a 1,25x, com 0,85x a 0,95x no bilhete, no banheiro e no vídeo. Frase cantada: "I don't know what to do" (corrida até o banheiro). Silêncio depois de "SOZINHA" e quando o céu cai.
 - **Vozes** (ElevenLabs, nenhuma clonada): Duda = "Celina"; Beto = "João"; diretor = "Elvis"; Orelha = "Sergio Funny".
 
+## Decisões do EP13
+- **Primeiro com a regra "gancho, roteiro e história"**: o plano começa pelos cinco ganchos, por quer / impede / perde e pela corrente de "por isso" e "só que". Use-o como modelo.
+- **Independente**: Ivo (narrador, 30 anos), a mãe, a atendente da Fábrica de Família e a enfermeira. A mãe é idosa de propósito: ela não envelhece nas fotos.
+- **Virada**: o endereço tem dois itens. A mãe também veio de fábrica, venceu há 20 anos e estava escondida; quem a entrega é o Ivo, tentando se salvar.
+- **Regra do mundo**: "Já comeu?" e "Leva um casaco!" são frases de fábrica; "te amo" não consta na lista, então é dela. A etiqueta vale o que estiver escrito nela: MINHA MÃE, V + IVO.
+- **Três pistas da mãe, nunca destacadas** antes de "DOIS?": fio da tomada para trás da cadeira, igual nas três fotos, ponta de etiqueta debaixo do lenço. O post pergunta das três: não acrescente outra. A etiqueta na gola da atendente é brinde.
+- **O fim não é laço**: a história pedia o "te amo" dito em voz alta. A última piada (5W30) vem depois da escolha.
+- **Objetos** em `src/props/Garantia.tsx`; cenários em `src/environments/Garantia.tsx`. `MaeCafe` e `TeAmo` aceitam `cam`, para reaparecerem como lembrança.
+- **Efeitos novos**: `seringa`, `caneta`, `van_porta`, `chave_geral`, `gota`.
+- **Áudio-assinatura** a 1,25x, com 0,85x abafado na ficha da mãe e na caneta. `scripts/assinatura.py` ganhou a opção `telefone`: quando a atendente trava, a música de espera é a própria assinatura, que abre em "Eu tenho MÃE". Frases cantadas: "I don't know what to do" (três apagões), "I got a nice mom" (a etiqueta vira MINHA MÃE, a 1x) e "Things just really aren't that bad / I got a nice mom" (fim). Silêncio em "DOIS?", depois do segundo "TÁ" e antes de MINHA MÃE.
+- **Nada de efeito em cima da primeira frase**: a seringa cobria "tirar sangue" e a transcrição da mixagem pegou. Confira o gancho na mixagem, não só na voz seca.
+- **Vozes** (ElevenLabs, nenhuma clonada): Ivo e narrador = "Micael"; mãe = "Edna"; fábrica e atendente = "Betina".
+
 ## Segurança
 Chaves de API nunca entram no repositório. Nada é publicado automaticamente em rede social.

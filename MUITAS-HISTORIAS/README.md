@@ -82,5 +82,7 @@ O EP11 volta a Santa Fidélia de dia: objetos em `src/props/Verdade.tsx`, e `npm
 
 O EP12 tem cenários em `src/environments/CasaDuda.tsx`, objetos em `src/props/Bilhetes.tsx`, e `npm run audio:ep12`, `render:ep12`, `capa:ep12`.
 
+O EP13 tem cenários em `src/environments/Garantia.tsx`, objetos em `src/props/Garantia.tsx`, e `npm run audio:ep13`, `render:ep13`, `capa:ep13`.
+
 ## Criar o próximo episódio
 Veja `episodes/_MODELO/COMO-CRIAR.md`. As próximas histórias estão em `episodes/PROXIMOS.md`.

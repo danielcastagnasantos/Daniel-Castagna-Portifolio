@@ -1,0 +1,62 @@
+import type { Plano } from '../../transitions/LinhaDoTempo';
+import * as B1 from './cenas/bloco1';
+import * as B2 from './cenas/bloco2';
+import * as B3 from './cenas/bloco3';
+import * as B4 from './cenas/bloco4';
+import { b } from './voz';
+/** Duração total. */
+export const DURACAO = b(190.25);
+/** Todo corte cai numa batida (ou perto dela) da música-assinatura a 1,25x. */
+export const PLANOS: Plano[] = [
+  { id: 'abertura', a: b(0), C: B1.Abertura },
+  { id: 'mae-cafe', a: b(6.6), C: B1.MaeCafe },
+  { id: 'de-que', a: b(9.6), C: B1.DeQue },
+  { id: 'a-sua', a: b(12.2), C: B1.ASua },
+  { id: 'nariz', a: b(15.5), C: B1.Nariz },
+  { id: 'meia-noite', a: b(20), C: B1.MeiaNoite },
+  { id: 'robo', a: b(24.3), C: B1.Robo },
+  { id: 'fotos', a: b(26.9), C: B1.Fotos },
+  { id: 'foge', a: b(32.3), C: B1.Foge },
+  { id: 'grita', a: b(34.4), C: B1.Grita },
+  { id: 'te-amo', a: b(38.4), C: B1.TeAmo },
+  { id: 'ta', a: b(40.7), C: B1.Ta },
+  { id: 'boca', a: b(42.3), C: B2.Boca },
+  { id: 'gps', a: b(47.3), C: B2.Gps },
+  { id: 'quieta', a: b(52), C: B2.Quieta },
+  { id: 'destino', a: b(54.4), C: B2.Destino },
+  { id: 'van-chega', a: b(58.9), C: B2.VanChega },
+  { id: 'gente', a: b(60.9), C: B2.Gente },
+  { id: 'na-etiqueta', a: b(63.3), C: B2.NaEtiqueta },
+  { id: 'arranca', a: b(67.4), C: B2.Arranca },
+  { id: 'relogio', a: b(71.8), C: B2.Relogio },
+  { id: 'dedo-botao', a: b(75.42), C: B2.DedoBotao },
+  { id: 'controle', a: b(76.3), C: B2.Controle },
+  { id: 'escuro', a: b(80.9), C: B3.Escuro },
+  { id: 'terminal', a: b(83.1), C: B3.Terminal },
+  { id: 'dois-itens', a: b(86.4), C: B3.DoisItens },
+  { id: 'dois', a: b(90.2), C: B3.Dois },
+  { id: 'ficha-mae', a: b(91.9), C: B3.FichaMae },
+  { id: 'frases', a: b(96.4), C: B3.Frases },
+  { id: 'tudo-frase', a: b(100.8), C: B3.TudoFrase },
+  { id: 'nao-consta', a: b(104.4), C: B3.NaoConsta },
+  { id: 'pelas-costas', a: b(110.1), C: B3.PelasCostas },
+  { id: 'lagrima', a: b(113.6), C: B3.Lagrima },
+  { id: 'localizada', a: b(115.8), C: B3.Localizada },
+  { id: 'rolando', a: b(118.4), C: B3.Rolando },
+  { id: 'despeja', a: b(121.5), C: B3.Despeja },
+  { id: 'promocao', a: b(125.4), C: B4.Promocao },
+  { id: 'devolvendo', a: b(127.6), C: B4.Devolvendo },
+  { id: 'de-graca', a: b(129.4), C: B4.DeGraca },
+  { id: 'assina', a: b(133.2), C: B4.Assina },
+  { id: 'escreve', a: b(137.8), C: B4.Escreve },
+  { id: 'nao-assinou', a: b(142.3), C: B4.NaoAssinou },
+  { id: 'assinei', a: b(145.6), C: B4.Assinei },
+  { id: 'recalculando', a: b(151), C: B4.Recalculando },
+  { id: 'controle-nele', a: b(156.6), C: B4.ControleNele },
+  { id: 'vivo', a: b(160.4), C: B4.VivoSetor },
+  { id: 'transferindo', a: b(165.1), C: B4.Transferindo },
+  { id: 'garantia-mae', a: b(171.6), C: B4.GarantiaMae },
+  { id: 'te-amo-2', a: b(176.6), C: B4.TeAmo2 },
+  { id: 'ta-2', a: b(180.9), C: B4.Ta2 },
+  { id: 'fim', a: b(184.3), C: B4.Fim },
+];

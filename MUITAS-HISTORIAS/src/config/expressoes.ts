@@ -15,8 +15,9 @@ export interface Expr {
   bx: number; // deslocamento lateral da boca
   corar: number;
   suor: number;
+  vesgo: number; // 0..1: as pupilas correm para o nariz
 }
-const N: Expr = { olho: 1, pup: 1, palp: 0, palpB: 0, sob: 0, sobRot: 0, sobAss: 0, bw: 60, bt: 12, bb: 12, onda: 0, dentes: 0, bx: 0, corar: 0.55, suor: 0 };
+const N: Expr = { olho: 1, pup: 1, palp: 0, palpB: 0, sob: 0, sobRot: 0, sobAss: 0, bw: 60, bt: 12, bb: 12, onda: 0, dentes: 0, bx: 0, corar: 0.55, suor: 0, vesgo: 0 };
 const x = (o: Partial<Expr>): Expr => ({ ...N, ...o });
 export const EXPR = {
   neutro: x({}),
@@ -38,6 +39,14 @@ export const EXPR = {
   dormindo: x({ olho: 0, bw: 34, bt: 6, bb: 6 }),
   foco: x({ olho: 0.96, palp: 0.12, pup: 0.95, sob: -6, sobRot: -12, bw: 54, bt: -5, bb: -5 }),
   esforco: x({ olho: 0.8, palp: 0.2, palpB: 0.25, pup: 0.72, sob: -10, sobRot: -18, bw: 92, bt: -14, bb: 22, dentes: 1, suor: 1, corar: 1.2 }),
+  /** Olhos em pânico, boca de atendente: a voz não é dele (EP13). */
+  telefone: x({ olho: 1.26, pup: 0.54, sob: 32, sobRot: 24, bw: 112, bt: 2, bb: 50, dentes: 1, suor: 1, corar: 0.9 }),
+  vesgo: x({ olho: 1.2, pup: 0.7, sob: 20, sobAss: 14, bw: 40, bt: -10, bb: -8, onda: 0.5, vesgo: 0.8, suor: 0.6 }),
+  /** Mãe que já viu de tudo. */
+  calma: x({ palp: 0.24, palpB: 0.06, sob: 6, bw: 58, bt: 16, bb: 18, corar: 0.9 }),
+  /** Sorriso de crachá: não muda nunca. */
+  vendedora: x({ olho: 1.06, pup: 0.92, sob: 14, bw: 116, bt: 4, bb: 46, dentes: 1, corar: 0.9 }),
+  comovida: x({ olho: 1.06, pup: 1.18, palpB: 0.05, sob: 14, sobRot: 16, bw: 64, bt: 10, bb: 12, onda: 0.25, corar: 1.1 }),
 } satisfies Record<string, Expr>;
 export type NomeExpr = keyof typeof EXPR;
 export type LinhaExpr = [number, NomeExpr][];
