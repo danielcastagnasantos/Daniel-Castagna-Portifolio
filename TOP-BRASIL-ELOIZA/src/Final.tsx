@@ -38,7 +38,7 @@ export const Final: React.FC<{ f: number }> = ({ f }) => {
       <Linha a={a} t={22} top={586} tam={76} w={690}>TODA CONQUISTA</Linha>
       <Linha a={a} t={27} top={670} tam={76} w={690}>MERECE&nbsp;<span style={{ color: COR.claro }}>PROTEÇÃO.</span></Linha>
       <div style={{ position: "absolute", left: 540 - 60, top: 794, width: 120, height: 5, background: COR.claro, transform: `scaleX(${entre(a, 44, 76, pousa)})` }} />
-      <Linha a={a} t={58} top={836} tam={156} w={760} esp="0.01em">{CONTATO.nome}</Linha>
+      <Linha a={a} t={58} top={992 - CONTATO.tam} tam={CONTATO.tam} w={760} esp="0.01em">{CONTATO.nome}</Linha>
       <Linha a={a} t={68} top={1008} tam={51} w={500} cor="rgba(255,255,255,.88)" esp="-0.02em">{CONTATO.cargo}</Linha>
       <Linha a={a} t={80} top={1112} tam={92} w={700}><svg width={82} height={82} viewBox="0 0 24 24" style={{ marginRight: 24 }}><path d={WHATSAPP} fill={COR.whatsapp} /></svg>{CONTATO.whatsapp}</Linha>
       <Linha a={a} t={90} top={1232} tam={62} w={580}><svg width={58} height={58} viewBox="0 0 24 24" style={{ marginRight: 20 }}><defs><radialGradient id="ig" cx="30%" cy="107%" r="150%"><stop offset="0" stopColor="#fdf497" /><stop offset=".05" stopColor="#fdf497" /><stop offset=".45" stopColor="#fd5949" /><stop offset=".6" stopColor="#d6249f" /><stop offset=".9" stopColor="#285AEB" /></radialGradient></defs><path d={INSTAGRAM} fill="url(#ig)" /></svg>{CONTATO.instagram}</Linha>
