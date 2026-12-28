@@ -3,7 +3,7 @@ import React from 'react';
 import {AbsoluteFill, Img, staticFile} from 'remotion';
 import {Cam, camera, projeta, ALT, LARG} from './cenarios/camera';
 import {Boneco, DefsRig, Esq, Luz, Vista, esqueleto} from './rig/Boneco';
-import {Pose, V, add, lerp, n2, passo, rot} from './rig/base';
+import {Pose, V, add, clamp, lerp, n2, passo, rot} from './rig/base';
 import {ELENCO, EscudoIvo, Id} from './personagens/elenco';
 import {DefsFx, Fogo, Poeira} from './fx/efeitos';
 export const LUZ = {
@@ -34,7 +34,7 @@ export type Mov = {zoom?: [number, number]; pan?: [V, V]; foco?: V; treme?: numb
 export const Fundo: React.FC<{nome: string; ext?: string; x?: number; y?: number; w?: number; h?: number; estilo?: React.CSSProperties}> = ({nome, ext = 'jpg', x = 0, y = 0, w = LARG, h = ALT, estilo}) => <foreignObject x={x} y={y} width={w} height={h}><Img src={staticFile(`cenarios/${nome}.${ext}`)} style={{width: w, height: h, display: 'block', ...estilo}} /></foreignObject>;
 /** Um plano. u = 0..1 dentro do plano. Treme é a amplitude em px. */
 export const Palco: React.FC<{fundo: string; t: number; u: number; mov?: Mov; tochas?: boolean; escuro?: number; tom?: string; tomOp?: number; poeira?: boolean; limpo?: boolean; corPoeira?: string; children?: React.ReactNode; frente?: React.ReactNode; sobreFundo?: React.ReactNode}> = ({fundo, t, u, mov = {}, tochas = true, escuro = 0, tom, tomOp = .2, poeira = true, limpo, corPoeira, children, frente, sobreFundo}) => {
-  const c = camera(fundo); const e = passo(u, 0, 1, 'lin'); const z = lerp(mov.zoom?.[0] ?? 1, mov.zoom?.[1] ?? 1.04, e); const p0 = mov.pan?.[0] ?? [0, 0], p1 = mov.pan?.[1] ?? [0, 0]; const tr = mov.treme ?? 0; const px = lerp(p0[0], p1[0], e) + Math.sin(t * 91) * tr + Math.sin(t * .9) * 3, py = lerp(p0[1], p1[1], e) + Math.cos(t * 77) * tr + Math.cos(t * .7) * 3; const f = mov.foco ?? [540, 900];
+  const c = camera(fundo); const e = passo(u, 0, 1, 'lin'); const z0 = lerp(mov.zoom?.[0] ?? 1, mov.zoom?.[1] ?? 1.04, e), z = z0 + .012 * clamp(1 - (z0 - 1) / .04) /* perto de 1 abre uma folga: o balanço de 3 px não mostra a borda */; const p0 = mov.pan?.[0] ?? [0, 0], p1 = mov.pan?.[1] ?? [0, 0]; const tr = mov.treme ?? 0; const px = lerp(p0[0], p1[0], e) + Math.sin(t * 91) * tr + Math.sin(t * .9) * 3, py = lerp(p0[1], p1[1], e) + Math.cos(t * 77) * tr + Math.cos(t * .7) * 3; const f = mov.foco ?? [540, 900];
   const m = `translate(${n2(f[0] + px)} ${n2(f[1] + py)}) scale(${z.toFixed(5)}) rotate(${mov.giro ?? 0}) translate(${-f[0]} ${-f[1]})`;
   const luzes: React.ReactNode[] = []; if (tochas && !c.cena) for (let k = 3; k >= 0; k--) for (const s of [-1, 1]) { const w = [s * 2.23, 2.12, 1.6 + 3.4 * (k - 1)]; const q = projeta(c, w); if (q.z > .5 && q.x > -300 && q.x < 1380) luzes.push(<Fogo key={k + '' + s} x={q.x} y={q.y} k={q.m * .34} t={t} s={k * 2 + s} brilho={.8} />); }
   if (tochas && c.cena === 'tunel') { const v: {q: ReturnType<typeof projeta>; k: number}[] = []; for (let k = 0; k < 7; k++) for (const s of [-1, 1]) { if (c.cam[0] > 1.5 && s > 0) continue; const q = projeta(c, [s * 1.24, 1.57, 3.6 - 2 * k]); if (q.z > .45 && q.x > -260 && q.x < 1340) v.push({q, k: k * 2 + s}); }
