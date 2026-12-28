@@ -1,0 +1,5 @@
+// Tocha de mão. (x, y) = onde a mão segura; ang = inclinação do cabo (0 em pé); k = comprimento em px.
+import React from 'react';
+import {TINTA, n2, rot} from '../rig/base';
+import {Fogo} from '../fx/efeitos';
+export const Tocha: React.FC<{x: number; y: number; k: number; ang?: number; t: number; s?: number; brilho?: number; vento?: number; fogo?: number}> = ({x, y, k, ang = 0, t, s = 0, brilho = .9, vento = 0, fogo = 1}) => { const p = rot([0, -.92 * k], ang); return <g transform={`translate(${n2(x)} ${n2(y)})`}><g transform={`rotate(${n2(ang)}) scale(${n2(k) / 100})`} stroke={TINTA} strokeWidth={5} strokeLinejoin="round"><path d="M-7 52L-9 -58L9 -58L7 52Z" fill="#6f4527" /><path d="M-6 50L-8 -56L-2 -56L-1 50Z" fill="#3f2415" stroke="none" opacity={.7} /><path d="M-15 -56Q0 -48 15 -56L20 -94Q0 -102 -20 -94Z" fill="#3b2d2b" /><path d="M-17 -74Q0 -66 17 -74" stroke="#c08a36" strokeWidth={6} fill="none" /></g>{fogo > 0 && <Fogo x={p[0]} y={p[1]} k={k * .98 * fogo} t={t} s={s} brilho={brilho} vento={vento} />}</g>; };

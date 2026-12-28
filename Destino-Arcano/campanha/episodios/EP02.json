@@ -1,7 +1,7 @@
 {
   "versao": 1,
   "episodio": "EP02",
-  "titulo": "Quem é Lia",
+  "titulo": "Uma pedrinha",
   "decisao": {
     "episodio": "EP01",
     "letra": "B",
@@ -67,51 +67,71 @@
   "eventos": [
     {
       "id": "ep02-01",
-      "tipo": "passagem",
-      "quem": "nilo",
-      "nota": "Fugiu com o Ivo e soltou a mão da Lia. A porta fechou com ela do outro lado."
+      "tipo": "captura",
+      "quem": "lia",
+      "nota": "Nilo fugiu com o Ivo e a Lia ficou. O rei marcou a fogueira para dali a um minuto."
     },
     {
       "id": "ep02-02",
-      "tipo": "relacao",
-      "quem": "ivo",
-      "valor": "com raiva do Nilo",
-      "nota": "Jogou o Nilo na parede e leu o preço da ordem inteira: a alma dele. Aceitou pagar pela Lia."
+      "tipo": "item",
+      "quem": "nilo",
+      "valor": "pedrinha (arma comum, dano 1)",
+      "nota": "A única arma que sobrou no túnel. Volta para a mão dele depois do golpe."
     },
     {
       "id": "ep02-03",
-      "tipo": "exercito",
-      "disponiveis": 3471,
-      "sobComando": 1,
-      "nota": "Nilo pediu um soldado em vez de três mil. O preço apareceu como ??? e ele apertou mesmo assim."
+      "tipo": "combate",
+      "quem": "ivo",
+      "valor": 199,
+      "nota": "Ivo bateu num guarda de 200 de vida com o escudo até sobrar 1."
     },
     {
       "id": "ep02-04",
-      "tipo": "custo",
-      "quem": "ivo",
-      "valor": "a lembrança da Lia",
-      "nota": "O Ivo ficou vivo e perguntou quem é Lia."
+      "tipo": "xp",
+      "quem": "nilo",
+      "valor": 25,
+      "nota": "Último golpe com a pedrinha: inimigo comum derrotado pelo Nilo."
     },
     {
       "id": "ep02-05",
-      "tipo": "relacao",
-      "quem": "lia",
-      "valor": "guarda do rei",
-      "nota": "Derreteu a porta do túnel e entrou viva, com a armadura do rei."
+      "tipo": "mana",
+      "quem": "nilo",
+      "valor": -5,
+      "nota": "Vinculou a alma do guarda. É o primeiro soldado próprio e não sai da cripta."
     },
     {
       "id": "ep02-06",
-      "tipo": "bloqueio",
-      "quem": "ivo",
-      "valor": 0,
-      "nota": "Levantou o escudo contra a Lia sem reconhecer quem era."
+      "tipo": "disfarce",
+      "quem": "guarda sem cabeça",
+      "nota": "Levou Nilo e Ivo como presos. A cabeça caiu na frente do capitão e virou arma."
     },
     {
       "id": "ep02-07",
-      "tipo": "proposta",
+      "tipo": "revelacao",
       "quem": "lia",
-      "valor": "a marca em troca da volta pra casa",
-      "nota": "A promessa é do rei. Ninguém confirmou. A marca só sai com a mão."
+      "valor": "maga de fogo",
+      "nota": "Tinha pedido \"tudo, menos fogo\" de propósito. Pegou a fogueira inteira."
+    },
+    {
+      "id": "ep02-08",
+      "tipo": "combate",
+      "quem": "rei",
+      "valor": 9999,
+      "nota": "A fogueira voltou no rei: de 10.000 para 1 de vida."
+    },
+    {
+      "id": "ep02-09",
+      "tipo": "revelacao",
+      "quem": "rei",
+      "valor": "já foi jogador",
+      "nota": "Mostrou um dado igual ao da caixa e fez a proposta."
+    },
+    {
+      "id": "ep02-10",
+      "tipo": "proposta",
+      "quem": "rei",
+      "valor": "poupar em troca de dois voltarem pra casa",
+      "nota": "Ele não disse quem fica nem por quê. Pode estar mentindo."
     }
   ],
   "estadoFinal": {
@@ -125,29 +145,31 @@
         100
       ],
       "mana": [
-        30,
+        25,
         30
       ],
-      "xp": 0,
+      "xp": 25,
       "ferimentos": [
         "golpe de espada"
       ]
     },
     "inventario": [
-      "roupa de cerimônia"
+      "roupa de cerimônia",
+      "pedrinha (arma comum, dano 1)"
     ],
     "magia": [
-      "Vincular alma (inimigo derrotado por Nilo)",
-      "Chamar um soldado da cripta (custa uma lembrança de quem está ao lado)"
+      "Vincular alma (o último golpe tem que ser do Nilo)"
     ],
     "exercito": {
-      "disponiveis": 3471,
-      "sobComando": 1
+      "disponiveis": 3472,
+      "sobComando": 0
     },
     "relacoes": {
-      "ivo": "melhor amigo, sabe o preço do exército e esqueceu a Lia",
-      "lia": "irmã, veste a armadura do rei e pede a marca",
-      "rei": "hostil, promete levar os três pra casa em troca da marca"
+      "ivo": "melhor amigo, deixou o guarda com 1 de vida para o Nilo dar o último golpe",
+      "lia": "irmã, maga de fogo, enganou o rei e virou a fogueira contra ele",
+      "rei": "caído com 1 de vida, já foi um jogador como o Nilo",
+      "capitao": "levou uma cabeça de elmo na cara e procura os três",
+      "guarda sem cabeça": "primeiro soldado do Nilo, obedece e não fala"
     },
     "vivos": [
       "nilo",
@@ -156,27 +178,24 @@
       "rei"
     ],
     "mortos": [],
-    "localizacao": "Túnel atrás da passagem, com a porta derretida",
+    "localizacao": "Pátio do castelo à noite, sacada em ruínas",
     "dividas": [
-      "Nilo deve a vida a Ivo",
-      "Nilo deve ao Ivo a lembrança da Lia"
+      "Nilo deve a vida a Ivo"
     ],
     "pistas": [
       "O dado chegou em uma caixa sem remetente",
       "Mural atrás do trono mostra o antigo monarca",
       "O exército já estava disponível para Nilo",
       "A primeira ordem custa a alma do Ivo",
-      "Um soldado por vez custa uma lembrança de quem está ao lado",
-      "Há mortos emparedados no túnel",
-      "A marca só sai com a mão"
+      "O rei tem um dado igual ao que trouxe os três",
+      "O rei já foi um jogador",
+      "Quem mata o rei fica no lugar dele"
     ],
     "consequencias": [
-      "Doze guardas reais seguem na câmara",
+      "Doze guardas reais seguem no castelo",
       "Ivo se opôs à ordem do rei",
-      "A Lia ficou para trás e entrou na guarda do rei",
-      "O Ivo não reconhece a Lia",
-      "Um morto da cripta obedece ao Nilo",
-      "A guarda pode entrar no túnel pela porta derretida"
+      "O capitão viu o guarda sem cabeça obedecer ao Nilo",
+      "O pátio pegou fogo e a sacada caiu"
     ]
   },
   "rolagens": [],
@@ -188,14 +207,14 @@
       "fuso": "America/Sao_Paulo"
     },
     "opcoes": {
-      "A": "Entregar a marca",
-      "B": "Chamar mais um",
-      "C": "Lutar com a Lia"
+      "A": "Tacar a pedrinha",
+      "B": "Poupar o rei",
+      "C": "Jogar o dado dele"
     },
     "custos": {
-      "A": "Perco a mão",
-      "B": "O Ivo me esquece",
-      "C": "Perco a Lia"
+      "A": "Viro o rei, preso aqui",
+      "B": "Alguém fica pra trás",
+      "C": "Pode dar qualquer coisa"
     },
     "resultado": null
   }

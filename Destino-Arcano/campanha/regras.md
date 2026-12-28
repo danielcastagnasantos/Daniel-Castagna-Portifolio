@@ -8,15 +8,15 @@ Cada regra só entra em cena quando afeta uma decisão. O voto define a ação. 
 | Evolução | Cada nível dá +10 de vida máxima, +5 de mana máxima e uma melhoria escolhida no enredo. |
 | Subclasse | Escolha no nível 5, por votação. |
 | Magia | Custa mana. Vincular uma alma comum custa 5. Descanso completo recupera tudo. |
-| Alma vinculada | Precisa ser inimigo derrotado por Nilo. Luta, mas não devolve a pessoa à vida. |
-| Exército da cripta | Eram 3.472 guerreiros. A ordem inteira cobra a alma de quem está ao lado do Nilo. Um soldado por vez cobra uma lembrança dessa pessoa, e o painel só mostra ???. Sempre some quem ela mais ama entre os que ainda lembra. No nível 1 Nilo não controla a tropa toda. |
-| Marca | Fica na palma direita do Nilo e só sai com a mão. Quem está sem a marca não dá ordem ao exército. |
-| Lembrança cobrada | Não volta com descanso nem conversa. A pessoa segue sendo quem é, com um buraco no lugar. |
-| Escolha | Toda opção da votação tira algo de verdade: uma pessoa, uma parte do corpo, um poder ou um segredo. O custo está escrito no menu e é cobrado na abertura do episódio seguinte. Não existe opção segura. |
+| Alma vinculada | O último golpe tem que ser do Nilo; quem ajudou antes não importa. O derrotado levanta como soldado dele, obedece, não fala e não volta à vida. A cabeça pode cair que ele continua. |
+| Exército da cripta | 3.472 guerreiros que já estavam no nome do Nilo. A ordem inteira cobra a alma do Ivo. Soldado que o Nilo derrota é dele e não sai dessa conta. |
+| Trono | O rei tem 10.000 de vida e já foi um jogador. Quem mata o rei fica no lugar dele e não volta pra casa. |
+| Dado do rei | Igual ao que trouxe os três. Quem joga aceita o que sair, sem repetir. |
+| Escolha | Toda opção da votação tira algo de verdade: uma pessoa, uma parte do corpo, um poder ou um segredo. Ela também oferece algo que dá vontade de escolher. O custo está escrito no menu e é cobrado na abertura do episódio seguinte. Não existe opção segura. |
 | Equipamento | Só existe se estiver no inventário do estado. Um item na mão, uma armadura no corpo. |
 | Aliados | Agem por vontade própria e podem recusar um pedido. |
 | Reputação | De −3 (caçado) a +3 (herói), por facção. |
 | Ferimentos | Cada golpe grave deixa um ferimento até ser tratado: −1 no D20 em esforço físico. |
-| Objetivo | Nilo, Lia e Ivo vieram do mundo real pelo D20. Só voltam pra casa quando o jogo for zerado (EP30). |
+| Objetivo | Nilo, Lia e Ivo vieram do mundo real pelo D20. Só voltam pra casa quando o jogo for zerado (EP30). O rei promete um atalho para dois; ninguém confirmou. |
 | Morte | Existe uma vida só. Quem morre no jogo morre de verdade e continua morto. Se Nilo morrer, o público decide como o legado continua. |
 | D20 | Só com incerteza. Dificuldade e efeitos são definidos antes. 1 é falha com custo, 20 é sucesso com bônus. A rolagem é gravada uma vez e nunca refeita. |

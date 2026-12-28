@@ -1,9 +1,9 @@
 {
-  "codigo": "EP02", "titulo": "Quem é Lia",
+  "codigo": "EP02", "titulo": "Uma pedrinha",
   "vida": {"atual": 4, "max": 100},
-  "exercito": {"antes": 3472, "chamados": 1, "disponiveis": 3471, "sobComando": 1},
+  "exercito": {"disponiveis": 3472, "sobComando": 0},
   "escolheram": {"letra": "B", "texto": "Fugir pela passagem"},
   "pergunta": "O QUE EU FAÇO?", "chamada": "COMENTA SÓ A LETRA",
-  "opcoes": [{"letra": "A", "texto": "Entregar a marca", "custo": "Perco a mão", "icone": "mao"}, {"letra": "B", "texto": "Chamar mais um", "custo": "O Ivo me esquece", "icone": "soldado"}, {"letra": "C", "texto": "Lutar com a Lia", "custo": "Perco a Lia", "icone": "fogo"}],
-  "capa": {"titulo": "QUEM É LIA?", "selo": "EP02"}
+  "opcoes": [{"letra": "A", "texto": "Tacar a pedrinha", "custo": "Viro o rei, preso aqui", "icone": "pedra"}, {"letra": "B", "texto": "Poupar o rei", "custo": "Alguém fica pra trás", "icone": "casa"}, {"letra": "C", "texto": "Jogar o dado dele", "custo": "Pode dar qualquer coisa", "icone": "dado"}],
+  "capa": {"titulo": "1 MINUTO E UMA PEDRINHA", "selo": "EP02"}
 }

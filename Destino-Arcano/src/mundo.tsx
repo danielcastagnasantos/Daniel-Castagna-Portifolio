@@ -17,6 +17,9 @@ export const LUZ = {
   vortice: {amb: [.86, .74, 1.0], rim: '#e6c4ff', sombra: .45, forca: 1} as Luz,
   tunel: {amb: [.72, .78, .98], rim: '#7cc4ff', sombra: .5, forca: .95} as Luz,
   brasa: {amb: [1.0, .74, .58], rim: '#ffb04a', sombra: .46, forca: 1} as Luz,
+  patio: {amb: [.84, .86, 1.02], rim: '#ffc27a', sombra: .5, forca: .95} as Luz,
+  luar: {amb: [.70, .78, 1.06], rim: '#b4d2ff', sombra: .55, forca: .95, lado: -1} as Luz,
+  fogueira: {amb: [1.08, .84, .66], rim: '#ffb43a', sombra: .5, forca: 1.1} as Luz,
   cripta: {amb: [.30, .34, .62], rim: '#5a78d8', sombra: .7, forca: .7} as Luz,
 };
 export type AtorP = {id: Id; pose: Pose; t: number; em: [number, number, number]; cam: Cam; espelha?: boolean; luz?: Luz; sem?: number; marca?: number; vista?: Vista; extra?: Record<string, number>; sol?: number; brilho?: number; sombra?: number; filtro?: boolean; escala?: number};
@@ -36,7 +39,11 @@ export const Palco: React.FC<{fundo: string; t: number; u: number; mov?: Mov; to
   const luzes: React.ReactNode[] = []; if (tochas && !c.cena) for (let k = 3; k >= 0; k--) for (const s of [-1, 1]) { const w = [s * 2.23, 2.12, 1.6 + 3.4 * (k - 1)]; const q = projeta(c, w); if (q.z > .5 && q.x > -300 && q.x < 1380) luzes.push(<Fogo key={k + '' + s} x={q.x} y={q.y} k={q.m * .34} t={t} s={k * 2 + s} brilho={.8} />); }
   if (tochas && c.cena === 'tunel') { const v: {q: ReturnType<typeof projeta>; k: number}[] = []; for (let k = 0; k < 7; k++) for (const s of [-1, 1]) { if (c.cam[0] > 1.5 && s > 0) continue; const q = projeta(c, [s * 1.24, 1.57, 3.6 - 2 * k]); if (q.z > .45 && q.x > -260 && q.x < 1340) v.push({q, k: k * 2 + s}); }
     luzes.push(<g key="tunel" style={c.desfoque ? {filter: `blur(${c.desfoque}px)`} : undefined}>{v.sort((a, b) => b.q.z - a.q.z).map(({q, k}) => <Fogo key={k} x={q.x} y={q.y} k={q.m * .30} t={t} s={k} brilho={.75} cores={['#2b63f2', '#5cb8ff', '#ecfaff']} halo="gAzul" borda="#10245c" brasa="#a8dcff" />)}</g>); }
+  if (tochas && c.cena === 'patio') { const v = [[-1.22, 4.52, 10.74, .42], [1.22, 4.52, 10.74, .42], [-1.80, 1.60, 6.6, .62], [1.80, 1.60, 6.6, .62], [-1.95, 1.60, 2.0, .62], [1.95, 1.60, 2.0, .62], [-1.72, 2.39, -4.78, .42], [1.72, 2.39, -4.78, .42]].map(([x, y, w, k], i) => ({q: projeta(c, [x, y, w]), k, i})).filter(({q}) => q.z > .5 && q.x > -300 && q.x < 1380).sort((a, b) => b.q.z - a.q.z);
+    luzes.push(<g key="patio" style={c.desfoque ? {filter: `blur(${c.desfoque}px)`} : undefined}>{v.map(({q, k, i}) => <Fogo key={i} x={q.x} y={q.y} k={q.m * k} t={t} s={i * 3} brilho={.7} />)}</g>); }
   return <AbsoluteFill style={{background: '#0a0706', overflow: 'hidden'}}><svg width={LARG} height={ALT} viewBox={`0 0 ${LARG} ${ALT}`} style={{position: 'absolute'}}><DefsFx /><defs><radialGradient id="vinheta" cx=".5" cy=".46" r=".75"><stop offset=".45" stopColor="#060304" stopOpacity="0" /><stop offset="1" stopColor="#060304" stopOpacity=".86" /></radialGradient><linearGradient id="pe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#050304" stopOpacity="0" /><stop offset="1" stopColor="#050304" stopOpacity=".72" /></linearGradient></defs>
     <g transform={m}><Fundo nome={fundo} />{escuro > 0 && <rect x={-60} y={-60} width={1200} height={2040} fill="#050309" opacity={escuro} />}{luzes}{sobreFundo}{children}</g>
     {tom && <rect width={LARG} height={ALT} fill={tom} opacity={tomOp} style={{mixBlendMode: 'soft-light'}} />}{poeira && <Poeira t={t} cor={corPoeira} />}
     <rect width={LARG} height={ALT} fill="url(#vinheta)" opacity={limpo ? .6 : 1} />{!limpo && <rect y={1250} width={LARG} height={670} fill="url(#pe)" />}{frente}</svg></AbsoluteFill>; };
+/** redesenha o parapeito da sacada por cima de quem está atrás dele (cenário do pátio, porta 0 ou 1) */
+export const Parapeito: React.FC<{fundo: string}> = ({fundo}) => { const c = camera(fundo), id = 'pp' + fundo; const v = [[-1.68, 3.75, 9.12], [1.68, 3.75, 9.12], [1.68, 2.72, 9.12], [-1.68, 2.72, 9.12]].map(p => { const q = projeta(c, p); return `${n2(q.x)} ${n2(q.y)}`; }); return <g><clipPath id={id}><path d={`M${v.join('L')}Z`} /></clipPath><g clipPath={`url(#${id})`}><Fundo nome={fundo} /></g></g>; };

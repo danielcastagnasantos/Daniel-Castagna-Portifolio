@@ -21,7 +21,8 @@ wav(fala, path.join(TMP, 'voz.wav'));
 const ev = Object.fromEntries(Object.entries(L.eventos).map(([k, v]) => [k, map(v)]));
 // efeitos: cada fonte é normalizada pelo pico e somada na posição do evento
 const fx = new Float32Array(N); const cache = {};
-for (const [n, e, d, g] of L.efeitos) { const s = cache[n] ??= (() => { const x = lePcm(arq(n)); let m = 0; for (const v of x) m = Math.max(m, Math.abs(v)); return x.map(v => v / m); })(); const o = Math.round((ev[e] + d) * SR); for (let i = 0; i < s.length; i++) if (o + i >= 0 && o + i < N) fx[o + i] += s[i] * g * .5; }
+// 5º campo opcional: evento em que um efeito em laço termina (entra e sai com passagem)
+for (const [n, e, d, g, ate] of L.efeitos) { const s = cache[n] ??= (() => { const x = lePcm(arq(n)); let m = 0; for (const v of x) m = Math.max(m, Math.abs(v)); return x.map(v => v / m); })(); const o = Math.round((ev[e] + d) * SR); const n2 = ate ? Math.round(ev[ate] * SR) - o : s.length; for (let i = 0; i < n2; i++) if (o + i >= 0 && o + i < N) fx[o + i] += s[i % s.length] * g * .5 * (ate ? Math.min(1, i / (.3 * SR), (n2 - i) / (.9 * SR)) : 1); }
 wav(fx, path.join(TMP, 'fx.wav'));
 // trilha baixa antes da cripta, volta com a legião e assenta na votação
 const curva = ks => { const k = ks.map(([e, d, v]) => [ev[e] + d, v]); return `volume='${k.slice(1).reduceRight((r, [t1, v1], i) => `if(lt(t,${t1}),${k[i][1]}+(${v1 - k[i][1]})*max(0,t-(${k[i][0]}))/${t1 - k[i][0]},${r})`, `${k.at(-1)[1]}`)}':eval=frame`; };

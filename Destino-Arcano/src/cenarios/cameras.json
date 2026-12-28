@@ -458,5 +458,231 @@
   "fov": 50,
   "pedra": 0,
   "porta": 1
+ },
+ "patio": {
+  "cena": "patio",
+  "cam": [
+   0,
+   1.45,
+   -2.4
+  ],
+  "alvo": [
+   0,
+   2.35,
+   8
+  ],
+  "fov": 56,
+  "pedra": 1,
+  "porta": 0
+ },
+ "patiofogo": {
+  "cena": "patio",
+  "cam": [
+   0,
+   1.45,
+   -2.4
+  ],
+  "alvo": [
+   0,
+   2.35,
+   8
+  ],
+  "fov": 56,
+  "pedra": 1,
+  "porta": 1
+ },
+ "patiolia": {
+  "cena": "patio",
+  "cam": [
+   0.95,
+   0.92,
+   1.75
+  ],
+  "alvo": [
+   -0.12,
+   1.78,
+   4.2
+  ],
+  "fov": 50,
+  "pedra": 1,
+  "porta": 0
+ },
+ "patioliafogo": {
+  "cena": "patio",
+  "cam": [
+   0.95,
+   0.92,
+   1.75
+  ],
+  "alvo": [
+   -0.12,
+   1.78,
+   4.2
+  ],
+  "fov": 50,
+  "pedra": 1,
+  "porta": 1
+ },
+ "patiorei": {
+  "cena": "patio",
+  "cam": [
+   -0.55,
+   2.35,
+   5.7
+  ],
+  "alvo": [
+   0,
+   4.0,
+   10
+  ],
+  "fov": 46,
+  "pedra": 0,
+  "porta": 0
+ },
+ "patioreifogo": {
+  "cena": "patio",
+  "cam": [
+   -0.55,
+   2.35,
+   5.7
+  ],
+  "alvo": [
+   0,
+   4.0,
+   10
+  ],
+  "fov": 46,
+  "pedra": 0,
+  "porta": 1
+ },
+ "patioruina": {
+  "cena": "patio",
+  "cam": [
+   0.25,
+   1.25,
+   4.6
+  ],
+  "alvo": [
+   0,
+   1.75,
+   10
+  ],
+  "fov": 52,
+  "pedra": 0,
+  "porta": 2
+ },
+ "patioporta": {
+  "cena": "patio",
+  "cam": [
+   0.25,
+   1.35,
+   2.9
+  ],
+  "alvo": [
+   0,
+   1.75,
+   -5
+  ],
+  "fov": 54,
+  "pedra": 0,
+  "porta": 0
+ },
+ "patioclose": {
+  "cena": "patio",
+  "cam": [
+   0.9,
+   1.6,
+   0.6
+  ],
+  "alvo": [
+   -1.5,
+   2.7,
+   9
+  ],
+  "fov": 40,
+  "pedra": 0,
+  "porta": 0,
+  "desfoque": 7
+ },
+ "patioclosefogo": {
+  "cena": "patio",
+  "cam": [
+   0.9,
+   1.6,
+   0.6
+  ],
+  "alvo": [
+   -1.5,
+   2.7,
+   9
+  ],
+  "fov": 40,
+  "pedra": 0,
+  "porta": 1,
+  "desfoque": 7
+ },
+ "patiofim": {
+  "cena": "patio",
+  "cam": [
+   0.3,
+   1.7,
+   2.6
+  ],
+  "alvo": [
+   0,
+   0.11,
+   8
+  ],
+  "fov": 52,
+  "pedra": 0,
+  "porta": 2
+ },
+ "patioportafogo": {
+  "cena": "patio",
+  "cam": [
+   0.25,
+   1.35,
+   2.9
+  ],
+  "alvo": [
+   0,
+   1.75,
+   -5
+  ],
+  "fov": 54,
+  "pedra": 0,
+  "porta": 1
+ },
+ "patioclosefim": {
+  "cena": "patio",
+  "cam": [
+   0.6,
+   1.5,
+   4.2
+  ],
+  "alvo": [
+   -0.6,
+   2.6,
+   10
+  ],
+  "fov": 42,
+  "pedra": 0,
+  "porta": 2,
+  "desfoque": 7
+ },
+ "salaosuplica": {
+  "cam": [
+   -0.35,
+   1.75,
+   0.2
+  ],
+  "alvo": [
+   0.15,
+   1.0,
+   5
+  ],
+  "fov": 50,
+  "pedra": 0,
+  "desfoque": 3
  }
 }

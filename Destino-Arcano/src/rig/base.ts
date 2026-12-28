@@ -49,7 +49,7 @@ export function ik(a: V, b: V, l1: number, l2: number, dobra = 1): V {
   return [a[0] + Math.cos(g) * l1, a[1] + Math.sin(g) * l1];
 }
 
-export type Mao = 'relax' | 'aberta' | 'punho' | 'aponta' | 'plana' | 'palma' | 'nada';
+export type Mao = 'relax' | 'aberta' | 'punho' | 'aponta' | 'plana' | 'palma' | 'cruzada' | 'nada';
 export type Boca = 'neutra' | 'sorriso' | 'canto' | 'dentes' | 'o' | 'aberta' | 'triste' | 'grito' | 'riso';
 export type Pose = {
   hx: number; hy: number; lean: number; cab: number; vira: number; olhar: V;

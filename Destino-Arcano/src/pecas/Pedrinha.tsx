@@ -1,0 +1,8 @@
+// A pedrinha do EP02: comum, dano 1 e a arma mais importante da temporada. Origem no centro; r = meia largura em px.
+import React from 'react';
+import {TINTA, n2} from '../rig/base';
+const C = 'M-94 14Q-102 -36 -54 -62Q-6 -86 46 -70Q92 -54 99 -8Q101 38 60 60Q6 80 -48 64Q-88 50 -94 14Z';
+export const Pedrinha: React.FC<{x: number; y: number; r: number; giro?: number; brilho?: number; t?: number}> = ({x, y, r, giro = 0, brilho = 0, t = 0}) => <g transform={`translate(${n2(x)} ${n2(y)})`}>
+  {brilho > 0 && <circle r={r * 3.4} fill="url(#brilhoOuro)" opacity={brilho} style={{mixBlendMode: 'screen'}} />}
+  <g transform={`rotate(${n2(giro)}) scale(${n2(r) / 100})`}><path d={C} fill="#aaa39a" stroke={TINTA} strokeWidth={r < 26 ? 24 : 15} strokeLinejoin="round" style={{paintOrder: 'stroke'}} /><path d="M-94 14Q-102 -36 -54 -62Q-74 -18 -50 22Q-28 56 30 70Q-10 76 -48 64Q-88 50 -94 14Z" fill="#6c6560" opacity={.75} /><path d="M10 -74Q74 -66 88 -18Q58 -44 10 -48Z" fill="#dcd6ca" /><path d="M-40 -58Q-14 -20 -18 24Q-20 48 -8 70L12 72Q4 40 10 14Q12 -26 -12 -70Z" fill="#f1ebdc" opacity={.9} />{[[46, 10, 6], [62, 28, 4], [36, 34, 4.5], [-58, 4, 4.5]].map(([a, b, c], i) => <circle key={i} cx={a} cy={b} r={c} fill="#5a534e" />)}</g>
+  {brilho > 0 && [[.72, -.78, .62, 0], [-.86, -.30, .34, 1.4]].map(([a, b, k, f], i) => { const p = Math.max(0, Math.sin(t * 5 + f)) * brilho; return <path key={i} transform={`translate(${n2(a * r)} ${n2(b * r)}) scale(${n2(r * k * (.4 + .6 * p) / 100)}) rotate(${n2(t * 40)})`} d="M0 -100Q8 -8 100 0Q8 8 0 100Q-8 8 -100 0Q-8 -8 0 -100Z" fill="#fff" opacity={n2(.35 + .65 * p)} />; })}</g>;

@@ -11,32 +11,36 @@ Série vertical de RPG "você decide". Universo, voz e trilha próprios: não mi
 1. `npm run campanha -- resultado EP01 B` (recusa letra inválida; repetir não altera nada).
 2. Crie `campanha/episodios/EP02.json` (com `decisao` = voto do anterior) e `src/episodios/ep02/` (config.json, linha.json, Episodio.tsx, Capa.tsx), registre em `src/Raiz.tsx`. Os testes de `testes/episodios.test.mjs` já valem para ele.
 3. Abra no caos, já com a consequência do voto e o custo cobrado. A história segue dali para a frente, sem voltar no tempo (veja Roteiro). Termine com três novas escolhas e a votação aberta.
-   - Toda opção perde algo de verdade e divide opinião. O custo vai em `opcoes[].custo` e aparece no menu quando é narrado. Se uma opção parece segura, reescreva.
+   - Toda opção oferece algo bom, cobra algo de verdade e divide opinião. O custo vai em `opcoes[].custo` e aparece no menu quando é narrado. Se uma opção parece segura, reescreva.
 4. Produza inteiro, confira e entregue sem esperar aprovação.
 5. Escreva as três aberturas do seguinte em `campanha/privado/` e, no roteiro novo, compare o gráfico de retenção com o anterior nos mesmos segundos.
 
 ## Roteiro
-Aprendido com a retenção do EP01: o gancho funcionou, e a maior perda veio na volta "1 hora antes", quando a cena de perigo parou para contar a origem. Quem passou dali quase não saiu mais. O EP01 fica como está; isto vale do EP02 em diante.
-- O gancho é a primeira cena da história, não um trailer. A cena seguinte continua a mesma situação e a piora. Nada de "horas antes", recomeço ou apresentação de personagem depois dele.
-- Passado e regra do mundo só em uma frase, no meio da ação, e só quando mudam a decisão daquele momento.
-- A cada 8 a 10 segundos algo muda: alguém perde, descobre, trai ou decide. Entre uma cena e outra cabe "mas" ou "por isso"; se só cabe "e aí", reescreva.
-- O gancho abre uma pergunta e a resposta só vem perto da votação. Antes de responder uma, abra outra.
-- Nilo age e a ação dele causa o próximo problema. Lia e Ivo querem coisas diferentes e batem de frente com ele.
+Duas lições. No EP01 o gancho funcionou e a maior perda veio na volta "1 hora antes". A primeira versão do EP02 foi reprovada com "não me deu nem vontade de assistir": corredor escuro, gente lendo painel, regra em cima de regra, Nilo só apanhando, nada engraçado e votação só com perda. Vale do EP02 em diante:
+- A história cabe em uma frase que dá vontade de ver: "um minuto, a irmã na fogueira e uma pedrinha". Se a frase precisa do episódio anterior ou de uma regra para fazer sentido, troque a ideia antes de escrever.
+- O gancho é a primeira cena da história, com perigo, vilão e relógio à vista. Depois dele nada de "horas antes", recomeço ou apresentação de personagem.
+- Cada frase é um acontecimento que dá para desenhar. Passado, regra e sentimento só em uma frase, no meio da ação.
+- Uma regra nova por episódio, simples, que cria o problema e também a solução ("o último golpe tem que ser meu").
+- Nilo é fraco e vence alguma coisa com esperteza antes da virada ruim. Lia e Ivo têm ideia própria e às vezes são eles que salvam.
+- Plante no começo e colha no fim um objeto ou uma frase (a pedrinha, "tudo, menos fogo"). A virada surpreende e, olhando para trás, era óbvia.
+- Pelo menos uma cena engraçada e uma que ninguém espera. Vilão com cara, voz e um motivo que muda o jogo.
+- A cada 8 segundos algo muda. Entre uma cena e outra cabe "mas" ou "por isso"; se só cabe "e aí", reescreva.
 - Teste do corte: tire a cena; se a história continua fazendo sentido, ela sai.
-- A votação é curta: cada letra em uma frase com o custo, chamada, fim. Nada depois da chamada.
-- Alvo de 70 a 90 s, com respiro. Encurtar é tirar cena que não muda nada, nunca acelerar a voz.
-- Antes de gerar a voz, escreva a lista de viradas com os segundos de cada uma e confira estas regras.
+- Na votação as três letras dão vontade de escolher e cada uma cobra um preço. Uma frase por letra, chamada, fim. Nada depois da chamada.
+- Alvo de 70 a 90 s, com respiro. Passe disso, até uns 100 s, só se cada trecho tiver virada. Encurtar é tirar cena, nunca acelerar a voz.
+- Antes de gerar a voz, escreva a lista de viradas com os segundos, confira estas regras e releia só as cinco primeiras frases como quem nunca viu a série.
 
 ## Produção
 - Visual 100% por código. ElevenLabs só para áudio: voz, trilha e efeitos. Não comprar créditos nem planos. Não repetir geração sem conferir se a anterior saiu.
 - Voz do Nilo e origem dos sons: `config/audio.json`. Mesma voz para falas citadas.
-- 1080×1920, 60 FPS, H.264 yuv420p, AAC 48 kHz, 60 a 120 s. O EP01 abre no golpe, volta "1 hora antes" e termina na votação (1min50). As versões anteriores estão em `versao-1/` (82 s) e `versao-2/` (56 s).
+- 1080×1920, 60 FPS, H.264 yuv420p, AAC 48 kHz, 60 a 120 s. O EP01 abre no golpe, volta "1 hora antes" e termina na votação (1min50). As versões anteriores estão em `versao-1/` (82 s) e `versao-2/` (56 s). O EP02 é "Uma pedrinha" (1min40); a versão reprovada está em `EP02/versao-1/`.
 - Ritmo com respiro: a versão de 56 s foi reprovada por parecer apressada. Voz em ritmo de conversa, sem acelerar, com pausa de verdade nas viradas, e cada ideia com a sua cena.
-- Antes de desenhar algo novo, procure em `src/plano.ts`, `src/fx/` e `src/cenarios/`: porta que derrete, bolha de lembrança, legião, fogo e nicho já existem.
+- Antes de desenhar algo novo, procure em `src/plano.ts`, `src/fx/`, `src/pecas/`, `src/ui/` e `src/cenarios/`: porta que derrete, bolha de lembrança, legião, fogueira, bola de fogo, explosão, tocha, pedrinha, soldado sem cabeça, relógio, barra de chefe e pátio do castelo já existem.
 - Personagens só pelo rig: `src/personagens/elenco.tsx` + poses com `atuar()`. A marca fica na palma DIREITA do Nilo (braço N). Proteja a identidade: não mude rosto, cabelo ou cores.
 - Origem: os três são do mundo real e foram puxados pelo D20 no aniversário do Nilo. Só voltam zerando o jogo; quem morre lá morre de verdade. Roupas de casa (`niloCasa`, `liaCasa`, `ivoCasa`) só em cenas do mundo real.
 - Quem chega agora precisa entender: nos primeiros segundos de cada episódio, diga ou mostre o que está em jogo sem depender do anterior.
-- Eixo da câmara: rei ao fundo no alto, pedra no centro, guardas à direita, Lia e passagem à esquerda.
+- Eixo da câmara: rei ao fundo no alto, pedra no centro, guardas à direita, Lia e passagem à esquerda. Eixo do pátio: sacada do rei ao fundo no alto, fogueira no centro, porta do castelo do lado oposto.
+- Sobrancelha (`sob`): positivo é preocupação, negativo é raiva ou decisão. Rosto acima de y 1250 quando há legenda e acima de 830 quando há menu.
 - Nada imóvel: `respira()`, piscadas, fogo, poeira. Caminhada por `andar()` com pé plantado.
 - Vida, dano, exército e opções vêm de `config.json` do episódio e precisam bater com o JSON da campanha (há teste).
 - Legenda entre 68% e 73% da altura. Lateral direita e rodapé livres. Sem legenda sobre o menu, que fica 7 s ou mais.
