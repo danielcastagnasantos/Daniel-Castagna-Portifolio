@@ -134,3 +134,12 @@ export const IVO_CASACO = d({ ...IVO, id: 'ivo2', roupa: 'cardigan', cor: '#3E8E
 export const MAE_IVO = d({ id: 'maeivo', seed: 117, estilo: 'coqueTia', pele: '#EDB48A', cabelo: '#A99BB4', iris: '#7A4A2A', roupa: 'cardigan', cor: '#E4607F', cor2: '#FFF3D9', calca: '#5E4B8B', sapato: '#FFB3CB', pernas: 176, tronco: 236, larg: 258, saia: true, oculos: '#7A3FF2' });
 export const ATENDENTE = d({ id: 'atendente', seed: 118, estilo: 'rabo', pele: '#B0714A', cabelo: '#2B2350', iris: '#0F8FA0', roupa: 'blazer', cor: '#17A2B0', cor2: '#FFFFFF', calca: '#0E6E7C', sapato: '#2A2044', pernas: 222, tronco: 244, larg: 222, saia: true, brinco: true });
 export const ENFERMEIRA = d({ id: 'enfermeira', seed: 119, estilo: 'cacheado', pele: '#8D5A3A', cabelo: '#3A1F1A', iris: '#4B2E1A', roupa: 'camisa', cor: '#8FE0D2', cor2: '#fff', calca: '#6CC7B8', sapato: '#FFFFFF', pernas: 190, tronco: 240, larg: 246 });
+/** EP14 — o Gil em cinco idades (o coral vai com ele) e a Nina em duas (amarelo e roxo) */
+export const GIL = d({ id: 'gil', seed: 120, estilo: 'cacheado', pele: '#E3A878', cabelo: '#3B2216', iris: '#2F7F6B', roupa: 'camiseta', cor: '#FF6F59', cor2: '#fff', calca: '#34508F', sapato: '#FFFFFF', pernas: 200, tronco: 246, larg: 240, mangaCurta: true });
+/** Amanhã: a mesma roupa. */
+export const GIL_AMANHA = d({ ...GIL, id: 'gil1' });
+export const GIL_NOIVO = d({ ...GIL, id: 'gil2', roupa: 'blazer', cor: '#2F3A78', cor2: '#FFFFFF', calca: '#2F3A78', sapato: '#1B1630', gravata: '#FF6F59', mangaCurta: false });
+export const GIL_PAI = d({ ...GIL, id: 'gil3', roupa: 'camisa', cor: '#FFB9A8', cor2: '#fff', calca: '#8FA0C8', sapato: '#F2C14E', barba: '#5A3A28', mangaCurta: false });
+export const GIL_VELHO = d({ ...GIL, id: 'gil4', cabelo: '#F1EFF8', roupa: 'blazer', cor: '#5E4B3C', cor2: '#FFF6E6', calca: '#4A3B30', sapato: '#2A2044', gravata: '#FF6F59', bigode: '#F1EFF8', oculos: '#C98A2E', pernas: 184, tronco: 238, larg: 236, mangaCurta: false });
+export const NINA14 = d({ id: 'nina14', seed: 121, estilo: 'black', pele: '#A66B45', cabelo: '#2A1728', iris: '#7A4A20', roupa: 'camisa', cor: '#FFC933', cor2: '#fff', calca: '#7A3FF2', sapato: '#F0483E', pernas: 206, tronco: 236, larg: 218, brinco: true });
+export const NINA_VELHA = d({ ...NINA14, id: 'nina14v', estilo: 'coqueTia', cabelo: '#D8D2E6', roupa: 'cardigan', cor: '#FFC933', cor2: '#FFF6E6', calca: '#7A3FF2', pernas: 180, tronco: 230, larg: 236, saia: true, oculos: '#F0483E' });

@@ -1,0 +1,85 @@
+import React from 'react';
+import { caminhada, clamp, eco, kf, mix, mola, osc, ramp } from '../../../animations/anim';
+import { Camada, Palco } from '../../../camera/Camera';
+import { poseAndar } from '../../../characters/Personagem';
+import { COR } from '../../../config/tema';
+import { Foco, LinhasVel, Onomatopeia, Poeira, Poof, Raios, Tinta, Vinheta } from '../../../effects/Efeitos';
+import { Apto, Cadeirinha, EscadariaCorte, LANCE, PocoEscada, PortaGil, Saguao } from '../../../environments/Portas';
+import { Flor, Mariposa } from '../../../props/MicroOndas';
+import { b, fim, pal } from '../voz';
+import { Amanha, C, Gil, Nina, Noivo, Pai, S, VelhoCostas, VelhoSentado } from './comum';
+/** 26 · "E o SENHOR? Veio me avisar de QUÊ?" */
+export const Senhor: C = ({ T }) => { const a = b(94.9), v = pal(21, 2), q = pal(21, 6); return (
+  <Palco t={T} cam={{ x: kf(T, [[a, 620], [v, 560], [b(100.3), 520]]), y: kf(T, [[a, 1010], [b(100.3), 990]]), z: kf(T, [[a, 1.0], [b(100.3), 1.14, 'lin']]) }}>
+    <Apto t={T} dx={170} micro={false} cal={false} quadro={false} bell={false} porta={{ abre: 1 }} /><Tinta cor="#141C55" o={0.5} modo="multiply" /><Foco x={300} y={1040} r={560} cor="#FFD98A" o={0.62} />
+    <Camada><VelhoSentado T={T} cad={1} x={385} y={1800} s={1.24} op={0.86 + osc(T, 1.4, 0.07)} vira={T > q + 0.2 ? 0.25 : -0.45} expr="calma" olhar={T > q + 0.2 ? [0.7, -0.35] : [-0.9, 0]} p={{ maoE: [-44, 150], maoD: [44, 130], cotE: 0.9, cotD: 0.9, formaD: 'segura', cabRot: kf(T, [[q + 0.1, -4], [q + 0.4, 5, 'back']]) }} itemD={<Flor s={0.92} petalas={0.9} />} />
+      <Gil T={T} x={865} y={1810} s={1.26} vira={-0.4} semPisca expr={[[0, 'triste'], [v, 'confusao']]} olhar={[-0.8, 0.35]} p={{ maoE: [kf(T, [[v - 0.1, -120], [v + 0.1, -150, 'back']]), kf(T, [[v - 0.1, 180], [v + 0.1, 60, 'back']])], cotE: 0.4, formaE: T > v - 0.05 ? 'aberta' : 'relax', maoD: [110, 190], inclina: kf(T, [[a, 0], [q, -6]]), cabRot: kf(T, [[q, 0], [q + 0.2, -8, 'back']]) }} /></Camada><Vinheta o={0.6} />
+  </Palco>); };
+/** 27 · "Avisar? Não…" */
+export const Avisar: C = ({ T }) => { const a = b(100.3), n = pal(22, 1); return (
+  <Palco t={T} cam={{ x: 540, y: kf(T, [[a, 985], [b(104.4), 965]]), z: kf(T, [[a, 1.0], [b(104.4), 1.13, 'lin']]) }}>
+    <Apto t={T} porta={false} micro={false} cal={false} quadro={false} /><Tinta cor="#141C55" o={0.46} modo="multiply" /><Foco x={500} y={980} r={500} cor="#FFD98A" o={0.75} />
+    <Camada><VelhoSentado T={T} cad={1} x={540} y={2120} s={1.7} semPisca op={0.9 + osc(T, 1.4, 0.05)} expr={[[0, 'calma'], [a + 0.7, 'feliz'], [n - 0.1, 'calma']]} olhar={T < n ? [0.6, -0.2] : [-0.2, 0.3]} p={{ maoE: [-44, 150], maoD: [150, 96], cotE: 0.9, cotD: 0.6, formaD: 'segura', cabRot: T < n ? osc(T, 1.1, 2) : osc(T, 1.2, 6), sq: 1 + osc(T, 4, T < n ? 0.012 : 0) }} itemD={<Flor s={0.92} petalas={0.85} />} /></Camada><Vinheta o={0.6} />
+  </Palco>); };
+/** 28 · "Eu vim ver ela ENTRAR." A virada: as costas dele, a cadeira, a flor e a porta aberta sem ninguém. */
+export const Entrar: C = ({ T }) => { const a = b(104.4); return (
+  <Palco t={T} cam={{ x: 540, y: kf(T, [[a, 1040], [b(108), 980]]), z: kf(T, [[a, 1.22], [b(108), 1.0, 'lin']]) }}>
+    <Apto t={T} porta={false} micro={false} cal={false} quadro={false} /><Camada prof={0.95}><PortaGil x={540} y={1290} s={0.98} abre={1} id="pg2" /></Camada><Tinta cor="#10174A" o={0.62} modo="multiply" /><Foco x={560} y={860} r={520} cor="#FFE2A0" o={0.85} /><Camada prof={0.95}><path d="M340 1290 H760 L1010 2100 H90 Z" fill="#FFE2A0" opacity={0.28} /></Camada>
+    <Camada><VelhoCostas T={T} x={540} y={1960} s={1.2} opacidade={0.92} p={{ maoE: [-112, 170], maoD: [176, 30], cotD: 0.3, formaD: 'segura', cabRot: 0 }} itemD={<Flor s={1.05} petalas={0.7} />} /><Cadeirinha x={540} y={1960} s={1.36} /></Camada><Vinheta o={0.62} />
+  </Palco>); };
+/** 29 · "Só mais uma VEZ." As pétalas caem. Silêncio. */
+export const SoMais: C = ({ T }) => { const a = b(108), v = pal(24, 3), op = 0.92 - ramp(T, v, b(113.6)) * 0.42 + osc(T, 1.5, 0.05); return (
+  <Palco t={T} cam={{ x: 540, y: kf(T, [[a, 990], [b(113.6), 960]]), z: kf(T, [[a, 1.0], [b(113.6), 1.2, 'lin']]) }}>
+    <Apto t={T} dx={-260} porta={{ abre: 1 }} bell={false} micro={false} cal={false} quadro={false} /><Tinta cor="#10174A" o={0.6} modo="multiply" /><Foco x={440} y={960} r={520} cor="#FFE2A0" o={0.8} />
+    <Camada><VelhoSentado T={T} cad={1} x={540} y={2120} s={1.7} op={op} semPisca={false} vira={-0.3} expr={[[0, 'comovida'], [v + 0.4, 'calma']]} olhar={[-0.8, 0]} lagrima={ramp(T, v, b(113)) * 0.8} p={{ maoE: [-44, 150], maoD: [154, 90], cotE: 0.9, cotD: 0.9, formaD: 'segura', cabRot: kf(T, [[a, 0], [b(113), -5]]) }} itemD={<Flor s={1} petalas={kf(T, [[a, 0.7], [b(113.4), 0.15, 'lin']])} murcha={ramp(T, v, b(113)) * 0.5} />} />
+      {[0, 1, 2, 3].map((i) => { const t0 = v - 0.3 + i * 0.55, u = T - t0; return u > 0 && u < 1.9 ? <ellipse key={i} cx={730 + osc(u, 0.8, 60, i * 0.3)} cy={1330 + u * 300} rx={24} ry={36} transform={`rotate(${osc(u, 0.7, 60, i * 0.2)} ${730 + osc(u, 0.8, 60, i * 0.3)} ${1330 + u * 300})`} fill="#FFC933" {...S} opacity={1 - u / 1.9} /> : null; })}</Camada><Vinheta o={0.66} />
+  </Palco>); };
+/** 30 · "Por isso, eu CORRI." */
+export const Corri: C = ({ T }) => { const a = b(113.6), sai = pal(25, 3) - 0.08, u = Math.max(0, T - sai); return (
+  <Palco t={T} tremor={T > sai ? 8 : 0} cam={{ x: kf(T, [[a, 540], [sai, 540], [b(118.1), 470]]), y: kf(T, [[a, 960], [sai, 975], [sai + 0.14, 1010]]), z: kf(T, [[a, 1.5], [sai - 0.05, 1.62, 'lin'], [sai + 0.14, 1.0, 'out'], [b(118.1), 1.04]]) }}>
+    <Apto t={T} dx={200} mx={1240} micro={{ visor: '--:--', gelo: 1 }} caixa={1060} cal={false} quadro={false} porta={{ abre: 1 }} /><Tinta cor="#141C55" o={T < sai ? 0.46 : 0.24} modo="multiply" /><Foco x={T < sai ? 540 : 230} y={960} r={540} cor="#FFE2A0" o={0.75} />
+    <Camada>{T < sai ? <Gil T={T} mudo x={540} y={1830} s={1.42} semPisca expr={[[0, 'comovida'], [b(115), 'foco']]} olhar={T < b(114.6) ? [0.4, 0.4] : [-0.7, 0]} p={{ maoE: [-120, 180], maoD: [120, 180], formaE: T > b(115) ? 'punho' : 'relax', formaD: T > b(115) ? 'punho' : 'relax', inclina: kf(T, [[b(115), 0], [sai, 7]]) }} /> : <Gil T={T} mudo x={600 - u * 760} y={1760} s={1.3 - u * 0.24} flip vista="lado" semPisca expr="foco" p={{ ...poseAndar(caminhada(T * 3.1, 92, 80), 250, 1.4), inclina: 16 }} />}{T > sai && [0, 1, 2].map((i) => <Poof key={i} x={620 - i * 170} y={1740} p={(u - i * 0.16) / 0.5} s={1.2} cor="#EADFCB" />)}</Camada><Camada prof={0}><LinhasVel t={T} o={T > sai ? 0.4 : 0} n={16} ang={180} /></Camada><Vinheta o={0.5} />
+  </Palco>); };
+/** 31 · "Eu já sabia que ia DOER." O vão da escada, e a lembrança do gesso. */
+export const Topo: C = ({ T }) => { const a = b(118.1), v = pal(26, 5); return (
+  <Palco t={T} cam={{ x: 540, y: kf(T, [[a, 900], [b(121.8), 880]]), z: kf(T, [[a, 1.0], [v, 1.1], [b(121.8), 1.34, 'in']]), rot: kf(T, [[a, -3], [b(121.8), 5]]) }}>
+    <PocoEscada t={T} gira={kf(T, [[a, 0], [b(121.8), 9]])} /><Tinta cor="#141C55" o={0.42} modo="multiply" /><Foco x={540} y={860} r={440} cor="#FFF3C9" o={0.55} />
+    <Camada prof={1.3}>{[-1, 1].map((l) => <g key={l} transform={`translate(${540 + l * 130} ${1650 + (l < 0 ? osc(T, 6, 5) : 0)}) scale(1.5)`}><path d="M-52 330 C-62 40 -44 -120 0 -120 C44 -120 62 40 52 330 Z" fill="#fff" {...S} strokeWidth={9} /><path d="M-30 -40 H30 M-32 -4 H32 M-32 32 H32" {...S} strokeWidth={7} /><path d="M-70 330 V170 H70 V330 Z" fill="#34508F" {...S} strokeWidth={9} /></g>)}</Camada>
+    <Camada prof={0}>{T > v - 0.1 && <g transform={`translate(800 430) scale(${mola(T, v - 0.1, 3, 8)})`}><path d="M-250 -190 C-330 -60 -250 170 -60 176 L-110 270 L40 180 C250 170 300 -20 210 -140 C110 -270 -150 -280 -250 -190 Z" fill="#FFFDF6" {...S} strokeWidth={11} /><clipPath id="lemb14"><path d="M-240 -180 C-316 -60 -240 160 -60 166 L40 170 C240 160 288 -20 200 -132 C104 -258 -144 -268 -240 -180 Z" /></clipPath><g clipPath="url(#lemb14)"><rect x={-340} y={-300} width={700} height={520} fill="#FFC9BC" /><Amanha T={T} nada nome={1} x={-10} y={490} s={1.02} semPisca expr="desespero" p={{ maoE: [-150, 30], formaE: 'aberta' }} /></g></g>}</Camada><Vinheta o={0.56} />
+  </Palco>); };
+/** 32 · "E eu fui MESMO ASSIM." Sorri antes de pular. */
+export const Assim: C = ({ T }) => { const a = b(121.8), v = pal(27, 3), pula = fim(27) - 0.12, u = Math.max(0, T - pula); return (
+  <Palco t={T} cam={{ x: 540, y: kf(T, [[a, 960], [v, 950], [pula, 930]]), z: kf(T, [[a, 1.0], [v - 0.05, 1.12, 'lin'], [v + 0.12, 1.26, 'back'], [b(125.2), 1.32]]) }}>
+    <Camada prof={0.9}><rect x={-900} y={-900} width={2900} height={3800} fill="#A08CEB" />{Array.from({ length: 14 }, (_, i) => <path key={i} d={`M${-900 + i * 220} -900 V3000`} stroke="#AE9CF0" strokeWidth={92} />)}<g transform="translate(860 470)"><rect x={-110} y={-110} width={220} height={220} rx={34} fill="#FFFDF6" {...S} strokeWidth={12} /><text y={62} textAnchor="middle" fontFamily="Poppins" fontWeight={900} fontSize={180} fill={COR.linha}>5</text></g></Camada><Tinta cor="#141C55" o={0.3} modo="multiply" /><Foco x={540} y={940} r={520} cor="#FFF3C9" o={0.78} />
+    <Camada><Gil T={T} mudo x={540} y={1930 - Math.sin(clamp(u * 2.2) * Math.PI) * 330 + u * u * 1500} s={1.62} semPisca expr={[[0, 'medo'], [pal(27, 2), 'foco'], [v, 'radiante']]} olhar={T < v ? [0, 0.8] : [0, 0]} p={{ maoE: u > 0 ? [-196, -80] : [-100, 176], maoD: u > 0 ? [196, -80] : [100, 176], cotE: u > 0 ? -0.8 : 0.9, cotD: u > 0 ? -0.8 : 0.9, formaE: u > 0 ? 'aberta' : 'punho', formaD: u > 0 ? 'aberta' : 'punho', naFrente: u > 0, sq: T > pula - 0.2 && u === 0 ? 0.92 : 1 }} /></Camada>
+    <Camada prof={1.25}><path d="M-900 1660 H2000 V1720 H-900 Z" fill="#F0483E" {...S} strokeWidth={11} />{Array.from({ length: 12 }, (_, i) => <path key={i} d={`M${-480 + i * 190} 1720 V2500`} {...S} strokeWidth={26} />)}</Camada><Vinheta o={0.46} />
+  </Palco>); };
+/** 33 · cinco andares, cinco quiques */
+export const Queda: C = ({ T }) => { const a = b(125.2), z = b(128.9), u = clamp((T - a) / (z - a)) * 5, i = Math.min(4, Math.floor(u)), f = u - i, dir = i % 2 ? 1 : -1, x = i >= 5 ? 140 : mix(dir < 0 ? 900 : 180, dir < 0 ? 180 : 900, f), y = 1300 + i * LANCE + f * LANCE - 40 - Math.abs(Math.sin(f * Math.PI * 3)) * 120; return (
+  <Palco t={T} tremor={11} cam={{ x: mix(540, x, 0.35), y: y - 60, z: 0.92, rot: osc(T, 1.4, 4) }}>
+    <EscadariaCorte /><Tinta cor="#2B2A7A" o={0.18} modo="multiply" /><Foco x={540} y={980} r={540} cor="#FFF3C9" o={0.6} />
+    <Camada>{Array.from({ length: 15 }, (_, k) => { const uk = (k + 0.5) / 3, q = (u - uk) / 0.5; const ik = Math.floor(uk), fk = uk - ik, dk = ik % 2 ? 1 : -1; return q > 0 && q < 1 ? <Poeira key={k} x={mix(dk < 0 ? 900 : 180, dk < 0 ? 180 : 900, fk)} y={1300 + uk * LANCE} p={q} s={0.8} /> : null; })}<g transform={`translate(${x} ${y - 130}) rotate(${dir * u * 400})`}><Gil T={T} mudo y={330} s={0.92} sombra={false} semPisca expr={u < 2.6 ? 'desespero' : 'vesgo'} p={{ maoE: [-190, -60 + osc(T, 6, 60)], maoD: [190, -60 - osc(T, 5, 60)], formaE: 'aberta', formaD: 'aberta', naFrente: true, peE: [-50, -30, 0], peD: [60, -50, 0] }} /></g></Camada>
+    <Camada prof={0}><LinhasVel t={T} o={0.34} n={13} ang={-70} />{[0, 1, 2, 3, 4].map((k) => <Onomatopeia key={k} txt={['PÁ!', 'PUF!', 'TUM!', 'AI!', 'CREC!'][k]} x={k % 2 ? 290 : 770} y={520 + (k % 3) * 90} t={T} t0={a + (z - a) * ((k + 0.45) / 5)} dur={0.42} tam={130 + k * 8} />)}</Camada><Vinheta o={0.42} />
+  </Palco>); };
+/** Braço quebrado: três dobras de sanfona penduradas no ombro. */
+const Sanfona: React.FC<{ x: number; y: number; s?: number; t: number; rot?: number }> = ({ x, y, s = 1, t, rot = 0 }) => <g transform={`translate(${x} ${y}) rotate(${rot + osc(t, 1.6, 8)}) scale(${s})`} fill="none" strokeLinecap="round" strokeLinejoin="round"><path d="M0 0 L66 58 L8 116 L74 176" stroke={COR.linha} strokeWidth={78} /><path d="M0 0 L66 58 L8 116 L74 176" stroke="#E3A878" strokeWidth={62} /><circle cx={78} cy={196} r={36} fill="#E3A878" stroke={COR.linha} strokeWidth={7} />{[[66, 58], [8, 116]].map(([a, c], i) => <path key={i} d={`M${a + (i ? -58 : 58)} ${c - 24} l${i ? -30 : 30} -20 M${a + (i ? -64 : 64)} ${c + 6} h${i ? -36 : 36}`} stroke="#F0483E" strokeWidth={11} />)}</g>;
+/** 34 · "Moço! Você quebrou o BRAÇO!" Primeira vez que se vê a moça. */
+export const Moco: C = ({ T }) => { const a = b(128.9), v = pal(28, 1), q = pal(28, 4); return (
+  <Palco t={T} tremor={T < a + 0.3 ? 14 * Math.exp(-(T - a) * 8) : 0} cam={{ x: kf(T, [[a, 520], [b(133.6), 560]]), y: kf(T, [[a, 1160], [a + 0.3, 1160], [v, 1040, 'out'], [b(133.6), 1010]]), z: kf(T, [[a, 1.4], [a + 0.3, 1.2], [v, 1.0, 'out'], [q, 1.03], [q + 0.12, 1.14, 'back'], [b(133.6), 1.16]]) }}>
+    <Saguao t={T} placa={[380, 420, 1]} /><Tinta cor="#2B2A7A" o={0.2} modo="multiply" /><Foco x={660} y={960} r={540} cor="#FFF3C9" o={0.7} />
+    <Camada><Nina T={T} x={760} y={1610} s={1.26} vira={-0.35} semPisca expr={[[0, 'susto'], [v, 'medo'], [q, 'desespero']]} olhar={[-0.7, 0.75]} p={{ inclina: kf(T, [[a + 0.2, 0], [v, -9, 'back']]), maoE: [-150, 60 + osc(T, 5, 8)], maoD: [96, -40], cotE: -0.4, cotD: -0.6, formaE: 'aberta', formaD: 'aberta', naFrente: true, sq: 1 + eco(T, a + 0.1, 4, 5) * 0.08 }} />
+      <Gil T={T} mudo x={190} y={1640} s={1.12} rot={kf(T, [[a, 60], [a + 0.12, 76, 'out'], [a + 0.3, 70]])} sombra={false} vira={0.2} semPisca expr={[[0, 'vesgo'], [v, 'vesgo'], [b(132), 'confusao']]} olhar={[0.4, -0.8]} p={{ maoE: [-120, 150], maoD: [-20, 140], atrasD: true, cabRot: -62, peD: [40, -20, 0] }} /><Sanfona x={455} y={1540} s={0.95} t={T} rot={14} />{[0, 1, 2, 3].map((i) => { const an = T * 4 + i * 1.57; return <path key={i} d="M0 -26 L8 -8 L26 -6 L12 6 L16 24 L0 14 L-16 24 L-12 6 L-26 -6 L-8 -8 Z" transform={`translate(${640 + Math.cos(an) * 190} ${1130 + Math.sin(an) * 44}) scale(1.1)`} fill="#FFD93B" {...S} strokeWidth={6} opacity={T < q ? 1 : 0} />; })}<Poeira x={420} y={1680} p={(T - a) / 0.6} s={1.9} /></Camada><Vinheta o={0.44} />
+  </Palco>); };
+/** 35 · "EU QUEBREI O BRAÇO!" */
+export const Quebrei: C = ({ T }) => { const a = b(133.6), v = pal(29, 1), q = pal(29, 3); return (
+  <Palco t={T} tremor={T > q ? 9 : 0} cam={{ x: 540, y: kf(T, [[a, 1080], [a + 0.18, 980, 'back']]), z: kf(T, [[a, 1.0], [v, 1.06, 'back'], [q - 0.04, 1.08], [q + 0.1, 1.12, 'back'], [b(137.2), 1.15]]), rot: kf(T, [[a, -4], [v, 3, 'back'], [q, -3, 'back']]) }}>
+    <Camada prof={0}><g transform="translate(540 960) scale(1.2) translate(-540 -960)"><Raios t={T} c1="#FFC933" c2="#FFD966" cx={540} cy={960} vel={0.1} centro="#FFF9DC" /></g></Camada>
+    <Camada><Nina T={T} x={930} y={1790} s={0.95} vira={-0.5} semPisca expr={[[0, 'confusao'], [q, 'desconfianca']]} olhar={[-0.8, -0.1]} p={{ inclina: 7, maoE: [-60, 60], maoD: [76, 60], cotE: 0.9, cotD: 0.9, formaE: 'punho', formaD: 'punho', naFrente: true }} /><g transform={`translate(0 ${-Math.abs(osc(T, 1.96, 60))})`}><Gil T={T} x={350} y={1840} s={1.36} semPisca expr="radiante" p={{ maoE: [-190, -130 + osc(T, 4, 20)], maoD: [20, 140], atrasD: true, cotE: -0.8, formaE: 'punho', cabRot: osc(T, 1.96, 7) }} /><Sanfona x={478} y={1250} s={1.2} t={T * 1.8} rot={-104 + osc(T, 3.9, 26)} /></g></Camada><Camada prof={0}><LinhasVel t={T} o={0.24} n={12} ang={90} /></Camada><Vinheta o={0.34} />
+  </Palco>); };
+/** 36 · lá em cima, os três voltam: gesso, bolso furado e gorrinho. A melhor má notícia da vida deles. */
+export const Voltam: C = ({ T }) => { const a = b(137.2), t1 = a + 0.1, t2 = a + 0.42, t3 = a + 0.76; return (
+  <Palco t={T} tremor={T > t3 ? 7 * Math.exp(-(T - t3) * 3) : 0} cam={{ x: 540, y: kf(T, [[a, 1000], [b(140.4), 1015]]), z: kf(T, [[a, 1.0], [t3, 1.03], [t3 + 0.12, 1.12, 'back'], [b(140.4), 1.15]]) }}>
+    <Apto t={T} dx={-240} porta={{ abre: 1 }} bell={false} mx={560} my={1000} ms={0.84} micro={{ visor: '--:--', gelo: 1 }} caixa={false} cal={false} quadro={false} /><Foco x={540} y={1040} r={600} cor="#FFF3C9" o={0.7} />
+    <Camada>{T > t1 && <Amanha T={T} nada x={216} y={1780 - Math.abs(osc(T, 1.96, 34))} s={1.28 * mola(T, t1, 3.4, 8)} semPisca expr="radiante" p={{ maoE: [-170, -130], cotE: -0.8, formaE: 'punho', naFrente: true }} />}{T > t2 && <Noivo T={T} x={866} y={1780 - Math.abs(osc(T, 1.96, 34, 0.25))} s={1.28 * mola(T, t2, 3.4, 8)} semPisca expr="radiante" p={{ maoE: [-150, 200], maoD: [170, -130], cotD: -0.8, formaE: 'aberta', formaD: 'punho', naFrente: true }} />}{T > t2 + 0.3 && <Mariposa t={T} x={900} y={1500 - (T - t2 - 0.3) * 300} />}{T > t3 && <Pai T={T} x={540} y={1890} s={1.42 * mola(T, t3, 3.4, 8)} semPisca cheio={mola(T, t3 + 0.12, 3, 7)} expr={[[0, 'susto'], [t3 + 0.3, 'radiante']]} lagrima={0.7} p={{ maoE: [-84, 130], maoD: [84, 136], cotE: 0.9, cotD: 0.9, formaE: 'relax', formaD: 'relax', cabRot: kf(T, [[t3 + 0.2, 0], [t3 + 0.5, 9, 'back']]), naFrente: true }} />}
+      {[[216, t1], [866, t2], [540, t3]].map(([x, t], i) => <Poof key={i} x={x} y={1400} p={(T - t) / 0.45} s={2} />)}</Camada><Vinheta o={0.36} />
+  </Palco>); };

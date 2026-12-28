@@ -196,5 +196,18 @@ Pedido do dono do projeto em 27/12/2026: "nos proximos melhore gancho, roteiro e
 - **Nada de efeito em cima da primeira frase**: a seringa cobria "tirar sangue" e a transcrição da mixagem pegou. Confira o gancho na mixagem, não só na voz seca.
 - **Vozes** (ElevenLabs, nenhuma clonada): Ivo e narrador = "Micael"; mãe = "Edna"; fábrica e atendente = "Betina".
 
+## Decisões do EP14
+- **Independente**: Gil em cinco idades (hoje, amanhã, 1 ano, 3 anos, 50 anos) e Nina em duas. O coral é dele, o amarelo e o roxo são dela. A filha é só manta e gorrinho no canguru, sem rosto.
+- **Gancho de fala de outra pessoa** ("NÃO ABRE essa PORTA!"), diferente do acontecimento do EP13.
+- **Virada**: ele obedece, e junto com os problemas some a filha. O velho não veio avisar: veio vê-la entrar de novo.
+- **Escolha**: ele desce a escada sabendo que vai quebrar o braço.
+- **O nome NINA aparece três vezes antes dela, sem destaque**: etiqueta da caixa, assinatura no gesso, convite no bolso do noivo. O post pergunta das três: não escreva o nome em outro lugar antes da batida 129. Os sapatos vermelhos na fresta da porta são brinde.
+- **O fim ecoa o começo**: "a gente NÃO ABRE" → "NÃO ABRE essa PORTA!"; a música termina na batida 8 e recomeça na 8.
+- **Objetos** em `src/props/MicroOndas.tsx`; cenários em `src/environments/Portas.tsx`. `VelhoSentado` com `cad` desenha a cadeira no mesmo grupo: assim, translúcido, ela não aparece através do rosto. `sai()` gira pelo meio do corpo, não pelos pés, para o voo não sair da tela.
+- **Raios** em plano com câmera girando: `prof={0}` e escala 1,2, senão aparece canto escuro.
+- **Efeitos novos**: `plim`, `espreme`, `mamute`, `escada`, `gesso`, `dingdong`.
+- **Áudio-assinatura** a 1,25x, com 0,85x a 0,9x abafado na solidão, no sumiço e na fala do velho. Frases cantadas: "I don't know what to do" (era do gelo), "But I finally got a girlfriend" (o velho se levanta) e "Things just really aren't that bad" (o casal vai embora). Silêncio em "E era EU", depois de "FILHA?", depois de "Só mais uma VEZ" e no alto da escada.
+- **Vozes** (ElevenLabs, nenhuma clonada): Gil, narrador e versões jovens = "Micael" com tom diferente; velho = "Manoel Lopes"; Nina = "Mayla"; Nina velha = "Bianca".
+
 ## Segurança
 Chaves de API nunca entram no repositório. Nada é publicado automaticamente em rede social.

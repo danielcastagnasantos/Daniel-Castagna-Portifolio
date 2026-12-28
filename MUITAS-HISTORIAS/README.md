@@ -84,5 +84,7 @@ O EP12 tem cenários em `src/environments/CasaDuda.tsx`, objetos em `src/props/B
 
 O EP13 tem cenários em `src/environments/Garantia.tsx`, objetos em `src/props/Garantia.tsx`, e `npm run audio:ep13`, `render:ep13`, `capa:ep13`.
 
+O EP14 tem cenários em `src/environments/Portas.tsx`, objetos em `src/props/MicroOndas.tsx`, e `npm run audio:ep14`, `render:ep14`, `capa:ep14`.
+
 ## Criar o próximo episódio
 Veja `episodes/_MODELO/COMO-CRIAR.md`. As próximas histórias estão em `episodes/PROXIMOS.md`.
