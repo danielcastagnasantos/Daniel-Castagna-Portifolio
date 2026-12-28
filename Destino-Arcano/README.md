@@ -20,7 +20,7 @@ npm run previa -- ep02       # primeiros 5 segundos, em 60 FPS
 npm run episodio -- ep02     # vídeo completo com música
 npm run capa -- ep02
 npm run episodio -- ep02 so=3,7   # refaz só esses trechos e junta com os já renderizados
-npm run verificar -- ep02    # resolução, FPS, codecs, duração, trechos pretos, volume, mono
+npm run verificar -- ep02    # resolução, FPS, codecs, duração, trechos pretos, pedaço da tela piscando, volume, mono
 node scripts/quadros.mjs EP02 pasta 60,120,300 .4   # quadros soltos para conferir, em escala 0,4
 ```
 

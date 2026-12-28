@@ -44,6 +44,8 @@ Duas lições. No EP01 o gancho funcionou e a maior perda veio na volta "1 hora 
 - Nada imóvel: `respira()`, piscadas, fogo, poeira. Caminhada por `andar()` com pé plantado.
 - Vida, dano, exército e opções vêm de `config.json` do episódio e precisam bater com o JSON da campanha (há teste).
 - Legenda entre 68% e 73% da altura. Lateral direita e rodapé livres. Sem legenda sobre o menu, que fica 7 s ou mais.
+- O SVG do `Palco` tem `isolation: 'isolate'`. Não tire: sem ele o Chromium espalha as camadas de `mix-blend-mode` pela página e deixa de pintar pedaços da tela em quadros soltos. Todo SVG novo com brilho em `screen` precisa do mesmo.
+- Esse defeito só aparece no render em sequência, nunca em quadro solto. Quem acha é o `scripts/pisca.mjs`, que roda dentro do `npm run verificar`.
 - Confira quadros do gancho, contato, reação e menu, e rode `npm test` e `npm run verificar`.
 
 ## Entrega
