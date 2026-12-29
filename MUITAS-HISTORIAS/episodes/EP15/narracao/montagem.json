@@ -1,0 +1,279 @@
+{
+ "_leia": "Gerado por gera_montagem.py; montado por scripts/montar_sequencia.py",
+ "vel": 1.2,
+ "inicio": 0.06,
+ "fim": 0.1,
+ "falas": true,
+ "sequencia": [
+  {
+   "t": "Eu tô devendo TREZENTOS conto… pra um POMBO.",
+   "f": "n",
+   "p": 0.28,
+   "v": 1.28,
+   "si": 0.16,
+   "pitch": 0.97
+  },
+  {
+   "t": "E o desgraçado já levou a minha CALÇA.",
+   "f": "n",
+   "p": 0.3,
+   "v": 1.28,
+   "pitch": 0.97
+  },
+  {
+   "t": "Sexta-feira eu volto… pela CUECA.",
+   "f": "p",
+   "p": 0.5,
+   "si": 0.3,
+   "v": 1.16,
+   "pitch": 0.8
+  },
+  {
+   "t": "Só que eu gastei tudo… num TÊNIS pro meu PEIXE.",
+   "f": "n",
+   "p": 0.3,
+   "v": 1.28,
+   "si": 0.2,
+   "pitch": 0.97
+  },
+  {
+   "t": "Peixe não tem PÉ, porra!",
+   "f": "p",
+   "p": 0.42,
+   "v": 1.16,
+   "pitch": 0.8
+  },
+  {
+   "t": "Por isso tava na PROMOÇÃO.",
+   "f": "d",
+   "p": 1.15,
+   "v": 1.08,
+   "pitch": 0.97
+  },
+  {
+   "t": "Por isso, ele me PROCESSOU.",
+   "f": "n",
+   "p": 0.85,
+   "v": 1.24,
+   "pitch": 0.97
+  },
+  {
+   "t": "A minha advogada… era a minha GELADEIRA.",
+   "f": "n",
+   "p": 0.4,
+   "si": 0.24,
+   "v": 1.24,
+   "pitch": 0.97
+  },
+  {
+   "t": "Meritíssima… o meu cliente é um IDIOTA.",
+   "f": "g",
+   "p": 0.45,
+   "si": 0.28,
+   "g": 2,
+   "v": 1.24
+  },
+  {
+   "t": "E a juíza era… era…",
+   "f": "n",
+   "p": 1.0,
+   "v": 1.08,
+   "si": 0.4,
+   "g": 1,
+   "pitch": 0.97
+  },
+  {
+   "t": "O que que eu tava FALANDO?",
+   "f": "n",
+   "p": 0.9,
+   "v": 1.06,
+   "g": 2,
+   "pitch": 0.97
+  },
+  {
+   "t": "Do TRIBUNAL, caralho!",
+   "f": "p",
+   "p": 0.35,
+   "v": 1.16,
+   "pitch": 0.8
+  },
+  {
+   "t": "Ah, é. A juíza era uma COXINHA.",
+   "f": "n",
+   "p": 1.3,
+   "v": 1.22,
+   "si": 0.3,
+   "pitch": 0.97
+  },
+  {
+   "t": "SILÊNCIO no tribunal!",
+   "f": "j",
+   "p": 0.5,
+   "v": 1.14,
+   "pitch": 1.04
+  },
+  {
+   "t": "Só que eu tava com uma FOME…",
+   "f": "n",
+   "p": 1.25,
+   "v": 1.12,
+   "pitch": 0.97
+  },
+  {
+   "t": "Leleco… NÃO.",
+   "f": "g",
+   "p": 1.35,
+   "si": 0.3,
+   "g": 2,
+   "v": 1.24
+  },
+  {
+   "t": "Ele COMEU a juíza!",
+   "f": "p",
+   "p": 0.5,
+   "v": 1.16,
+   "pitch": 0.8
+  },
+  {
+   "t": "Só que, pela LEI… quem come o juiz… VIRA o juiz.",
+   "f": "g",
+   "p": 0.75,
+   "si": 0.24,
+   "g": 1.5,
+   "v": 1.24
+  },
+  {
+   "t": "Puta que PARIU.",
+   "f": "d",
+   "p": 0.55,
+   "v": 1.14,
+   "pitch": 0.97
+  },
+  {
+   "t": "Por isso, eu tive que ME julgar.",
+   "f": "n",
+   "p": 0.6,
+   "v": 1.24,
+   "pitch": 0.97
+  },
+  {
+   "t": "Leleco… CULPADO!",
+   "f": "d",
+   "p": 0.55,
+   "si": 0.3,
+   "v": 1.16,
+   "pitch": 0.97
+  },
+  {
+   "t": "Que filho da PUTA!",
+   "f": "d",
+   "p": 0.5,
+   "v": 1.16,
+   "pitch": 0.97
+  },
+  {
+   "t": "A CUECA.",
+   "f": "p",
+   "p": 1.75,
+   "v": 1.0,
+   "pitch": 0.8
+  },
+  {
+   "t": "PARA TUDO!",
+   "f": "x",
+   "p": 0.5,
+   "v": 1.14,
+   "pitch": 1.22
+  },
+  {
+   "t": "Eu ganhei a SÃO SILVESTRE!",
+   "f": "x",
+   "p": 0.45,
+   "v": 1.14,
+   "pitch": 1.22
+  },
+  {
+   "t": "TAVA NA PROMOÇÃO!",
+   "f": "d",
+   "p": 1.35,
+   "v": 1.05,
+   "pitch": 0.97
+  },
+  {
+   "t": "Aí eu paguei o pombo. Só que ele não foi EMBORA.",
+   "f": "n",
+   "p": 0.8,
+   "v": 1.22,
+   "si": 0.3,
+   "pitch": 0.97
+  },
+  {
+   "t": "Todo mundo me JOGA pão…",
+   "f": "p",
+   "p": 0.55,
+   "v": 1.08,
+   "pitch": 0.8
+  },
+  {
+   "t": "Ninguém nunca DIVIDIU.",
+   "f": "p",
+   "p": 1.5,
+   "v": 1.0,
+   "g": 1,
+   "pitch": 0.8
+  },
+  {
+   "t": "Toma, NILSON.",
+   "f": "d",
+   "p": 1.85,
+   "v": 1.02,
+   "si": 0.25,
+   "g": 1,
+   "pitch": 0.97
+  },
+  {
+   "t": "E foi isso, seu GUARDA.",
+   "f": "n",
+   "p": 1.4,
+   "v": 1.12,
+   "si": 0.3,
+   "pitch": 0.97
+  },
+  {
+   "t": "O senhor fumou o QUÊ?",
+   "f": "h",
+   "p": 0.75,
+   "v": 1.15
+  },
+  {
+   "t": "HOJE?",
+   "f": "d",
+   "p": 1.15,
+   "v": 1.0,
+   "g": 2,
+   "pitch": 0.97
+  },
+  {
+   "t": "A fiança é TREZENTOS.",
+   "f": "h",
+   "p": 0.5,
+   "v": 1.15
+  },
+  {
+   "t": "Deixa que eu PAGO.",
+   "f": "p",
+   "p": 0.95,
+   "v": 1.04,
+   "pitch": 0.8
+  },
+  {
+   "t": "Ai, CARALHO.",
+   "f": "d",
+   "p": 0.75,
+   "v": 1.02,
+   "g": 5,
+   "si": 0.3,
+   "pitch": 0.97
+  }
+ ]
+}

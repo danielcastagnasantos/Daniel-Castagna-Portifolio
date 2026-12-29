@@ -27,7 +27,7 @@ export interface PropsCabeca {
   luz?: { cor: string; o: number };
 }
 
-const Olho: React.FC<{ x: number; y: number; lado: number; e: Expr; ab: number; olhar: [number, number]; iris: string; pele: string; ex: number; id: string; brilho: number; t: number }> = ({ x, y, lado, e, ab, olhar, iris, pele, ex, id, brilho, t }) => {
+const Olho: React.FC<{ x: number; y: number; lado: number; e: Expr; ab: number; olhar: [number, number]; iris: string; pele: string; ex: number; id: string; brilho: number; t: number; chap?: boolean }> = ({ x, y, lado, e, ab, olhar, iris, pele, ex, id, brilho, t, chap }) => {
   const rx = 51, ry = 55;
   const k = e.olho * ab;
   if (k < 0.12) {
@@ -43,9 +43,10 @@ const Olho: React.FC<{ x: number; y: number; lado: number; e: Expr; ab: number; 
   return (
     <g>
       <clipPath id={id}><ellipse cx={x} cy={y} rx={w} ry={h} /></clipPath>
-      <ellipse cx={x} cy={y} rx={w} ry={h} fill={brilho > 0.02 ? '#F3E2FF' : '#FFFFFF'} />
+      <ellipse cx={x} cy={y} rx={w} ry={h} fill={brilho > 0.02 ? '#F3E2FF' : chap ? '#FFE4DE' : '#FFFFFF'} />
       <g clipPath={`url(#${id})`}>
         <ellipse cx={x} cy={y - h * 0.86} rx={w * 1.1} ry={h * 0.5} fill={COR.linha} opacity={0.12} />
+        {chap && <path d={`M${x - w} ${y + 14} q18 -10 26 2 q8 10 18 4 M${x + w} ${y + 8} q-16 -12 -26 0 q-6 12 -18 6 M${x - w + 6} ${y + 34} q14 -4 22 4`} fill="none" stroke="#F0645A" strokeOpacity={0.75} strokeWidth={4} strokeLinecap="round" />}
         <circle cx={px} cy={py} r={r} fill={iris} stroke={escurece(iris, 0.55)} strokeWidth={5} />
         <path d={`M${px - r * 0.7} ${py + r * 0.36} A${r * 0.8} ${r * 0.8} 0 0 0 ${px + r * 0.7} ${py + r * 0.36} Z`} fill="#fff" opacity={0.28} />
         <circle cx={px} cy={py} r={r * 0.53} fill="#1A1230" />
@@ -61,7 +62,8 @@ const Olho: React.FC<{ x: number; y: number; lado: number; e: Expr; ab: number; 
   );
 };
 
-export const Cabeca: React.FC<PropsCabeca> = ({ d, e, t, pisca, olhar, vira, fala, balanco, costas, brilhoOlhos = 0, lagrima = 0, luz }) => {
+export const Cabeca: React.FC<PropsCabeca> = ({ d, e: e0, t, pisca, olhar, vira, fala, balanco, costas, brilhoOlhos = 0, lagrima = 0, luz }) => {
+  const e: Expr = d.chapado && e0.olho > 0.2 ? { ...e0, palp: Math.max(e0.palp, e0.olho > 1.1 ? 0.14 : 0.32), palpB: Math.max(e0.palpB, 0.06) } : e0;
   const id = 'h' + useId().replace(/[^a-zA-Z0-9]/g, '');
   const esc = escurece(d.pele, 0.86);
   if (costas)
@@ -119,8 +121,8 @@ export const Cabeca: React.FC<PropsCabeca> = ({ d, e, t, pisca, olhar, vira, fal
       <path d={FACE} fill="none" stroke={COR.linha} strokeWidth={TRACO} />
       {perfil && <path d={`M${s * 170} 34 q${s * 30} 6 ${s * 22} 26 q${-s * 8} 12 ${-s * 26} 6`} fill={d.pele} stroke={COR.linha} strokeWidth={TRACO} strokeLinejoin="round" />}
       {/* olhos */}
-      {!(perfil && s > 0) && <Olho id={id + 'l'} x={eyL + (perfil ? s * -12 : 0)} y={18} lado={-1} e={e} ab={ab} olhar={olhar} iris={d.iris} pele={d.pele} ex={exL} brilho={brilhoOlhos} t={t} />}
-      {!(perfil && s < 0) && <Olho id={id + 'r'} x={eyR + (perfil ? s * 12 : 0)} y={18} lado={1} e={e} ab={ab} olhar={olhar} iris={d.iris} pele={d.pele} ex={exR} brilho={brilhoOlhos} t={t} />}
+      {!(perfil && s > 0) && <Olho id={id + 'l'} x={eyL + (perfil ? s * -12 : 0)} y={18} lado={-1} e={e} ab={ab} olhar={olhar} iris={d.iris} pele={d.pele} ex={exL} brilho={brilhoOlhos} t={t} chap={d.chapado} />}
+      {!(perfil && s < 0) && <Olho id={id + 'r'} x={eyR + (perfil ? s * 12 : 0)} y={18} lado={1} e={e} ab={ab} olhar={olhar} iris={d.iris} pele={d.pele} ex={exR} brilho={brilhoOlhos} t={t} chap={d.chapado} />}
       {/* nariz */}
       {!perfil && <path d={`M${dx * 1.35 - 11} 60 q11 ${12} 22 0`} fill="none" stroke={escurece(d.pele, 0.55)} strokeWidth={6.5} strokeLinecap="round" />}
       {/* boca */}

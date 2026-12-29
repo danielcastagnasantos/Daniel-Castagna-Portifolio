@@ -24,6 +24,10 @@ export interface Def {
   gravata?: string;
   brinco?: boolean;
   mochila?: string;
+  /** cueca samba-canção de coração (com saia: true, que deixa as pernas de fora) */
+  cueca?: boolean;
+  /** olho pesado e avermelhado o tempo todo */
+  chapado?: boolean;
   seed: number;
 }
 const d = (o: Partial<Def> & Pick<Def, 'id' | 'seed'>): Def => ({
@@ -143,3 +147,8 @@ export const GIL_PAI = d({ ...GIL, id: 'gil3', roupa: 'camisa', cor: '#FFB9A8', 
 export const GIL_VELHO = d({ ...GIL, id: 'gil4', cabelo: '#F1EFF8', roupa: 'blazer', cor: '#5E4B3C', cor2: '#FFF6E6', calca: '#4A3B30', sapato: '#2A2044', gravata: '#FF6F59', bigode: '#F1EFF8', oculos: '#C98A2E', pernas: 184, tronco: 238, larg: 236, mangaCurta: false });
 export const NINA14 = d({ id: 'nina14', seed: 121, estilo: 'black', pele: '#A66B45', cabelo: '#2A1728', iris: '#7A4A20', roupa: 'camisa', cor: '#FFC933', cor2: '#fff', calca: '#7A3FF2', sapato: '#F0483E', pernas: 206, tronco: 236, larg: 218, brinco: true });
 export const NINA_VELHA = d({ ...NINA14, id: 'nina14v', estilo: 'coqueTia', cabelo: '#D8D2E6', roupa: 'cardigan', cor: '#FFC933', cor2: '#FFF6E6', calca: '#7A3FF2', pernas: 180, tronco: 230, larg: 236, saia: true, oculos: '#F0483E' });
+/** EP15 — Leleco (tangerina e verde), sempre de cueca, e o guarda que está sempre por perto */
+export const LELECO = d({ id: 'leleco', seed: 122, estilo: 'cacheado', pele: '#D9966A', cabelo: '#4A2A1E', iris: '#3E7F4F', roupa: 'camiseta', cor: '#FF8A2B', cor2: '#FFF3C4', calca: '#FFFDF6', sapato: '#F4F1FF', pernas: 206, tronco: 244, larg: 226, mangaCurta: true, saia: true, cueca: true, chapado: true, barba: '#6B4130' });
+/** O mesmo Leleco, virado juiz: beca por cima, cueca por baixo. */
+export const LELECO_JUIZ = d({ ...LELECO, id: 'leleco-juiz', roupa: 'blazer', cor: '#2A2044', cor2: '#FF8A2B', mangaCurta: false });
+export const GUARDA15 = d({ id: 'guarda15', seed: 123, estilo: 'curto', pele: '#B97F56', cabelo: '#2B1E1A', iris: '#4B3420', roupa: 'camisa', cor: '#5B8FD6', cor2: '#fff', calca: '#22335F', sapato: '#17142C', pernas: 214, tronco: 262, larg: 262, bigode: '#2B1E1A', gravata: '#22335F' });

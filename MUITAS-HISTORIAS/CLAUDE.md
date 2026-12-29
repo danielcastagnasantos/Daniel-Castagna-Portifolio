@@ -209,5 +209,19 @@ Pedido do dono do projeto em 27/12/2026: "nos proximos melhore gancho, roteiro e
 - **Áudio-assinatura** a 1,25x, com 0,85x a 0,9x abafado na solidão, no sumiço e na fala do velho. Frases cantadas: "I don't know what to do" (era do gelo), "But I finally got a girlfriend" (o velho se levanta) e "Things just really aren't that bad" (o casal vai embora). Silêncio em "E era EU", depois de "FILHA?", depois de "Só mais uma VEZ" e no alto da escada.
 - **Vozes** (ElevenLabs, nenhuma clonada): Gil, narrador e versões jovens = "Micael" com tom diferente; velho = "Manoel Lopes"; Nina = "Mayla"; Nina velha = "Bianca".
 
+## Decisões do EP15
+- **Independente, sem sentido de propósito**: pedido do dono do projeto por uma história de quem fumou demais, engraçada e com palavrão. Cada cena é absurda, mas decorre da anterior, e ninguém na história estranha nada.
+- **Ninguém aparece fumando nem com droga na mão.** A piada está no jeito de contar e na pergunta do guarda. Todos adultos. Mantenha assim se o Leleco voltar.
+- **Palavrão**: a voz diz inteiro; a legenda sai com asterisco (`CENSURA`, em `src/episodes/EP15/Episodio.tsx`).
+- **Legenda que segura a piada**: `Legendas` aceita `segredo` (a palavra só aparece quando a voz chega nela) e `troca`; `montaBlocos(ps, true)` separa o bloco nas reticências.
+- **Gancho de confissão**, diferente do EP13 (acontecimento) e do EP14 (fala de outra pessoa).
+- **Virada**: "E foi isso, seu GUARDA." Tudo era depoimento, mas nada é anulado: o peixe passa correndo de tênis na frente de todos.
+- **O guarda aparece em três cenas antes da hora**, sem destaque: atrás do portão, na plateia do tribunal e atrás da árvore. O post pergunta das três: `Audiencia` tem `guarda={false}` nos outros planos.
+- **Laço**: a fiança é R$ 300 e quem paga é o pombo; o último plano é a própria `Abertura` com tempo negativo, e a música termina na batida 8 e recomeça na 8.
+- **Elenco** em `src/characters/ElencoFiado.tsx` (Nilson, Doutora, Coxinha, Peixe, objetos da plateia); cenários em `src/environments/Fiado.tsx`; objetos em `src/props/Fiado.tsx`. `Personagem` ganhou `cueca` e `chapado` (pálpebra pesada e olho vermelho).
+- **Efeitos novos**: `arrulho`, `asas`, `martelo`, `barriga`, `chafariz`, `sirene`.
+- **Áudio-assinatura** a 1,25x, com 0,85x a 0,9x abafado na chegada da advogada, na poltrona e na conversa do pão. Frases cantadas: "I don't know what to do" (o elástico da cueca) e "But I finally got a girlfriend" (o pombo encosta a cabeça). Silêncio antes de "POMBO", depois de "PROMOÇÃO", no branco do Leleco, depois de "DIVIDIU" e na chegada do guarda.
+- **Vozes** (ElevenLabs, nenhuma clonada): Leleco = "Gabriel – Casual"; Nilson = "Leonardo Deep"; geladeira = "Bianca Smooth"; coxinha = "Lucinda"; peixe = "Zel"; guarda = "Wallace".
+
 ## Segurança
 Chaves de API nunca entram no repositório. Nada é publicado automaticamente em rede social.

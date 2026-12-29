@@ -1,0 +1,53 @@
+import type { Plano } from '../../transitions/LinhaDoTempo';
+import * as B1 from './cenas/bloco1';
+import * as B2 from './cenas/bloco2';
+import * as B3 from './cenas/bloco3';
+import * as B4 from './cenas/bloco4';
+import { b } from './voz';
+export const DURACAO = b(181.2);
+export const PLANOS: Plano[] = [
+  { id: 'abertura', a: b(0), C: B1.Abertura },
+  { id: 'levou', a: b(6.7), C: B1.Levou },
+  { id: 'sexta', a: b(10.9), C: B1.Sexta },
+  { id: 'cueca', a: b(13.6), C: B1.PelaCueca },
+  { id: 'gastei', a: b(16.4), C: B1.Gastei },
+  { id: 'tenis', a: b(19.6), C: B1.OTenis },
+  { id: 'peixe', a: b(21), C: B1.ProPeixe },
+  { id: 'sem-pe', a: b(22.8), C: B1.SemPe },
+  { id: 'promocao', a: b(26.3), C: B1.Promocao },
+  { id: 'processou', a: b(31.3), C: B1.Processou },
+  { id: 'advogada', a: b(35.9), C: B1.Advogada },
+  { id: 'idiota', a: b(41.1), C: B1.Idiota },
+  { id: 'era', a: b(46.9), C: B2.Era },
+  { id: 'deu-branco', a: b(50.7), C: B2.Deu },
+  { id: 'olham', a: b(54.4), C: B2.Olham },
+  { id: 'do-tribunal', a: b(58.6), C: B2.DoTribunal },
+  { id: 'lembrou', a: b(61.9), C: B2.Lembrou },
+  { id: 'coxinha', a: b(64.8), C: B2.EraCoxinha },
+  { id: 'silencio', a: b(69.5), C: B2.Silencio },
+  { id: 'fome', a: b(73.4), C: B2.Fome },
+  { id: 'leleco-nao', a: b(78), C: B2.LelecoNao },
+  { id: 'nhac', a: b(83), C: B2.Nhac },
+  { id: 'comeu', a: b(85.1), C: B2.Comeu },
+  { id: 'pela-lei', a: b(88.3), C: B2.PelaLei },
+  { id: 'vira', a: b(92.75), C: B2.Vira },
+  { id: 'pariu', a: b(96.4), C: B3.Pariu },
+  { id: 'me-julgar', a: b(101.2), C: B3.MeJulgar },
+  { id: 'culpado', a: b(105.3), C: B3.Culpado },
+  { id: 'filho-da', a: b(109.8), C: B3.FilhoDa },
+  { id: 'a-cueca', a: b(112.7), C: B3.ACueca },
+  { id: 'para-tudo', a: b(118.1), C: B3.ParaTudo },
+  { id: 'silvestre', a: b(121), C: B3.Silvestre },
+  { id: 'promocao-2', a: b(125.5), C: B3.Promocao2 },
+  { id: 'paguei', a: b(131.4), C: B3.Paguei },
+  { id: 'embora', a: b(134.5), C: B3.Embora },
+  { id: 'joga', a: b(138.1), C: B4.Joga },
+  { id: 'dividiu', a: b(142.3), C: B4.Dividiu },
+  { id: 'toma', a: b(148.6), C: B4.Toma },
+  { id: 'seu-guarda', a: b(155.4), C: B4.SeuGuarda },
+  { id: 'fumou', a: b(160.9), C: B4.Fumou },
+  { id: 'hoje', a: b(165.4), C: B4.Hoje },
+  { id: 'fianca', a: b(169.4), C: B4.Fianca },
+  { id: 'pago', a: b(172.8), C: B4.Pago },
+  { id: 'ai-caralho', a: b(176.2), C: B4.AiCaralho },
+];
