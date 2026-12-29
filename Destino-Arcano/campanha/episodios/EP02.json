@@ -1,5 +1,5 @@
 {
-  "versao": 1,
+  "versao": 2,
   "episodio": "EP02",
   "titulo": "Uma pedrinha",
   "decisao": {
@@ -200,7 +200,7 @@
   },
   "rolagens": [],
   "votacao": {
-    "status": "aberta",
+    "status": "encerrada",
     "prazo": {
       "publicacao": null,
       "regra": "até as 15h do dia seguinte à publicação",
@@ -216,6 +216,11 @@
       "B": "Alguém fica pra trás",
       "C": "Pode dar qualquer coisa"
     },
-    "resultado": null
+    "resultado": {
+      "vencedora": "C",
+      "texto": "Jogar o dado dele",
+      "fonte": "informado",
+      "registradoEm": "2026-12-29T16:14:51.028Z"
+    }
   }
 }

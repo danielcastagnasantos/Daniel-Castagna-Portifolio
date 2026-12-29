@@ -86,5 +86,35 @@
       "desaba": "jmhEbV5J9JFCXDF4RJ9T",
       "nota": "os que não estão nesta lista vieram do EP01"
     }
+  },
+  "assinatura": {
+    "arquivo": "fontes-audio/serie/assinatura.mp3",
+    "comoRefazer": "node scripts/assinatura.mjs",
+    "sino": "deLTyu2qVsZ12SUO4S9U",
+    "notas": [
+      "lá5",
+      "mi6",
+      "dó6",
+      "sol#6"
+    ],
+    "uso": "no gancho e no último \"episódio N\". A velocidade muda com o tema e fica em assinatura, no linha.json: EP03 usa 1,25 no gancho e 0,9 no fim.",
+    "nota": "Fora do git, como os outros efeitos soltos. Se Daniel mandar uma assinatura própria, basta trocar o arquivo."
+  },
+  "ep03": {
+    "flow": "dMdia82Ugr8cYCMyX6rr",
+    "voz": {
+      "geracao": "cUoXyfWikTU2EBz6XtFM",
+      "alternativa": "Ntm2PDuK5sSI6yMNIVDI",
+      "nota": "ritmo original. \"Lia, sou eu!\" é a mesma voz com tom mais grave (tons, no linha.json)"
+    },
+    "trilha": {
+      "modelo": "eleven_music_v2_5",
+      "troca": "ddT5tFK4N6mKuf2d8gaV",
+      "votacao": "a mesma do EP01"
+    },
+    "efeitos": {
+      "tchum": "94gaFaeU6pwLijal7gdg",
+      "nota": "os outros vieram do EP01 e do EP02 (origem, no linha.json)"
+    }
   }
 }

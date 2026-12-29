@@ -153,5 +153,8 @@ const ReiJovem: Ficha = {...nomes.reiJovem, id: 'reiJovem', altura: 1.68, manga:
   CabeloFrente: ({p}) => { const d = p.vira * 8; return <g><path d={`M-96 -96Q-112 -226 2 -234Q112 -228 100 -110Q92 -100 88 -118Q84 -146 ${62 + d} -160L${50 + d} -120Q${34 + d} -146 ${20 + d} -170L${4 + d} -118Q${-22 + d} -140 -30 -168L-48 -112Q-66 -136 -70 -150Q-80 -120 -84 -84Q-94 -82 -96 -96Z`} fill="#8a6446" {...tr} strokeWidth={7} style={{paintOrder: 'stroke'}} /><path d="M-60 -190Q-20 -222 40 -212M-72 -168Q-40 -196 0 -200" fill="none" stroke="#c39a70" strokeWidth={6} opacity={.6} strokeLinecap="round" /></g>; },
   Peito: ({vista}) => vista === 'costas' ? null : <g><path d="M-46 -98L42 -98L62 -44L-64 -44Z" fill={M.grena.s} opacity={.55} {...tr} strokeWidth={4} /><path d="M-24 -166H30L22 -116H-16Z" fill="none" stroke={M.marfim.b} strokeWidth={6} strokeLinejoin="round" /></g>,
   Frente: a => <Capuz {...a} m={M.grena} cordao="#e9dfc8" />};
-export const ELENCO = {capitao: Capitao, liaFogo: LiaFogo, reiJovem: ReiJovem, nilo: Nilo, lia: Lia, ivo: Ivo, guarda: Guarda, rei: Rei, morto: Morto, niloCasa: NiloCasa, liaCasa: LiaCasa, ivoCasa: IvoCasa, liaReal: LiaReal};
+// ───── TROCA DE CORPO (EP03): o rei no corpo do Nilo tem olho violeta; o Nilo no corpo do rei tem o olho castanho dele
+const NiloRei: Ficha = {...Nilo, id: 'niloRei', cara: {...Nilo.cara, iris: '#a04bff'}};
+const ReiNilo: Ficha = {...Rei, id: 'reiNilo', cara: {...Rei.cara, iris: '#6b3a1c'}};
+export const ELENCO = {niloRei: NiloRei, reiNilo: ReiNilo, capitao: Capitao, liaFogo: LiaFogo, reiJovem: ReiJovem, nilo: Nilo, lia: Lia, ivo: Ivo, guarda: Guarda, rei: Rei, morto: Morto, niloCasa: NiloCasa, liaCasa: LiaCasa, ivoCasa: IvoCasa, liaReal: LiaReal};
 export type Id = keyof typeof ELENCO;

@@ -4,10 +4,13 @@ import fs from 'node:fs'; import path from 'node:path'; import {RAIZ, roda, past
 const ep = process.argv[2] ?? 'ep01', SR = 48000, OUT = path.join(RAIZ, 'public/audio', ep); fs.mkdirSync(OUT, {recursive: true});
 function monta(parte) {
 const D = path.join(RAIZ, 'fontes-audio', ep, parte), SRC = path.join(RAIZ, 'src/episodios', ep, parte), TMP = path.join(RAIZ, '.tmp', ep, parte); fs.mkdirSync(TMP, {recursive: true});
-const L = JSON.parse(fs.readFileSync(path.join(SRC, 'linha.json'), 'utf8')); const arq = f => [path.join(D, f + '.mp3'), path.join(RAIZ, 'fontes-audio', ep, f + '.mp3')].find(x => fs.existsSync(x));
+const L = JSON.parse(fs.readFileSync(path.join(SRC, 'linha.json'), 'utf8')); // "origem": episódio de onde vem um som reaproveitado quando ele não está na pasta deste
+const arq = f => [path.join(D, f + '.mp3'), ...[ep, ...(L.origem ?? []), 'serie'].map(e => path.join(RAIZ, 'fontes-audio', e, f + '.mp3'))].find(x => fs.existsSync(x));
 const lePcm = f => { const o = path.join(TMP, 'x.f32'); roda('ffmpeg', ['-y', '-v', 'error', '-i', f, '-ac', '1', '-ar', `${SR}`, '-f', 'f32le', o]); const b = fs.readFileSync(o); return new Float32Array(b.buffer, b.byteOffset, b.length / 4).slice(); };
-for (const f of new Set(['voz', ...(L.trilhas ? L.trilhas.map(e => e[0]) : ['trilha']), 'ambiente', ...L.efeitos.map(e => e[0])])) if (!arq(f)) { console.error(`Falta ${f}.mp3 em fontes-audio/${ep}. Baixe de novo pelo flow citado em config/audio.json.`); process.exit(1); }
+for (const f of new Set(['voz', ...(L.trilhas ? L.trilhas.map(e => e[0]) : ['trilha']), 'ambiente', ...L.efeitos.map(e => e[0]), ...(L.assinatura ? ['assinatura'] : [])])) if (!arq(f)) { console.error(`Falta ${f}.mp3 em fontes-audio/${ep}. Baixe de novo pelo flow citado em config/audio.json.`); process.exit(1); }
 const voz = lePcm(arq('voz')); for (const [t0, t1, g] of L.ganhos ?? []) for (let i = Math.round(t0 * SR); i < t1 * SR && i < voz.length; i++) voz[i] *= g;
+// "tons": [início, fim, tom] muda a altura da voz sem mudar o tempo (o Nilo falando com a voz do rei)
+for (const [t0, t1, tom] of L.tons ?? []) { const a = Math.round(t0 * SR), b = Math.round(t1 * SR), e = path.join(TMP, 'tom0.f32'), o = path.join(TMP, 'tom1.f32'); const pedaco = new Float32Array(b - a + SR); pedaco.set(voz.subarray(a, b)); fs.writeFileSync(e, Buffer.from(pedaco.buffer)); const fmt = ['-f', 'f32le', '-ar', `${SR}`, '-ac', '1']; roda('ffmpeg', ['-y', '-v', 'error', ...fmt, '-i', e, '-af', `rubberband=pitch=${tom}:pitchq=quality`, ...fmt, o]); const r = fs.readFileSync(o), y = new Float32Array(r.buffer, r.byteOffset, Math.floor(r.length / 4)); for (let i = 0; i < b - a; i++) { const g = Math.min(1, i / 480, (b - a - i) / 480); voz[a + i] = voz[a + i] * (1 - g) + (y[i] ?? 0) * g; } }
 // corta no ponto de menor energia perto da marca
 const rms = (c, j = 240) => { let s = 0; for (let i = c - j; i < c + j; i++) s += (voz[i] ?? 0) ** 2; return s; };
 const cortes = L.pausas.map(([t, p]) => { let m = Infinity, k = 0; for (let c = Math.round((t - .05) * SR); c < (t + .04) * SR; c += 48) { const e = rms(c); if (e < m) { m = e; k = c; } } return [k, Math.round(p * SR)]; });
@@ -23,6 +26,8 @@ const ev = Object.fromEntries(Object.entries(L.eventos).map(([k, v]) => [k, map(
 const fx = new Float32Array(N); const cache = {};
 // 5º campo opcional: evento em que um efeito em laço termina (entra e sai com passagem)
 for (const [n, e, d, g, ate] of L.efeitos) { const s = cache[n] ??= (() => { const x = lePcm(arq(n)); let m = 0; for (const v of x) m = Math.max(m, Math.abs(v)); return x.map(v => v / m); })(); const o = Math.round((ev[e] + d) * SR); const n2 = ate ? Math.round(ev[ate] * SR) - o : s.length; for (let i = 0; i < n2; i++) if (o + i >= 0 && o + i < N) fx[o + i] += s[i % s.length] * g * .5 * (ate ? Math.min(1, i / (.3 * SR), (n2 - i) / (.9 * SR)) : 1); }
+// "assinatura": [evento, atraso, volume, velocidade]. A velocidade muda o andamento e mantém as notas
+for (const [e, d, g, vel] of L.assinatura ?? []) { const w = path.join(TMP, 'ass.wav'); roda('ffmpeg', ['-y', '-v', 'error', '-i', arq('assinatura'), '-af', `atempo=${vel}`, w]); const s = lePcm(w); let m = 0; for (const v of s) m = Math.max(m, Math.abs(v)); const o = Math.round((ev[e] + d) * SR); for (let i = 0; i < s.length; i++) if (o + i >= 0 && o + i < N) fx[o + i] += s[i] / m * g * .5; }
 wav(fx, path.join(TMP, 'fx.wav'));
 // trilha baixa antes da cripta, volta com a legião e assenta na votação
 const curva = ks => { const k = ks.map(([e, d, v]) => [ev[e] + d, v]); return `volume='${k.slice(1).reduceRight((r, [t1, v1], i) => `if(lt(t,${t1}),${k[i][1]}+(${v1 - k[i][1]})*max(0,t-(${k[i][0]}))/${t1 - k[i][0]},${r})`, `${k.at(-1)[1]}`)}':eval=frame`; };

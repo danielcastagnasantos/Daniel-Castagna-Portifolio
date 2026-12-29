@@ -1,0 +1,46 @@
+{
+  "codigo": "EP03",
+  "titulo": "Com a minha boca",
+  "vida": {
+    "atual": 4,
+    "max": 100
+  },
+  "exercito": {
+    "disponiveis": 3472,
+    "sobComando": 0
+  },
+  "escolheram": {
+    "letra": "C",
+    "texto": "Jogar o dado dele"
+  },
+  "pergunta": "O QUE EU FAÇO?",
+  "chamada": "COMENTA SÓ A LETRA",
+  "regras": [
+    "SÓ VALE VOTO DE QUEM ME SEGUE",
+    "A MAIS VOTADA VIRA O EP04"
+  ],
+  "opcoes": [
+    {
+      "letra": "A",
+      "texto": "Atacar o meu corpo",
+      "custo": "Posso nunca mais voltar",
+      "icone": "soco"
+    },
+    {
+      "letra": "B",
+      "texto": "Mandar prender todos",
+      "custo": "Até a minha irmã",
+      "icone": "grade"
+    },
+    {
+      "letra": "C",
+      "texto": "Botar a coroa nele",
+      "custo": "Ele volta a mandar",
+      "icone": "coroa"
+    }
+  ],
+  "capa": {
+    "titulo": "ELE ROUBOU MEU CORPO",
+    "selo": "EP03"
+  }
+}

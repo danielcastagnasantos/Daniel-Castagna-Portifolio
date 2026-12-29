@@ -1,0 +1,223 @@
+{
+  "versao": 2,
+  "episodio": "EP03",
+  "titulo": "Com a minha boca",
+  "decisao": {
+    "episodio": "EP02",
+    "letra": "C",
+    "texto": "Jogar o dado dele",
+    "custo": "Pode dar qualquer coisa"
+  },
+  "estadoAnterior": {
+    "protagonista": {
+      "id": "nilo",
+      "idade": 18,
+      "nivel": 1,
+      "classe": "Monarca das Almas",
+      "vida": [
+        4,
+        100
+      ],
+      "mana": [
+        25,
+        30
+      ],
+      "xp": 25,
+      "ferimentos": [
+        "golpe de espada"
+      ]
+    },
+    "inventario": [
+      "roupa de cerimônia",
+      "pedrinha (arma comum, dano 1)"
+    ],
+    "magia": [
+      "Vincular alma (o último golpe tem que ser do Nilo)"
+    ],
+    "exercito": {
+      "disponiveis": 3472,
+      "sobComando": 0
+    },
+    "relacoes": {
+      "ivo": "melhor amigo, deixou o guarda com 1 de vida para o Nilo dar o último golpe",
+      "lia": "irmã, maga de fogo, enganou o rei e virou a fogueira contra ele",
+      "rei": "caído com 1 de vida, já foi um jogador como o Nilo",
+      "capitao": "levou uma cabeça de elmo na cara e procura os três",
+      "guarda sem cabeça": "primeiro soldado do Nilo, obedece e não fala"
+    },
+    "vivos": [
+      "nilo",
+      "lia",
+      "ivo",
+      "rei"
+    ],
+    "mortos": [],
+    "localizacao": "Pátio do castelo à noite, sacada em ruínas",
+    "dividas": [
+      "Nilo deve a vida a Ivo"
+    ],
+    "pistas": [
+      "O dado chegou em uma caixa sem remetente",
+      "Mural atrás do trono mostra o antigo monarca",
+      "O exército já estava disponível para Nilo",
+      "A primeira ordem custa a alma do Ivo",
+      "O rei tem um dado igual ao que trouxe os três",
+      "O rei já foi um jogador",
+      "Quem mata o rei fica no lugar dele"
+    ],
+    "consequencias": [
+      "Doze guardas reais seguem no castelo",
+      "Ivo se opôs à ordem do rei",
+      "O capitão viu o guarda sem cabeça obedecer ao Nilo",
+      "O pátio pegou fogo e a sacada caiu"
+    ]
+  },
+  "eventos": [
+    {
+      "id": "ep03-01",
+      "tipo": "rolagem",
+      "quem": "rei",
+      "valor": 7,
+      "nota": "O dado do rei caiu no 7, abaixo de 11. Some depois de usado: não dá para jogar de novo."
+    },
+    {
+      "id": "ep03-02",
+      "tipo": "troca",
+      "quem": "nilo",
+      "valor": "corpo do rei",
+      "nota": "Nilo e o rei trocaram de corpo. O corpo do rei tem 1 de vida; o do Nilo, 4."
+    },
+    {
+      "id": "ep03-03",
+      "tipo": "engano",
+      "quem": "lia",
+      "valor": "abraçou o corpo do Nilo",
+      "nota": "Lia acha que o rei é o irmão. Ouve a voz do rei quando o Nilo fala."
+    },
+    {
+      "id": "ep03-04",
+      "tipo": "revelacao",
+      "quem": "rei",
+      "valor": "tem as memórias do Nilo",
+      "nota": "Contou o final do segredo do vaso da mãe, então segredo de família não prova nada."
+    },
+    {
+      "id": "ep03-05",
+      "tipo": "obediencia",
+      "quem": "guarda sem cabeça",
+      "valor": "segue o corpo",
+      "nota": "Ajoelhou para o corpo do Nilo. Quem está no corpo do Nilo manda no soldado."
+    },
+    {
+      "id": "ep03-06",
+      "tipo": "ameaca",
+      "quem": "lia",
+      "valor": "fogo na mão",
+      "nota": "O rei mandou a Lia acabar com o corpo do rei. Ela não sabe que quem mata o rei fica no lugar dele."
+    }
+  ],
+  "estadoFinal": {
+    "protagonista": {
+      "id": "nilo",
+      "idade": 18,
+      "nivel": 1,
+      "classe": "Monarca das Almas",
+      "vida": [
+        4,
+        100
+      ],
+      "mana": [
+        25,
+        30
+      ],
+      "xp": 25,
+      "ferimentos": [
+        "golpe de espada"
+      ]
+    },
+    "inventario": [
+      "roupa de cerimônia",
+      "pedrinha (arma comum, dano 1)"
+    ],
+    "magia": [
+      "Vincular alma (o último golpe tem que ser do Nilo)"
+    ],
+    "exercito": {
+      "disponiveis": 3472,
+      "sobComando": 0
+    },
+    "relacoes": {
+      "ivo": "melhor amigo, deixou o guarda com 1 de vida para o Nilo dar o último golpe",
+      "lia": "irmã, maga de fogo, acha que o Nilo é o rei e está com fogo na mão",
+      "rei": "no corpo do Nilo, com a voz e as memórias dele",
+      "capitao": "levou uma cabeça de elmo na cara e procura os três",
+      "guarda sem cabeça": "obedece ao corpo do Nilo, então serve ao rei"
+    },
+    "vivos": [
+      "nilo",
+      "lia",
+      "ivo",
+      "rei"
+    ],
+    "mortos": [],
+    "localizacao": "Pátio do castelo à noite, sacada em ruínas",
+    "dividas": [
+      "Nilo deve a vida a Ivo"
+    ],
+    "pistas": [
+      "O dado chegou em uma caixa sem remetente",
+      "Mural atrás do trono mostra o antigo monarca",
+      "O exército já estava disponível para Nilo",
+      "A primeira ordem custa a alma do Ivo",
+      "O rei tem um dado igual ao que trouxe os três",
+      "O rei já foi um jogador",
+      "Quem mata o rei fica no lugar dele",
+      "O rei tem as memórias do Nilo",
+      "Soldado vinculado obedece ao corpo, não à alma"
+    ],
+    "consequencias": [
+      "Doze guardas reais seguem no castelo",
+      "Ivo se opôs à ordem do rei",
+      "O capitão viu o guarda sem cabeça obedecer ao Nilo",
+      "O pátio pegou fogo e a sacada caiu",
+      "Lia não sabe que quem mata o rei fica no lugar dele",
+      "O dado do rei sumiu depois da troca"
+    ],
+    "corpos": {
+      "nilo": "corpo do rei, 1 de vida",
+      "rei": "corpo do Nilo, 4 de vida"
+    }
+  },
+  "rolagens": [
+    {
+      "id": "dado-do-rei",
+      "dado": "D20",
+      "dificuldade": 11,
+      "efeitos": {
+        "sucesso": "os dois trocam de corpo e o que é da alma vai com a alma: o soldado continua obedecendo o Nilo",
+        "falha": "os dois trocam de corpo e o soldado obedece ao corpo: passa a servir o rei"
+      },
+      "valor": 7,
+      "sucesso": false
+    }
+  ],
+  "votacao": {
+    "status": "aberta",
+    "prazo": {
+      "publicacao": null,
+      "regra": "até as 15h do dia seguinte à publicação",
+      "fuso": "America/Sao_Paulo"
+    },
+    "opcoes": {
+      "A": "Atacar o meu corpo",
+      "B": "Mandar prender todos",
+      "C": "Botar a coroa nele"
+    },
+    "custos": {
+      "A": "Posso nunca mais voltar",
+      "B": "Até a minha irmã",
+      "C": "Ele volta a mandar"
+    },
+    "resultado": null
+  }
+}

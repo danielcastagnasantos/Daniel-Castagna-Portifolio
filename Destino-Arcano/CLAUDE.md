@@ -15,6 +15,17 @@ Série vertical de RPG "você decide". Universo, voz e trilha próprios: não mi
 4. Produza inteiro, confira e entregue sem esperar aprovação.
 5. Escreva as três aberturas do seguinte em `campanha/privado/` e, no roteiro novo, compare o gráfico de retenção com o anterior nos mesmos segundos.
 
+## Molde do EP03 em diante (decisão do dono, com os dados do EP01 e do EP02)
+Os dois primeiros tinham 100 a 110 s e pararam em cerca de 1.600 views. Em cada votação uma das opções quase não recebeu voto. Onde este bloco discordar do resto do arquivo, vale este bloco.
+1. Duração: 45 a 65 s, contando a votação. Corte cena, nunca o respiro nem a velocidade da voz.
+2. Gancho nos 3 primeiros segundos, já no meio da tensão ("O dado caiu… e o rei sorriu."). Nenhum contexto antes do conflito.
+3. As três opções dividem de verdade: uma corajosa e cara, uma segura e covarde, uma maluca e tentadora. Cada uma tem custo e um defensor possível. Se uma for a "certa óbvia", ou se o público pensar em uma saída melhor que não está na lista, feche essa saída na história ou reescreva.
+4. Chamada falada, no menu e na legenda: "Comenta só a letra. Só vale voto de quem me segue. A mais votada vira o EPxx."
+5. Legenda curta: gancho emocional da cena, opções A/B/C uma por linha, chamada. No máximo cinco hashtags: #animação #historinha #rpg #escolhas #vocedecide.
+6. Comentário fixado: "Eu começo: [letra]. E você, A, B ou C?"
+7. Áudio-assinatura da série em todo vídeo (`assinatura` em `config/audio.json`), com a velocidade ajustada ao tema.
+8. Horário de teste: 19h, America/Sao_Paulo (o EP02 saiu às 6h15).
+
 ## Roteiro
 Duas lições. No EP01 o gancho funcionou e a maior perda veio na volta "1 hora antes". A primeira versão do EP02 foi reprovada com "não me deu nem vontade de assistir": corredor escuro, gente lendo painel, regra em cima de regra, Nilo só apanhando, nada engraçado e votação só com perda. Vale do EP02 em diante:
 - A história cabe em uma frase que dá vontade de ver: "um minuto, a irmã na fogueira e uma pedrinha". Se a frase precisa do episódio anterior ou de uma regra para fazer sentido, troque a ideia antes de escrever.
@@ -27,13 +38,13 @@ Duas lições. No EP01 o gancho funcionou e a maior perda veio na volta "1 hora 
 - A cada 8 segundos algo muda. Entre uma cena e outra cabe "mas" ou "por isso"; se só cabe "e aí", reescreva.
 - Teste do corte: tire a cena; se a história continua fazendo sentido, ela sai.
 - Na votação as três letras dão vontade de escolher e cada uma cobra um preço. Uma frase por letra, chamada, fim. Nada depois da chamada.
-- Alvo de 70 a 90 s, com respiro. Passe disso, até uns 100 s, só se cada trecho tiver virada. Encurtar é tirar cena, nunca acelerar a voz.
+- Alvo de 45 a 65 s, com respiro. Encurtar é tirar cena, nunca acelerar a voz.
 - Antes de gerar a voz, escreva a lista de viradas com os segundos, confira estas regras e releia só as cinco primeiras frases como quem nunca viu a série.
 
 ## Produção
 - Visual 100% por código. ElevenLabs só para áudio: voz, trilha e efeitos. Não comprar créditos nem planos. Não repetir geração sem conferir se a anterior saiu.
 - Voz do Nilo e origem dos sons: `config/audio.json`. Mesma voz para falas citadas.
-- 1080×1920, 60 FPS, H.264 yuv420p, AAC 48 kHz, 60 a 120 s. O EP01 abre no golpe, volta "1 hora antes" e termina na votação (1min50). As versões anteriores estão em `versao-1/` (82 s) e `versao-2/` (56 s). O EP02 é "Uma pedrinha" (1min40); a versão reprovada está em `EP02/versao-1/`.
+- 1080×1920, 60 FPS, H.264 yuv420p, AAC 48 kHz, 45 a 65 s a partir do EP03. O EP01 abre no golpe, volta "1 hora antes" e termina na votação (1min50). As versões anteriores estão em `versao-1/` (82 s) e `versao-2/` (56 s). O EP02 é "Uma pedrinha" (1min40); a versão reprovada está em `EP02/versao-1/`.
 - Ritmo com respiro: a versão de 56 s foi reprovada por parecer apressada. Voz em ritmo de conversa, sem acelerar, com pausa de verdade nas viradas, e cada ideia com a sua cena.
 - Antes de desenhar algo novo, procure em `src/plano.ts`, `src/fx/`, `src/pecas/`, `src/ui/` e `src/cenarios/`: porta que derrete, bolha de lembrança, legião, fogueira, bola de fogo, explosão, tocha, pedrinha, soldado sem cabeça, relógio, barra de chefe e pátio do castelo já existem.
 - Personagens só pelo rig: `src/personagens/elenco.tsx` + poses com `atuar()`. A marca fica na palma DIREITA do Nilo (braço N). Proteja a identidade: não mude rosto, cabelo ou cores.
@@ -51,7 +62,7 @@ Duas lições. No EP01 o gancho funcionou e a maior perda veio na volta "1 hora 
 ## Entrega
 Só três coisas: vídeo completo com música, capa e legenda do post com hashtags. Não enviar prévia nem versão sem música.
 - O pedido de voto é só a letra, na fala, no menu e no post. Nunca pedir o motivo.
-- Hashtags de descoberta primeiro (#animação #historinha), nunca só o nome da série.
+- Legenda, hashtags e comentário fixado seguem o molde do EP03.
 - Junto do post vai `comentario-fixado.txt`: o próprio perfil vota primeiro, em uma frase.
 
 ## Limites
