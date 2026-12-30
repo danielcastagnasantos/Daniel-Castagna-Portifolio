@@ -6,3 +6,6 @@ cinema/painel/
 # o modelo do carro tem 171 MB; ver CREDITOS.md
 cinema/*.blend
 __pycache__/
+
+# quadros do objeto 3D (refaça com objetos/mascaras.cjs e objetos/objeto.py)
+public/objeto/

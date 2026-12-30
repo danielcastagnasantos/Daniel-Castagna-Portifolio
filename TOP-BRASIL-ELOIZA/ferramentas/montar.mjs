@@ -3,6 +3,7 @@
  *   npm run comercial                                 (vídeo)
  *   npm run comercial -- --quadros=20,104,195 --pasta=out/provas   (só imagens de conferência)
  *   npm run comercial -- --consultora=thays         (mesma peça, outra consultora)
+ *   npm run comercial -- --consultora=thays --filme=Story --saida="../Vídeos finalizados/Top Brasil/Thays/TopBrasil_Thays_UltimoDia.mp4"
  */
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
@@ -13,14 +14,15 @@ import { openBrowser, renderFrames, renderStill, selectComposition } from "@remo
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".."), o = { quadros: "", pasta: "out/provas", processos: "3", publico: "public", filme: "Comercial", saida: "", consultora: "eloiza" };
 for (const a of process.argv.slice(2)) { const [k, v] = a.replace(/^--/, "").split("="); o[k] = v; }
-const NOME = o.consultora[0].toUpperCase() + o.consultora.slice(1), SOM = o.consultora === "eloiza" ? "comercial" : `comercial-${o.consultora}`;
+const NOME = o.consultora[0].toUpperCase() + o.consultora.slice(1), SOM = o.filme === "Story" ? "anonovo" : o.consultora === "eloiza" ? "comercial" : `comercial-${o.consultora}`;
 o.saida ||= `../Vídeos finalizados/Top Brasil/${NOME}/TopBrasil_${NOME}_Premium.mp4`;
 const nav = { browserExecutable: process.env.TB_CHROMIUM || null, chromiumOptions: { gl: process.env.TB_GL || null } };
 const serveUrl = await bundle({ entryPoint: path.join(RAIZ, "src/index.ts"), publicDir: path.resolve(RAIZ, o.publico), symlinkPublicDir: true }), puppeteerInstance = await openBrowser("chrome", { ...nav, logLevel: "error" });
 const comum = { serveUrl, puppeteerInstance, inputProps: { som: false, consultora: o.consultora }, logLevel: "error", timeoutInMilliseconds: 120000, ...nav }, composition = await selectComposition({ ...comum, id: o.filme });
 if (o.quadros) {
   fs.mkdirSync(path.join(RAIZ, o.pasta), { recursive: true });
-  await Promise.all(o.quadros.split(",").map(Number).map((frame) => renderStill({ ...comum, composition, frame, imageFormat: "png", output: path.join(RAIZ, o.pasta, `${String(frame).padStart(4, "0")}.png`) })));
+  const fila = o.quadros.split(",").map(Number);
+  await Promise.all([0, 1, 2].map(async () => { for (let frame; (frame = fila.shift()) !== undefined; ) await renderStill({ ...comum, composition, frame, imageFormat: "png", output: path.join(RAIZ, o.pasta, `${String(frame).padStart(4, "0")}.png`) }); }));
   await puppeteerInstance.close({ silent: true });
 } else {
   const tmp = path.join(RAIZ, `out/${o.filme}-${o.consultora}`), alvo = path.resolve(RAIZ, o.saida); fs.rmSync(tmp, { recursive: true, force: true }); fs.mkdirSync(tmp, { recursive: true }); fs.mkdirSync(path.dirname(alvo), { recursive: true });
