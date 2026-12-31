@@ -1,7 +1,7 @@
 {
   "versao": 2,
   "episodio": "EP03",
-  "titulo": "Com a minha boca",
+  "titulo": "Nem doeu",
   "decisao": {
     "episodio": "EP02",
     "letra": "C",
@@ -82,38 +82,31 @@
     },
     {
       "id": "ep03-02",
-      "tipo": "troca",
+      "tipo": "protecao",
       "quem": "nilo",
-      "valor": "corpo do rei",
-      "nota": "Nilo e o rei trocaram de corpo. O corpo do rei tem 1 de vida; o do Nilo, 4."
+      "valor": "nenhum golpe tira vida",
+      "nota": "Doze espadas, a machadada do capitão e a surra dos guardas não tiram nada dos 4 de vida do Nilo."
     },
     {
       "id": "ep03-03",
-      "tipo": "engano",
+      "tipo": "dor-desviada",
       "quem": "lia",
-      "valor": "abraçou o corpo do Nilo",
-      "nota": "Lia acha que o rei é o irmão. Ouve a voz do rei quando o Nilo fala."
+      "valor": "de 100 para 1",
+      "nota": "Todo golpe no Nilo saía da vida da irmã, a última pessoa que ele encostou antes do dado cair. Ela não avisou porque ele estava ganhando."
     },
     {
       "id": "ep03-04",
       "tipo": "revelacao",
-      "quem": "rei",
-      "valor": "tem as memórias do Nilo",
-      "nota": "Contou o final do segredo do vaso da mãe, então segredo de família não prova nada."
+      "quem": "nilo",
+      "valor": "a dor vai para a última pessoa tocada",
+      "nota": "Encostar em outra pessoa muda quem recebe o próximo golpe."
     },
     {
       "id": "ep03-05",
-      "tipo": "obediencia",
-      "quem": "guarda sem cabeça",
-      "valor": "segue o corpo",
-      "nota": "Ajoelhou para o corpo do Nilo. Quem está no corpo do Nilo manda no soldado."
-    },
-    {
-      "id": "ep03-06",
       "tipo": "ameaca",
-      "quem": "lia",
-      "valor": "fogo na mão",
-      "nota": "O rei mandou a Lia acabar com o corpo do rei. Ela não sabe que quem mata o rei fica no lugar dele."
+      "quem": "guardas",
+      "valor": "flechas no ar",
+      "nota": "Os guardas soltaram todas as flechas no Nilo. Ele ainda consegue encostar em uma pessoa antes de elas chegarem."
     }
   ],
   "estadoFinal": {
@@ -148,10 +141,10 @@
     },
     "relacoes": {
       "ivo": "melhor amigo, deixou o guarda com 1 de vida para o Nilo dar o último golpe",
-      "lia": "irmã, maga de fogo, acha que o Nilo é o rei e está com fogo na mão",
-      "rei": "no corpo do Nilo, com a voz e as memórias dele",
-      "capitao": "levou uma cabeça de elmo na cara e procura os três",
-      "guarda sem cabeça": "obedece ao corpo do Nilo, então serve ao rei"
+      "lia": "irmã, maga de fogo, ficou com 1 de vida por levar os golpes do Nilo calada",
+      "rei": "caído com 1 de vida, ao alcance da mão do Nilo",
+      "capitao": "viu que nada machuca o Nilo e mandou soltar as flechas",
+      "guarda sem cabeça": "primeiro soldado do Nilo, obedece e não fala"
     },
     "vivos": [
       "nilo",
@@ -172,21 +165,22 @@
       "O rei tem um dado igual ao que trouxe os três",
       "O rei já foi um jogador",
       "Quem mata o rei fica no lugar dele",
-      "O rei tem as memórias do Nilo",
-      "Soldado vinculado obedece ao corpo, não à alma"
+      "Quando o Nilo é atingido, quem sofre é a última pessoa que ele encostou",
+      "Encostar em outra pessoa muda quem sofre"
     ],
     "consequencias": [
       "Doze guardas reais seguem no castelo",
       "Ivo se opôs à ordem do rei",
       "O capitão viu o guarda sem cabeça obedecer ao Nilo",
       "O pátio pegou fogo e a sacada caiu",
-      "Lia não sabe que quem mata o rei fica no lugar dele",
-      "O dado do rei sumiu depois da troca"
+      "A Lia está com 1 de vida",
+      "O dado do rei sumiu depois de usado",
+      "As flechas ainda estão no ar"
     ],
-    "corpos": {
-      "nilo": "corpo do rei, 1 de vida",
-      "rei": "corpo do Nilo, 4 de vida"
-    }
+    "vidaLia": [
+      1,
+      100
+    ]
   },
   "rolagens": [
     {
@@ -194,8 +188,8 @@
       "dado": "D20",
       "dificuldade": 11,
       "efeitos": {
-        "sucesso": "os dois trocam de corpo e o que é da alma vai com a alma: o soldado continua obedecendo o Nilo",
-        "falha": "os dois trocam de corpo e o soldado obedece ao corpo: passa a servir o rei"
+        "sucesso": "nenhum golpe machuca o Nilo e ninguém paga por isso",
+        "falha": "nenhum golpe machuca o Nilo, mas a dor vai inteira para a última pessoa que ele encostou"
       },
       "valor": 7,
       "sucesso": false
@@ -209,14 +203,14 @@
       "fuso": "America/Sao_Paulo"
     },
     "opcoes": {
-      "A": "Atacar o meu corpo",
-      "B": "Mandar prender todos",
-      "C": "Botar a coroa nele"
+      "A": "Encostar em mim mesmo",
+      "B": "Encostar no Ivo",
+      "C": "Encostar no rei"
     },
     "custos": {
-      "A": "Posso nunca mais voltar",
-      "B": "Até a minha irmã",
-      "C": "Ele volta a mandar"
+      "A": "Quem morre sou eu",
+      "B": "Talvez ele não aguente",
+      "C": "Fico no lugar dele"
     },
     "resultado": null
   }

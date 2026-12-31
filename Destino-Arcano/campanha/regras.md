@@ -11,8 +11,8 @@ Cada regra só entra em cena quando afeta uma decisão. O voto define a ação. 
 | Alma vinculada | O último golpe tem que ser do Nilo; quem ajudou antes não importa. O derrotado levanta como soldado dele, obedece, não fala e não volta à vida. A cabeça pode cair que ele continua. |
 | Exército da cripta | 3.472 guerreiros que já estavam no nome do Nilo. A ordem inteira cobra a alma do Ivo. Soldado que o Nilo derrota é dele e não sai dessa conta. |
 | Trono | O rei tem 10.000 de vida e já foi um jogador. Quem mata o rei fica no lugar dele e não volta pra casa. |
-| Dado do rei | Igual ao que trouxe os três. Quem joga aceita o que sair, sem repetir. Usado no EP03, ele some. |
-| Troca de corpo | Cada um leva a alma e fica com a vida, a voz e a idade do corpo novo. Memória fica no corpo: quem entra passa a ler. Soldado vinculado obedece ao corpo. Se um dos corpos morre, a troca não se desfaz. |
+| Dado do rei | Igual ao que trouxe os três. Quem joga aceita o que sair, sem repetir. Usado no EP03 (caiu 7), ele some. |
+| Dor desviada | Efeito do 7 no dado do rei. Nenhum golpe tira vida do Nilo: o dano vai inteiro para a última pessoa que ele encostou. Encostar em outra pessoa muda quem sofre. Se ele encostar em si mesmo, o dano volta para ele. O efeito ainda não tem fim conhecido. |
 | Escolha | Toda opção da votação tira algo de verdade: uma pessoa, uma parte do corpo, um poder ou um segredo. Ela também oferece algo que dá vontade de escolher. O custo está escrito no menu e é cobrado na abertura do episódio seguinte. Não existe opção segura. |
 | Equipamento | Só existe se estiver no inventário do estado. Um item na mão, uma armadura no corpo. |
 | Aliados | Agem por vontade própria e podem recusar um pedido. |

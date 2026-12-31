@@ -1,135 +1,139 @@
 1
-00:00:00,050 --> 00:00:01,496
-O dado caiu…
+00:00:00,050 --> 00:00:01,866
+Doze espadas em mim…
 
 2
-00:00:01,520 --> 00:00:02,706
-e o rei sorriu.
+00:00:02,000 --> 00:00:03,456
+e não doeu NADA!
 
 3
-00:00:02,870 --> 00:00:04,316
-Com a minha boca!
+00:00:03,850 --> 00:00:06,290
+Eu tava preso num jogo, com quatro de vida…
 
 4
-00:00:04,550 --> 00:00:06,016
-A gente trocou de corpo!
+00:00:06,290 --> 00:00:08,106
+e abraçado na minha irmã.
 
 5
-00:00:06,060 --> 00:00:07,740
-Ele ficou com os meus dezoito anos…
+00:00:08,250 --> 00:00:09,370
+Joguei o dado mágico…
 
 6
-00:00:07,740 --> 00:00:10,780
-e eu fiquei com a coroa, a dor nas costas…
+00:00:09,370 --> 00:00:11,166
+e virei IMORTAL!
 
 7
-00:00:10,780 --> 00:00:11,946
-e um de vida.
+00:00:11,370 --> 00:00:13,820
+O capitão me deu uma machadada.
 
 8
-00:00:12,450 --> 00:00:13,730
-A minha irmã correu…
+00:00:13,820 --> 00:00:14,606
+Cócega!
 
 9
-00:00:13,730 --> 00:00:14,986
-e abraçou ele!
+00:00:14,770 --> 00:00:17,460
+Eu ofereci a outra bochecha: “bate aqui, ó!”
 
 10
-00:00:15,230 --> 00:00:16,536
-“Lia, sou eu!”
+00:00:17,460 --> 00:00:18,440
+Os guardas batiam…
 
 11
-00:00:16,590 --> 00:00:18,156
-Só que saiu a voz do rei.
+00:00:18,440 --> 00:00:19,756
+e eu DANÇAVA.
 
 12
-00:00:18,550 --> 00:00:20,080
-Contei um segredo nosso…
+00:00:19,900 --> 00:00:21,046
+“Tá vendo isso, Lia?”
 
 13
-00:00:20,080 --> 00:00:21,666
-e ele terminou a frase!
+00:00:21,830 --> 00:00:23,016
+Ela não respondeu.
 
 14
-00:00:21,840 --> 00:00:23,656
-Ele tava com as minhas memórias.
+00:00:23,480 --> 00:00:24,690
+Tava de joelhos.
 
 15
-00:00:23,870 --> 00:00:25,356
-Chamei o meu soldado.
+00:00:24,690 --> 00:00:25,976
+Com UM de vida.
 
 16
-00:00:25,410 --> 00:00:26,396
-Ele ajoelhou…
+00:00:26,400 --> 00:00:27,730
+Cada golpe em mim…
 
 17
-00:00:26,430 --> 00:00:27,256
-pro outro.
+00:00:27,730 --> 00:00:28,906
+tava doendo NELA.
 
 18
-00:00:27,640 --> 00:00:30,376
-Aí o rei falou, com a minha voz: “Lia…
+00:00:29,460 --> 00:00:31,926
+A dor ia pra última pessoa que eu encostei.
 
 19
-00:00:30,630 --> 00:00:31,696
-acaba com ele.”
+00:00:32,310 --> 00:00:33,916
+“Por que você não gritou?!”
 
 20
-00:00:32,270 --> 00:00:34,996
-Só que quem mata o rei fica no lugar dele.
+00:00:34,040 --> 00:00:35,686
+“Porque você tava ganhando.”
 
 21
-00:00:35,230 --> 00:00:36,166
-Pra sempre.
+00:00:36,340 --> 00:00:38,556
+Aí os guardas soltaram as flechas.
 
 22
-00:00:36,400 --> 00:00:37,796
-E ela não sabia!
+00:00:38,580 --> 00:00:39,486
+TODAS em mim.
 
 23
-00:00:38,020 --> 00:00:39,636
-O fogo já tava na mão dela…
+00:00:39,930 --> 00:00:42,256
+Dava tempo de encostar em mais uma pessoa.
 
 24
-00:00:39,740 --> 00:00:41,206
-e eu tinha um segundo.
+00:00:42,650 --> 00:00:44,630
+Letra A: encosto em mim mesmo.
 
 25
-00:00:41,680 --> 00:00:44,300
-Letra A: eu ataco o meu próprio corpo.
+00:00:44,630 --> 00:00:45,560
+E quem morre…
 
 26
-00:00:44,300 --> 00:00:46,246
-Se ele morrer, eu nunca volto.
+00:00:45,560 --> 00:00:46,216
+sou eu.
 
 27
-00:00:46,520 --> 00:00:49,010
-Letra B: eu mando prender todo mundo.
+00:00:46,380 --> 00:00:49,050
+Letra B: encosto no Ivo, meu melhor amigo.
 
 28
-00:00:49,010 --> 00:00:50,106
-Até a minha irmã.
+00:00:49,050 --> 00:00:50,010
+Ele é forte…
 
 29
-00:00:50,500 --> 00:00:52,690
-Letra C: eu boto a coroa nele.
+00:00:50,010 --> 00:00:51,006
+talvez aguente.
 
 30
-00:00:52,690 --> 00:00:53,980
-Ele fica preso no trono…
+00:00:51,400 --> 00:00:53,396
+Letra C: encosto no rei.
 
 31
-00:00:53,980 --> 00:00:55,596
-e volta a mandar em tudo.
+00:00:53,470 --> 00:00:54,350
+Ele morre…
 
 32
-00:00:55,860 --> 00:00:57,086
-Comenta só a letra.
+00:00:54,350 --> 00:00:56,096
+e eu fico preso no lugar dele.
 
 33
-00:00:57,120 --> 00:00:58,866
-Só vale voto de quem me segue.
+00:00:56,440 --> 00:00:57,596
+Comenta só a letra.
 
 34
-00:00:58,940 --> 00:01:01,016
+00:00:57,620 --> 00:00:59,356
+Só vale voto de quem me segue.
+
+35
+00:00:59,400 --> 00:01:01,396
 A mais votada vira o episódio quatro.

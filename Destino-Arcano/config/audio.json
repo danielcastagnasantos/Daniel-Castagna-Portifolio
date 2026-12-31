@@ -103,17 +103,22 @@
   "ep03": {
     "flow": "dMdia82Ugr8cYCMyX6rr",
     "voz": {
-      "geracao": "cUoXyfWikTU2EBz6XtFM",
-      "alternativa": "Ntm2PDuK5sSI6yMNIVDI",
-      "nota": "ritmo original. \"Lia, sou eu!\" é a mesma voz com tom mais grave (tons, no linha.json)"
+      "geracao": "MRYON00eQqQpRu1inlzp",
+      "alternativa": "83K6lGPpTVW18g14ROnY",
+      "nota": "ritmo original; frases sussurradas sobem no mix (ganhos, no linha.json)"
     },
     "trilha": {
       "modelo": "eleven_music_v2_5",
+      "danca": "Mzo9Xw8QModbL5LHks6A",
+      "nela": "Z1nRQzqOLPpCQ5ph4mCw",
       "troca": "ddT5tFK4N6mKuf2d8gaV",
       "votacao": "a mesma do EP01"
     },
     "efeitos": {
-      "tchum": "94gaFaeU6pwLijal7gdg",
+      "doze": "0JQTeRdxbdp2Rkax9hgw",
+      "boing": "ZqBC9FIxfSHdSVwsh2IF",
+      "flechas": "wFJzvJo5If7xdPWqIbv2",
+      "congela": "5xTYWPMd3xvjCyXoLoqI",
       "nota": "os outros vieram do EP01 e do EP02 (origem, no linha.json)"
     }
   }
