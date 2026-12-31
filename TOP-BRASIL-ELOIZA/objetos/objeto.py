@@ -1,12 +1,12 @@
 """Objeto 3D que se transforma: silhuetas viram campos de distância, são extrudadas com borda redonda e fundidas umas nas outras.
-   python objetos/objeto.py MASCARAS SAIDA [--quadros a,b,c] [--parte i/n]     quadros PNG 1080x1920 com transparência, no mesmo relógio do filme"""
+   python objetos/objeto.py MASCARAS SAIDA [--filme anonovo|felizano] [--quadros a,b,c] [--parte i/n]     quadros PNG 1080x1920 com transparência, no mesmo relógio do filme"""
 import json, math, os, sys
 import numpy as np, cv2, numba as nb
 from scipy.ndimage import distance_transform_edt, gaussian_filter
 AQUI = os.path.dirname(os.path.abspath(__file__)); LADO, EXT, LARG, ALT, FPS = 512, 1.15, 1080, 1920, 60
 PIX = 470.0          # pixels por unidade
 CAM = 5.2            # distância da câmera
-NOMES = "vazio bola relogio relogio-d simbolo cinquenta moeda moeda-d pergunta calendario calendario-d a2026 a2027 escudo escudo-d cronometro cronometro-d balao balao-d".split()
+NOMES = "vazio bola relogio relogio-d simbolo cinquenta moeda moeda-d pergunta calendario calendario-d a2026 a2027 escudo escudo-d cronometro cronometro-d balao balao-d coracao saude saude-d amor trofeu trofeu-d n3 n2 n1".split()
 def campo(png):
     m = cv2.imread(png, 0) > 127; k = 2 * EXT / m.shape[0]
     if not m.any(): return np.full((LADO, LADO), 1.5, np.float32)
@@ -88,10 +88,17 @@ def pinta(out, A, B, DA, DB, E, R, esc, ox, oy, cor, corD, jx, jy, peso):
             c0 = ab[0] * L + fr * s0 * (.3 + .7 * ao) + bo; c1 = ab[1] * L + fr * s1 * (.3 + .7 * ao) + bo * .35; c2 = ab[2] * L + fr * s2 * (.3 + .7 * ao) + bo * .08
             out[py, px, 0] += c0 * peso; out[py, px, 1] += c1 * peso; out[py, px, 2] += c2 * peso; out[py, px, 3] += peso
 
-D = json.load(open(f"{AQUI}/../src/anonovo/falas.json")); M = D["marcas"]
+FILME = sys.argv[sys.argv.index("--filme") + 1] if "--filme" in sys.argv else "anonovo"
+D = json.load(open(f"{AQUI}/../src/{FILME}/falas.json")); M = D["marcas"]
 LAR, BR, VD, PT = (.80, .125, .004), (.86, .85, .84), (.015, .56, .115), (.012, .010, .010)
 # (instante, silhueta, detalhe, cor, cor do detalhe, meia espessura, borda, tamanho, y, giro de chegada)
-FASES = [(-1., "relogio", "relogio-d", LAR, BR, .17, .09, .86, 1080, 0.), (M["liberou"], "simbolo", None, BR, BR, .16, .05, .84, 1080, 1.5), (M["oferta"] - .42, "bola", None, BR, LAR, .30, .28, .55, 1050, -1.2),
+if FILME == "felizano":
+  FASES = [(-1., "a2026", None, LAR, BR, .20, .06, .92, 1000, 0.), (M["grato"], "coracao", None, BR, BR, .20, .18, .84, 1100, 1.5), (M["associado"], "bola", None, LAR, BR, .30, .28, .62, 1060, -1.2), (M["marca"], "simbolo", None, LAR, BR, .16, .05, .86, 1120, 1.6),
+    (M["ano"], "a2027", None, LAR, BR, .20, .06, .94, 1000, 1.2), (M["saude"], "saude", "saude-d", BR, LAR, .20, .10, .84, 1100, -1.5), (M["amor"], "amor", None, LAR, BR, .20, .16, .92, 1110, 1.6), (M["conquista"], "trofeu", "trofeu-d", BR, LAR, .18, .08, .90, 1120, -1.6),
+    (M["carro"] - .14, "bola", None, BR, LAR, .30, .28, .0, 1100, 1.), (M["escudo"], "escudo", "escudo-d", LAR, BR, .18, .09, .84, 1120, 1.5), (M["tres"], "n3", None, BR, BR, .24, .08, 1.0, 960, -1.4), (M["dois"], "n2", None, LAR, BR, .24, .08, 1.0, 960, 1.4), (M["um"], "n1", None, BR, BR, .24, .08, 1.0, 960, -1.4),
+    (M["vira"], "a2027", None, LAR, BR, .20, .06, .95, 1150, .9), (M["final"] - .1, "a2027", None, LAR, BR, .20, .06, .84, 650, .35)]
+else:
+  FASES = [(-1., "relogio", "relogio-d", LAR, BR, .17, .09, .86, 1080, 0.), (M["liberou"], "simbolo", None, BR, BR, .16, .05, .84, 1080, 1.5), (M["oferta"] - .42, "bola", None, BR, LAR, .30, .28, .55, 1050, -1.2),
     (M["oferta"], "cinquenta", None, LAR, BR, .20, .06, .95, 960, .8), (M["metade"], "moeda", "moeda-d", LAR, BR, .12, .06, .82, 1100, -1.6), (M["pergunta"], "pergunta", None, BR, BR, .20, .09, .84, 1100, 1.6),
     (M["so"] + .1, "calendario", "calendario-d", BR, LAR, .16, .08, .92, 1130, -1.5), (M["carro"] - .16, "bola", None, BR, LAR, .30, .28, .0, 1100, 1.), (M["ano"] - .12, "a2026", None, LAR, BR, .20, .06, .92, 980, .7),
     (M["vira"], "a2027", None, LAR, BR, .20, .06, .94, 980, -1.7), (M["escudo"] + .02, "escudo", "escudo-d", LAR, BR, .18, .09, .84, 1120, 1.5), (M["corre"], "cronometro", "cronometro-d", BR, LAR, .17, .08, .82, 1120, -1.6), (M["chama"], "balao", "balao-d", VD, BR, .18, .10, .84, 1130, 1.6), (M["final"] - .08, "bola", None, VD, BR, .30, .28, .0, 1100, -1.)]

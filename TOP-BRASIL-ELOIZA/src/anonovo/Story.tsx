@@ -12,23 +12,24 @@ const CENAS: { t: number; cor: Fundo; modo: "onda" | "circulo"; faixa: string; y
 /** o objeto 3D só existe entre estes quadros (no resto ele está encolhido a zero) */
 export const OBJETO = [[0, A.carro - 7], [A.ano - 9, A.final - 3]] as const;
 /** satura os reflexos para o laranja continuar o da marca (o branco não muda) */
-const TOM = "saturate(1.08) brightness(1.09)";
+export const TOM = "saturate(1.08) brightness(1.09)";
 const quadro = (n: number) => staticFile(`objeto/${String(n).padStart(4, "0")}.png`);
 const Objeto: React.FC<{ f: number }> = ({ f }) => OBJETO.some(([a, b]) => f >= a && f <= b) ? <Img src={quadro(f)} style={{ position: "absolute", width: 1080, height: 1920, filter: TOM }} /> : null;
 /** anéis no chão e sombra macia, para o objeto pousar na cena */
-const Chao: React.FC<{ f: number; y: number; cor: string; sombra: string }> = ({ f, y, cor, sombra }) => (
+export const Chao: React.FC<{ f: number; y: number; cor: string; sombra: string }> = ({ f, y, cor, sombra }) => (
   <svg width={1080} height={1920} style={{ position: "absolute" }}>
     <defs><radialGradient id="som"><stop offset="0" stopColor={sombra} stopOpacity={0.5} /><stop offset="1" stopColor={sombra} stopOpacity={0} /></radialGradient></defs>
     <ellipse cx={540} cy={y} rx={380} ry={62} fill="url(#som)" />
     {[0, 1, 2].map((i) => { const k = ((f / 70 + i / 3) % 1 + 1) % 1; return <ellipse key={i} cx={540} cy={y} rx={200 + 360 * k} ry={(200 + 360 * k) * 0.15} fill="none" stroke={cor} strokeWidth={4 * (1 - k) + 1} opacity={0.65 * Math.sin(Math.PI * k)} />; })}
   </svg>
 );
-const Raios: React.FC<{ f: number; t: number; y: number }> = ({ f, t, y }) => { const k = entre(f, t, t + 26, pousa); return (
+export const Raios: React.FC<{ f: number; t: number; y: number }> = ({ f, t, y }) => { const k = entre(f, t, t + 26, pousa); return (
   <svg width={1080} height={1920} style={{ position: "absolute", opacity: 0.5 * k, maskImage: `radial-gradient(circle at 540px ${y}px, #000 0%, transparent ${1000 * k}px)` }}><g transform={`translate(540 ${y}) rotate(${f * 0.35})`}>{Array.from({ length: 16 }, (_, i) => <path key={i} d="M0 0L-105 -1500L105 -1500Z" fill={COR.laranja} opacity={0.55} transform={`rotate(${i * 22.5})`} />)}</g></svg>); };
-const VEICULOS: { n: string; p: string; total: number; t: number; z?: number }[] = [{ n: "CARRO", p: "carro-luz", total: 55, t: A.carro }, { n: "MOTO", p: "moto", total: 78, t: A.moto, z: 0.2 }, { n: "CAMINHÃO", p: "caminhao", total: 78, t: A.caminhao }, { n: "BIKE ELÉTRICA", p: "bike", total: 78, t: A.bike }];
-const Veiculos: React.FC<{ f: number }> = ({ f }) => (
+export type Veiculo = { n: string; p: string; total: number; t: number; z?: number };
+const VEICULOS: Veiculo[] = [{ n: "CARRO", p: "carro-luz", total: 55, t: A.carro }, { n: "MOTO", p: "moto", total: 78, t: A.moto, z: 0.2 }, { n: "CAMINHÃO", p: "caminhao", total: 78, t: A.caminhao }, { n: "BIKE ELÉTRICA", p: "bike", total: 78, t: A.bike }];
+export const Veiculos: React.FC<{ f: number; lista?: Veiculo[]; ate?: number }> = ({ f, lista = VEICULOS, ate = A.ano + 10 }) => (
   <AbsoluteFill style={{ perspective: 1700 }}>
-    {VEICULOS.map(({ n, p, total, t, z = 0 }, i) => { const fim = VEICULOS[i + 1]?.t ?? A.ano + 10, e = entre(f, t - 6, t + 16, pousa), s = i < 3 ? entre(f, fim - 6, fim + 14, vai) : 0; if (e <= 0 || s >= 1) return null; return (
+    {lista.map(({ n, p, total, t, z = 0 }, i) => { const fim = lista[i + 1]?.t ?? ate, e = entre(f, t - 6, t + 16, pousa), s = i < lista.length - 1 ? entre(f, fim - 6, fim + 14, vai) : 0; if (e <= 0 || s >= 1) return null; return (
       <div key={n} style={{ position: "absolute", left: 130, top: 630, width: 820, height: 900, borderRadius: 64, overflow: "hidden", border: "14px solid #fff", boxShadow: "0 50px 90px rgba(80,30,0,.35)", transform: `translateX(${mix(1150, 0, e) - 1150 * s}px) translateZ(${-380 * s}px) rotateY(${mix(-70, 0, e) + 62 * s + 6 * Math.sin(f / 24)}deg) rotateZ(${mix(7, -1.5, e)}deg)` }}>
         <Img src={staticFile(`filme/${p}/${String(Math.min(total - 1, Math.max(0, f - t + 6))).padStart(4, "0")}.jpg`)} style={{ position: "absolute", left: -20, top: "50%", width: 832, transform: `translateY(-50%) scale(${mix(1.2, 1.06, e) + z})`, filter: "brightness(1.22) saturate(1.2)" }} />
       </div>); })}
@@ -37,7 +38,7 @@ const Veiculos: React.FC<{ f: number }> = ({ f }) => (
 const Fita: React.FC<{ f: number; y: number; ang: number; v: number; cor: string; fundo: string; k: number }> = ({ f, y, ang, v, cor, fundo, k }) => (
   <div style={{ position: "absolute", left: -200, width: 1500, top: y, height: 96, background: fundo, transform: `rotate(${ang}deg) translateX(${mix(v > 0 ? -1700 : 1700, 0, k)}px)`, overflow: "hidden", display: "flex", alignItems: "center", boxShadow: "0 12px 34px rgba(0,0,0,.25)" }}><div style={{ whiteSpace: "nowrap", fontFamily: MONT, fontWeight: 900, fontSize: 56, letterSpacing: "0.01em", color: cor, transform: `translateX(${-400 + f * v}px)` }}>{"SÓ HOJE  •  50% NA ADESÃO  •  ".repeat(6)}</div></div>
 );
-const Linha: React.FC<{ a: number; t: number; topo: number; children: React.ReactNode; style?: React.CSSProperties }> = ({ a, t, topo, children, style }) => { const k = entre(a, t, t + 24, pousa); return <div style={{ position: "absolute", left: 0, right: 0, top: topo, display: "flex", justifyContent: "center", alignItems: "center", whiteSpace: "nowrap", lineHeight: 1, opacity: Math.min(1, k * 2.5), transform: `translateY(${mix(70, 0, k)}px)`, filter: k < 0.95 ? `blur(${mix(9, 0, k)}px)` : undefined, ...style }}>{children}</div>; };
+export const Linha: React.FC<{ a: number; t: number; topo: number; children: React.ReactNode; style?: React.CSSProperties }> = ({ a, t, topo, children, style }) => { const k = entre(a, t, t + 24, pousa); return <div style={{ position: "absolute", left: 0, right: 0, top: topo, display: "flex", justifyContent: "center", alignItems: "center", whiteSpace: "nowrap", lineHeight: 1, opacity: Math.min(1, k * 2.5), transform: `translateY(${mix(70, 0, k)}px)`, filter: k < 0.95 ? `blur(${mix(9, 0, k)}px)` : undefined, ...style }}>{children}</div>; };
 /** Fechamento: a oferta inteira e o contato, parados na tela por quase 6 segundos. */
 export const Fechamento: React.FC<{ a: number; f: number }> = ({ a, f }) => {
   const cin = entre(a, 6, 34, pousa), q = 265 + Math.abs(130 - ((a + 60) % 260)), bot = entre(a, 62, 90, pousa), bat = batida(f, 8), golpe = Math.exp(-Math.max(0, f - A.golpe) / 14) * (f >= A.golpe ? 1 : 0), brilho = [entre(a, 120, 165, vai), entre(a, 235, 280, vai)];

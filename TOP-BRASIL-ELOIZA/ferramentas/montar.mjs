@@ -4,6 +4,7 @@
  *   npm run comercial -- --quadros=20,104,195 --pasta=out/provas   (só imagens de conferência)
  *   npm run comercial -- --consultora=thays         (mesma peça, outra consultora)
  *   npm run comercial -- --consultora=thays --filme=Story --saida="../Vídeos finalizados/Top Brasil/Thays/TopBrasil_Thays_UltimoDia.mp4"
+ *   ... --filme=FelizAnoNovo --consultora=eloiza --comum=1190 --de=thays    (reaproveita os quadros iguais já renderizados para outra consultora)
  */
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
@@ -12,9 +13,9 @@ import { fileURLToPath } from "node:url";
 import { bundle } from "@remotion/bundler";
 import { openBrowser, renderFrames, renderStill, selectComposition } from "@remotion/renderer";
 
-const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".."), o = { quadros: "", pasta: "out/provas", processos: "3", publico: "public", filme: "Comercial", saida: "", consultora: "eloiza" };
+const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".."), o = { quadros: "", pasta: "out/provas", processos: "3", publico: "public", filme: "Comercial", saida: "", comum: "0", de: "thays", consultora: "eloiza" };
 for (const a of process.argv.slice(2)) { const [k, v] = a.replace(/^--/, "").split("="); o[k] = v; }
-const NOME = o.consultora[0].toUpperCase() + o.consultora.slice(1), SOM = o.filme === "Story" ? "anonovo" : o.consultora === "eloiza" ? "comercial" : `comercial-${o.consultora}`;
+const NOME = o.consultora[0].toUpperCase() + o.consultora.slice(1), SOM = o.filme === "Story" ? "anonovo" : o.filme === "FelizAnoNovo" ? `felizano-${o.consultora}` : o.consultora === "eloiza" ? "comercial" : `comercial-${o.consultora}`;
 o.saida ||= `../Vídeos finalizados/Top Brasil/${NOME}/TopBrasil_${NOME}_Premium.mp4`;
 const nav = { browserExecutable: process.env.TB_CHROMIUM || null, chromiumOptions: { gl: process.env.TB_GL || null } };
 const serveUrl = await bundle({ entryPoint: path.join(RAIZ, "src/index.ts"), publicDir: path.resolve(RAIZ, o.publico), symlinkPublicDir: true }), puppeteerInstance = await openBrowser("chrome", { ...nav, logLevel: "error" });
@@ -26,7 +27,8 @@ if (o.quadros) {
   await puppeteerInstance.close({ silent: true });
 } else {
   const tmp = path.join(RAIZ, `out/${o.filme}-${o.consultora}`), alvo = path.resolve(RAIZ, o.saida); fs.rmSync(tmp, { recursive: true, force: true }); fs.mkdirSync(tmp, { recursive: true }); fs.mkdirSync(path.dirname(alvo), { recursive: true });
-  await renderFrames({ ...comum, composition, outputDir: tmp, imageFormat: "png", concurrency: Number(o.processos), onStart: () => {}, onFrameUpdate: (n) => { if (n % 60 === 0) console.log(n, "quadros"); } });
+  const igual = Number(o.comum); if (igual) for (const q of fs.readdirSync(path.join(RAIZ, `out/${o.filme}-${o.de}`))) if (Number(q.match(/\d+(?=\.png)/)?.[0] ?? 1e9) < igual) fs.linkSync(path.join(RAIZ, `out/${o.filme}-${o.de}`, q), path.join(tmp, q));
+  await renderFrames({ ...comum, composition, frameRange: igual ? [igual, composition.durationInFrames - 1] : null, outputDir: tmp, imageFormat: "png", concurrency: Number(o.processos), onStart: () => {}, onFrameUpdate: (n) => { if (n % 60 === 0) console.log(n, "quadros"); } });
   await puppeteerInstance.close({ silent: true });
   const nomes = fs.readdirSync(tmp).filter((q) => q.endsWith(".png")).sort(); if (nomes.length !== composition.durationInFrames) throw new Error(`faltam quadros: ${nomes.length}`);
   const padrao = nomes[0].replace(/\d+(?=\.png)/, (d) => `%0${d.length}d`);

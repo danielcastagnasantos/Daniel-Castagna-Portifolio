@@ -9,3 +9,4 @@ __pycache__/
 
 # quadros do objeto 3D (refaça com objetos/mascaras.cjs e objetos/objeto.py)
 public/objeto/
+public/objeto-felizano/

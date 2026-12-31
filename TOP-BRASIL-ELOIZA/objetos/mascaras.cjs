@@ -32,6 +32,14 @@ const saida = process.argv[2], fonte = fs.readFileSync(path.join(__dirname, "../
     faz("cronometro-d", () => { g.lineWidth = 0.07; g.beginPath(); g.arc(0, 0.13, 0.63, 0, 7); g.stroke(); });
     faz("balao", () => { disco(0.02, -0.04, 0.88); g.beginPath(); g.moveTo(-0.8, 0.3); g.lineTo(-0.9, 0.88); g.lineTo(-0.3, 0.76); g.closePath(); g.fill(); g.lineWidth = 0.08; g.stroke(); });
     faz("balao-d", () => { g.translate(0.02, -0.04); g.scale(0.054, 0.054); g.translate(-12, -12); g.fill(new Path2D("M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z")); });
+    const coracao = (x, y, e) => { g.save(); g.translate(x, y); g.scale(e, e); g.beginPath(); g.moveTo(0, 0.86); g.bezierCurveTo(-0.5, 0.5, -0.98, 0.14, -0.98, -0.32); g.bezierCurveTo(-0.98, -0.64, -0.74, -0.86, -0.46, -0.86); g.bezierCurveTo(-0.26, -0.86, -0.09, -0.75, 0, -0.56); g.bezierCurveTo(0.09, -0.75, 0.26, -0.86, 0.46, -0.86); g.bezierCurveTo(0.74, -0.86, 0.98, -0.64, 0.98, -0.32); g.bezierCurveTo(0.98, 0.14, 0.5, 0.5, 0, 0.86); g.fill(); g.restore(); };
+    faz("coracao", () => coracao(0, 0, 1));
+    faz("saude", () => { ret(-0.34, -0.94, 0.68, 1.88, 0.2); ret(-0.94, -0.34, 1.88, 0.68, 0.2); });
+    faz("saude-d", () => linha([[-0.74, 0], [-0.3, 0], [-0.14, -0.3], [0.1, 0.32], [0.26, 0], [0.74, 0]], 0.12));
+    faz("amor", () => { coracao(-0.24, -0.12, 0.8); g.save(); g.translate(0.5, 0.42); g.rotate(0.22); coracao(0, 0, 0.52); g.restore(); });
+    faz("trofeu", () => { g.beginPath(); g.moveTo(-0.56, -0.94); g.lineTo(0.56, -0.94); g.bezierCurveTo(0.56, -0.1, 0.42, 0.24, 0, 0.3); g.bezierCurveTo(-0.42, 0.24, -0.56, -0.1, -0.56, -0.94); g.fill(); g.lineWidth = 0.13; [-1, 1].forEach((l) => { g.beginPath(); g.moveTo(0.5 * l, -0.74); g.bezierCurveTo(1.0 * l, -0.78, 0.98 * l, -0.16, 0.42 * l, -0.12); g.stroke(); }); ret(-0.1, 0.2, 0.2, 0.46, 0.03); ret(-0.34, 0.56, 0.68, 0.16, 0.05); ret(-0.48, 0.7, 0.96, 0.24, 0.07); });
+    faz("trofeu-d", () => { g.beginPath(); for (let i = 0; i < 10; i++) { const a = (i * Math.PI) / 5 - Math.PI / 2, r = i % 2 ? 0.13 : 0.29; g.lineTo(Math.cos(a) * r, -0.42 + Math.sin(a) * r); } g.closePath(); g.fill(); });
+    ["3", "2", "1"].forEach((n) => faz("n" + n, () => texto(n, { alt: 1.96 })));
     return out;
   });
   fs.mkdirSync(saida, { recursive: true });
