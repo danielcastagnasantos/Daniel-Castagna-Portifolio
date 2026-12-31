@@ -27,7 +27,7 @@ const Assinatura: React.FC<{ a: number }> = ({ a }) => {
       <Linha a={a} t={20} topo={964} style={{ fontSize: 47, fontWeight: 600, letterSpacing: "-0.025em", color: COR.claro }}>Saúde, amor e muitas conquistas!</Linha>
       <div style={{ position: "absolute", left: 480, width: 120, height: 6, borderRadius: 3, top: 1054 + y / 2, background: "#fff", opacity: 0.85, transform: `scaleX(${entre(a, 26, 52, pousa)})` }} />
       <Linha a={a} t={34} topo={1098 + y} style={{ fontSize: 44, fontWeight: 500, letterSpacing: "-0.02em", color: "rgba(255,255,255,.92)" }}>É o que desejam</Linha>
-      <Linha a={a} t={42} topo={1160 + y} style={{ fontSize: CONTATO.nome.length > 9 ? 101 : 128, fontWeight: 900, letterSpacing: "-0.03em", height: 112 }}>{CONTATO.nome}</Linha>
+      <Linha a={a} t={42} topo={1160 + y} style={{ fontSize: CONTATO.nome.length > 14 ? 90 : CONTATO.nome.length > 9 ? 101 : 128, fontWeight: 900, letterSpacing: "-0.03em", height: 112 }}>{CONTATO.nome}</Linha>
       <Linha a={a} t={50} topo={1296 + y} style={{ fontSize: 42, fontWeight: 500, letterSpacing: "-0.02em", color: "rgba(255,255,255,.92)" }}>{CONTATO.cargo}</Linha>
       <Linha a={a} t={72} topo={1368 + y}><div style={{ background: COR.laranja, borderRadius: 99, padding: "17px 40px 19px", fontSize: 48, fontWeight: 800, letterSpacing: "-0.03em" }}>e toda a família Top Brasil</div></Linha>
       {tem && <Linha a={a} t={92} topo={1502} style={{ gap: 40 }}><Contato d={WHATSAPP} cor={COR.whatsapp}>{CONTATO.whatsapp}</Contato><Contato d={INSTAGRAM} cor="#fff">{CONTATO.instagram}</Contato></Linha>}
