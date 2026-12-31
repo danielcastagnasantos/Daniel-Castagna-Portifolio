@@ -51,14 +51,14 @@ export const FelizAnoNovo: React.FC<{ som?: boolean }> = ({ som = true }) => {
         <Texto f={f} ate={F.grato - 5} topo={1290} linhas={[{ w: diz(["tá", 1], ["chegando", 2]), tam: 104, cor: tp.fina }, { w: diz(["AO", 3], ["FIM", 4]), tam: 168, peso: 900, cor: tp.forte }]} />
         <Texto f={f} ate={F.associado - 4} topo={320} linhas={[{ w: diz(["E", 5], ["a", 6], ["gente", 7], ["tem", 8]), tam: 92, cor: tl.fina, peso: 700 }, { w: diz(["muito", 9], ["a", 10]), tam: 92, cor: tl.fina, peso: 700 }, { w: diz(["AGRADECER!", 11]), tam: 140, peso: 900, cor: tl.forte }]} />
         <Texto f={f} ate={F.marca - 6} topo={330} linhas={[{ w: diz(["Associado,", 12]), tam: fina, cor: tb.fina }, { w: diz(["OBRIGADO", 13]), tam: 164, peso: 900, cor: tb.forte }]} />
-        <Texto f={f} ate={F.ano - 4} topo={330} linhas={[{ w: diz(["por", 14], ["confiar", 15], ["na", 16]), tam: fina, cor: tb.fina }, { w: diz(["TOP", 17], ["BRASIL!", 18]), tam: 150, peso: 900, cor: tb.forte }]} />
+        <Texto f={f} ate={F.ano - 4} topo={330} linhas={[{ w: diz(["por", 14], ["confiar", 15], ["na", 16]), tam: fina, cor: tb.fina }, { w: diz(["TOP", 17], ["BRASIL!", 18]), tam: 138, peso: 900, cor: tb.forte }]} />
         {/* 2 · os desejos */}
         <Texto f={f} ate={F.saude - 4} topo={500} linhas={[{ w: diz(["Que", 19], ["em", 20]), tam: 150, peso: 800, cor: "#fff" }]} />
         <Texto f={f} ate={F.amor - 4} topo={300} linhas={[{ w: diz(["não", 22], ["falte", 23]), tam: fina, cor: tl.fina, peso: 700 }, { w: diz(["SAÚDE", 24]), tam: 224, peso: 900, cor: tl.forte }]} entrelinha={1.16} />
         <Texto f={f} ate={F.conquista - 4} topo={300} linhas={[{ w: diz(["não", 25], ["falte", 26]), tam: fina, cor: tb.fina }, { w: diz(["AMOR", 27]), tam: 240, peso: 900, cor: tb.forte }]} />
         <Texto f={f} ate={F.carro - 4} topo={330} linhas={[{ w: diz(["e", 28], ["venham", 29], ["muitas", 30]), tam: 92, cor: tl.fina, peso: 700 }, { w: diz(["CONQUISTAS!", 31]), tam: 130, peso: 900, cor: tl.forte }]} />
         <Texto f={f} ate={F.escudo - 4} topo={330} linhas={[{ w: diz(["E", 32], ["em", 33], ["cada", 34]), tam: fina, cor: tb.fina }, { w: diz(["CAMINHO", 35]), tam: 164, peso: 900, cor: tb.forte }]} />
-        <Texto f={f} ate={F.tres - 6} topo={330} linhas={[{ w: diz(["conte", 36], ["com", 37], ["a", 38], ["gente", 39]), tam: 96, cor: tp.fina }, { w: diz(["AO", 40], ["SEU", 41], ["LADO!", 42]), tam: 142, peso: 900, cor: tp.forte }]} />
+        <Texto f={f} ate={F.tres - 6} topo={330} linhas={[{ w: diz(["conte", 36], ["com", 37], ["a", 38], ["gente", 39]), tam: 96, cor: tp.fina }, { w: diz(["AO", 40], ["SEU", 41], ["LADO!", 42]), tam: 122, peso: 900, cor: tp.forte }]} />
         {/* 3 · a virada */}
         <Texto f={f} ate={F.final - 6} topo={420} linhas={[{ w: [{ p: "FELIZ", t: F.vira + 3 }], tam: 218, peso: 900, cor: "#fff" }, { w: [{ p: "ANO", t: F.vira + 32 }, { p: "NOVO!", t: F.vira + 45 }], tam: 154, peso: 900, cor: tp.forte }]} />
         {f >= F.final - 4 && <Assinatura a={f - F.final} />}
