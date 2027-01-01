@@ -125,16 +125,14 @@
   "ep04": {
     "flow": "dMdia82Ugr8cYCMyX6rr",
     "voz": {
-      "geracao": "U2al0efLRyH4YMxDKR2S",
-      "letraA": "0GCagLckRrMynB8zgCMz",
-      "alternativa": "Zd6pFDHQwHD2rlhqo8cs",
-      "nota": "voz.mp3 é a geração inteira com o trecho da letra A regravado e emendado"
+      "nota": "versão de 110 s: voz.mp3 é a segunda tomada inteira (eleven_v4, mesma voz), sem emenda. A da versão de 63 s (geração U2al0efLRyH4YMxDKR2S) ficou só no vídeo de versao-1/"
     },
     "trilha": {
       "modelo": "eleven_music_v2_5",
       "heranca": "KM7An2N64S5ksQATUQC5",
       "adeus": "qeyYw0cShluG8jYMJTwa",
-      "votacao": "a mesma do EP01"
+      "votacao": "a mesma do EP01",
+      "lembrancas": "eleven_music_v2_5, 32 s, feita para a versão de 110 s"
     },
     "efeitos": {
       "barreira": "3pvaWX5QU4QVvEY78tkO",
@@ -142,7 +140,8 @@
       "coroa": "XU2fbqOiUgwIdpDhbrS9",
       "portao": "ONsK5GLnkcicxPipRNYz",
       "amanhecer": "eWYuNQ4CFtUqIJqr83MC",
-      "nota": "os outros vieram dos episódios anteriores (origem, no linha.json)"
+      "nota": "os outros vieram dos episódios anteriores (origem, no linha.json)",
+      "coca": "eleven_text_to_sound_v3, mortos coçando o elmo"
     }
   }
 }

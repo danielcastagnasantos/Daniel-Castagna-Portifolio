@@ -1,135 +1,223 @@
 1
-00:00:00,185 --> 00:00:01,896
-O rei morreu sorrindo.
+00:00:00,169 --> 00:00:03,276
+Minha irmã me olhou e perguntou: “Moço…
 
 2
-00:00:02,440 --> 00:00:03,566
-E a minha irmã…
-
-3
-00:00:03,780 --> 00:00:05,106
-esqueceu quem eu sou.
-
-4
-00:00:05,830 --> 00:00:06,996
-Eu encostei nele…
-
-5
-00:00:07,220 --> 00:00:09,916
-e as flechas que eram pra mim mataram ele.
-
-6
-00:00:10,290 --> 00:00:12,186
-A coroa pulou na minha cabeça!
-
-7
-00:00:12,520 --> 00:00:14,526
-O castelo inteiro ajoelhou.
-
-8
-00:00:14,720 --> 00:00:15,926
-Até os mortos.
-
-9
-00:00:16,480 --> 00:00:18,566
-Peguei a Lia e corri pro portão.
-
-10
-00:00:18,700 --> 00:00:19,576
-Ela passou.
-
-11
-00:00:20,090 --> 00:00:21,096
-Eu, não.
-
-12
-00:00:21,980 --> 00:00:23,736
-O rei não sai do castelo.
-
-13
-00:00:24,000 --> 00:00:24,986
-E quem sai…
-
-14
-00:00:25,040 --> 00:00:26,156
-esquece ele.
-
-15
-00:00:26,710 --> 00:00:27,716
-“Nilo, vem!”
-
-16
-00:00:28,080 --> 00:00:28,796
-“Nilo…?”
-
-17
-00:00:29,300 --> 00:00:29,996
-“Moço…
-
-18
-00:00:30,180 --> 00:00:31,566
+00:00:03,530 --> 00:00:05,006
 por que você tá chorando?”
 
+3
+00:00:05,840 --> 00:00:07,556
+Ela não tava brincando.
+
+4
+00:00:07,790 --> 00:00:09,536
+Ela esqueceu quem eu sou.
+
+5
+00:00:09,930 --> 00:00:11,646
+E a culpa é dessa coroa.
+
+6
+00:00:12,150 --> 00:00:14,066
+Vocês mandaram eu encostar no rei.
+
+7
+00:00:14,460 --> 00:00:15,496
+Eu encostei…
+
+8
+00:00:15,510 --> 00:00:17,956
+e as flechas que eram pra mim mataram ele.
+
+9
+00:00:18,410 --> 00:00:20,246
+O rei morreu SORRINDO.
+
+10
+00:00:20,720 --> 00:00:23,736
+E falou baixinho: “Não faz o que eu fiz.”
+
+11
+00:00:24,580 --> 00:00:26,546
+Aí a coroa dele pulou na minha cabeça!
+
+12
+00:00:26,920 --> 00:00:27,656
+Eu puxei.
+
+13
+00:00:27,860 --> 00:00:28,816
+O Ivo puxou.
+
+14
+00:00:29,080 --> 00:00:30,086
+NÃO SAI!
+
+15
+00:00:30,440 --> 00:00:32,386
+O castelo inteiro ajoelhou.
+
+16
+00:00:32,630 --> 00:00:34,566
+Até o capitão que queria me matar.
+
+17
+00:00:34,960 --> 00:00:36,146
+Eu cocei o nariz…
+
+18
+00:00:36,190 --> 00:00:38,606
+e três mil mortos coçaram junto.
+
 19
-00:00:32,350 --> 00:00:34,426
-Aí eu entendi o sorriso do rei.
+00:00:38,900 --> 00:00:40,416
+Até o que não tem cabeça!
 
 20
-00:00:34,710 --> 00:00:35,836
-Ele tava livre.
+00:00:41,010 --> 00:00:42,996
+Peguei a Lia e corri pro portão.
 
 21
-00:00:36,340 --> 00:00:38,206
-O Ivo segurou o portão.
+00:00:43,170 --> 00:00:44,126
+Ela passou.
 
 22
-00:00:38,290 --> 00:00:39,746
-Dava tempo de UMA ordem.
+00:00:44,650 --> 00:00:45,070
+Eu…
 
 23
-00:00:40,380 --> 00:00:43,080
-Letra A: os mortos quebram o portão.
+00:00:45,070 --> 00:00:45,686
+não.
 
 24
-00:00:43,080 --> 00:00:44,220
-Eu saio com ela…
+00:00:46,290 --> 00:00:47,186
+Tentei correndo.
 
 25
-00:00:44,220 --> 00:00:45,876
-mas viro mais um morto.
+00:00:47,730 --> 00:00:48,746
+Tentei de costas.
 
 26
-00:00:46,130 --> 00:00:48,150
-Letra B: puxo ela de volta.
+00:00:49,130 --> 00:00:50,676
+Tentei fingir que não era eu.
 
 27
-00:00:48,150 --> 00:00:49,340
-Ela lembra de mim…
+00:00:51,260 --> 00:00:53,096
+O rei não sai do castelo.
 
 28
-00:00:49,340 --> 00:00:50,856
-e nunca mais sai daqui.
+00:00:53,460 --> 00:00:54,426
+E quem sai…
 
 29
-00:00:51,220 --> 00:00:53,286
-Letra C: ela vai embora.
+00:00:54,430 --> 00:00:55,566
+esquece ele.
 
 30
-00:00:53,460 --> 00:00:54,156
-Livre…
+00:00:56,220 --> 00:00:58,726
+Primeiro, ela esqueceu o meu aniversário.
 
 31
-00:00:54,280 --> 00:00:55,776
-sem saber que teve um irmão.
+00:00:59,190 --> 00:01:00,966
+Depois, a nossa casa.
 
 32
-00:00:56,250 --> 00:00:57,486
-Comenta só a letra.
+00:01:01,510 --> 00:01:02,306
+Depois…
 
 33
-00:00:57,510 --> 00:00:59,250
-Só vale voto de quem me segue.
+00:01:02,480 --> 00:01:03,246
+o meu nome.
 
 34
-00:00:59,250 --> 00:01:01,466
+00:01:04,100 --> 00:01:06,010
+Eu escrevi NILO na mão dela.
+
+35
+00:01:06,010 --> 00:01:06,986
+O nome sumiu.
+
+36
+00:01:07,540 --> 00:01:08,830
+Puxei a mão dela pra dentro…
+
+37
+00:01:08,830 --> 00:01:10,846
+e ela gritou: “NILO!”
+
+38
+00:01:11,100 --> 00:01:12,286
+A mão escorregou.
+
+39
+00:01:12,660 --> 00:01:13,376
+“Moço…?”
+
+40
+00:01:14,220 --> 00:01:15,996
+Aqui dentro, ela lembra.
+
+41
+00:01:16,090 --> 00:01:17,566
+Lá fora, não.
+
+42
+00:01:18,240 --> 00:01:20,646
+E o portão só abre quando um rei morre.
+
+43
+00:01:20,810 --> 00:01:22,126
+Ele já tava fechando.
+
+44
+00:01:22,590 --> 00:01:24,210
+O Ivo segurou nas costas.
+
+45
+00:01:24,210 --> 00:01:25,886
+Dava tempo de UMA ordem.
+
+46
+00:01:26,380 --> 00:01:28,526
+Letra A: eu puxo a Lia de volta.
+
+47
+00:01:28,570 --> 00:01:29,670
+Ela lembra de mim…
+
+48
+00:01:29,670 --> 00:01:31,356
+mas nunca mais sai daqui.
+
+49
+00:01:31,780 --> 00:01:33,986
+Letra B: eu deixo a Lia ir.
+
+50
+00:01:34,180 --> 00:01:35,216
+Ela fica livre…
+
+51
+00:01:35,330 --> 00:01:37,016
+mas me esquece pra sempre.
+
+52
+00:01:37,580 --> 00:01:40,186
+E o rei falou: não faz o que eu fiz.
+
+53
+00:01:40,700 --> 00:01:42,256
+Só não falou se ele puxou…
+
+54
+00:01:42,420 --> 00:01:43,456
+ou se ele soltou.
+
+55
+00:01:44,070 --> 00:01:45,496
+Comenta A ou B.
+
+56
+00:01:45,580 --> 00:01:47,576
 A mais votada vira o episódio cinco.

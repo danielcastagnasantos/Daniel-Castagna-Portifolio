@@ -10,21 +10,21 @@ Série vertical de RPG "você decide". Universo, voz e trilha próprios: não mi
 ## "EP01 ganhou B, produz o EP02"
 1. `npm run campanha -- resultado EP01 B` (recusa letra inválida; repetir não altera nada).
 2. Crie `campanha/episodios/EP02.json` (com `decisao` = voto do anterior) e `src/episodios/ep02/` (config.json, linha.json, Episodio.tsx, Capa.tsx), registre em `src/Raiz.tsx`. Os testes de `testes/episodios.test.mjs` já valem para ele.
-3. Abra no caos, já com a consequência do voto e o custo cobrado. A história segue dali para a frente, sem voltar no tempo (veja Roteiro). Termine com três novas escolhas e a votação aberta.
+3. Abra no caos, já com a consequência do voto e o custo cobrado. A história segue dali para a frente, sem voltar no tempo (veja Roteiro). Termine com duas novas escolhas (A ou B) e a votação aberta.
    - Toda opção oferece algo bom, cobra algo de verdade e divide opinião. O custo vai em `opcoes[].custo` e aparece no menu quando é narrado. Se uma opção parece segura, reescreva.
 4. Produza inteiro, confira e entregue sem esperar aprovação.
-5. Escreva as três aberturas do seguinte em `campanha/privado/` e, no roteiro novo, compare o gráfico de retenção com o anterior nos mesmos segundos.
+5. Escreva as duas aberturas do seguinte em `campanha/privado/` e, no roteiro novo, compare o gráfico de retenção com o anterior nos mesmos segundos.
 
-## Molde do EP03 em diante (decisão do dono, com os dados do EP01 e do EP02)
-Os dois primeiros tinham 100 a 110 s e pararam em cerca de 1.600 views. Em cada votação uma das opções quase não recebeu voto. Onde este bloco discordar do resto do arquivo, vale este bloco.
-1. Duração: 45 a 65 s, contando a votação. Corte cena, nunca o respiro nem a velocidade da voz.
-2. Gancho nos 3 primeiros segundos, já no meio da tensão ("O dado caiu… e o rei sorriu."). Nenhum contexto antes do conflito.
-3. As três opções dividem de verdade: uma corajosa e cara, uma segura e covarde, uma maluca e tentadora. Cada uma tem custo e um defensor possível. Se uma for a "certa óbvia", ou se o público pensar em uma saída melhor que não está na lista, feche essa saída na história ou reescreva.
-4. Chamada falada, no menu e na legenda: "Comenta só a letra. Só vale voto de quem me segue. A mais votada vira o EPxx."
-5. Legenda curta: gancho emocional da cena, opções A/B/C uma por linha, chamada. No máximo cinco hashtags: #animação #historinha #rpg #escolhas #vocedecide.
-6. Comentário fixado: "Eu começo: [letra]. E você, A, B ou C?"
-7. Áudio-assinatura da série em todo vídeo (`assinatura` em `config/audio.json`), com a velocidade ajustada ao tema.
-8. Horário de teste: 19h, America/Sao_Paulo (o EP02 saiu às 6h15).
+## Molde do EP04 em diante (decisão do dono, comparando com @vocedecideorg1 e @ascendra.rpg)
+Onde este bloco discordar do resto do arquivo, vale este bloco. Ele substitui o molde do EP03 (45 a 65 s, três opções, "só vale voto de quem me segue", autor votando primeiro).
+1. Votação binária: só A ou B, na fala, no menu e na legenda. As duas doem igual e nenhuma é a "certa". Se o público pensar em uma saída melhor, feche essa saída dentro da história.
+2. Duração: 90 a 150 s. O tempo a mais é história (cena, piada, virada), nunca pausa vazia nem repetição.
+3. Gancho nos 3 primeiros segundos: dor e mistério em uma frase só, já com a cena acontecendo ("Minha irmã me olhou e perguntou: 'Moço… por que você tá chorando?'").
+4. Sem fricção: nada de "só vale voto de quem me segue" no vídeo, no menu ou no post. Chamada: "Comenta A ou B. A mais votada vira o EPxx."
+5. O autor não vota. Comentário fixado: "A ou B? 👇"
+6. Legenda nesta ordem: gancho, situação em duas ou três frases curtas, 🅰️ e 🅱️ com o custo entre parênteses, chamada com 👇, hashtags #animação #historinha #rpg #escolhas #vocedecide (máximo cinco).
+7. Áudio-assinatura em todo vídeo (`assinatura` em `config/audio.json`), com a velocidade ajustada ao tema.
+8. Horário de teste: 19h, America/Sao_Paulo.
 
 ## Roteiro
 Duas lições. No EP01 o gancho funcionou e a maior perda veio na volta "1 hora antes". A primeira versão do EP02 foi reprovada com "não me deu nem vontade de assistir": corredor escuro, gente lendo painel, regra em cima de regra, Nilo só apanhando, nada engraçado e votação só com perda. Vale do EP02 em diante:
@@ -37,16 +37,16 @@ Duas lições. No EP01 o gancho funcionou e a maior perda veio na volta "1 hora 
 - Pelo menos uma cena engraçada e uma que ninguém espera. Vilão com cara, voz e um motivo que muda o jogo.
 - A cada 8 segundos algo muda. Entre uma cena e outra cabe "mas" ou "por isso"; se só cabe "e aí", reescreva.
 - Teste do corte: tire a cena; se a história continua fazendo sentido, ela sai.
-- Na votação as três letras dão vontade de escolher e cada uma cobra um preço. Uma frase por letra, chamada, fim. Nada depois da chamada.
-- Alvo de 45 a 65 s, com respiro. Encurtar é tirar cena, nunca acelerar a voz.
+- Na votação as duas letras dão vontade de escolher e cada uma cobra um preço. Uma frase por letra, chamada, fim. Nada depois da chamada.
+- Alvo de 90 a 150 s, com respiro. Encurtar é tirar cena, nunca acelerar a voz.
 - Antes de gerar a voz, escreva a lista de viradas com os segundos, confira estas regras e releia só as cinco primeiras frases como quem nunca viu a série.
 
 ## Produção
 - Visual 100% por código. ElevenLabs só para áudio: voz, trilha e efeitos. Não comprar créditos nem planos. Não repetir geração sem conferir se a anterior saiu.
 - Voz do Nilo e origem dos sons: `config/audio.json`. Mesma voz para falas citadas.
-- 1080×1920, 60 FPS, H.264 yuv420p, AAC 48 kHz, 45 a 65 s a partir do EP03. O EP01 abre no golpe, volta "1 hora antes" e termina na votação (1min50). As versões anteriores estão em `versao-1/` (82 s) e `versao-2/` (56 s). O EP02 é "Uma pedrinha" (1min40); a versão reprovada está em `EP02/versao-1/`.
+- 1080×1920, 60 FPS, H.264 yuv420p, AAC 48 kHz, 90 a 150 s a partir do EP04 (o EP03 tem 45 a 65 s). O EP01 abre no golpe, volta "1 hora antes" e termina na votação (1min50). As versões anteriores estão em `versao-1/` (82 s) e `versao-2/` (56 s). O EP02 é "Uma pedrinha" (1min40); a versão reprovada está em `EP02/versao-1/`.
 - Ritmo com respiro: a versão de 56 s foi reprovada por parecer apressada. Voz em ritmo de conversa, sem acelerar, com pausa de verdade nas viradas, e cada ideia com a sua cena.
-- Antes de desenhar algo novo, procure em `src/plano.ts`, `src/fx/`, `src/pecas/`, `src/ui/` e `src/cenarios/`: porta que derrete, bolha de lembrança, legião, fogueira, bola de fogo, explosão, tocha, pedrinha, soldado sem cabeça, relógio, barra de chefe e pátio do castelo já existem. Do EP04: portão ao amanhecer (`portao`, `portaofim`, `portaoclose`, `fora`, `foraclose`), parede comprida para corrida (`patiolado`) e, em `src/episodios/ep04/base.tsx`, `ComCoroa`, `Grade`, `Barreira`, `Presas`, `Cinzas` e `Duvida`.
+- Antes de desenhar algo novo, procure em `src/plano.ts`, `src/fx/`, `src/pecas/`, `src/ui/` e `src/cenarios/`: porta que derrete, bolha de lembrança, legião, fogueira, bola de fogo, explosão, tocha, pedrinha, soldado sem cabeça, relógio, barra de chefe e pátio do castelo já existem. Do EP04: portão ao amanhecer (`portao`, `portaofim`, `portaoclose`, `fora`, `foraclose`), parede comprida para corrida (`patiolado`) e, em `src/episodios/ep04/base.tsx`, `ComCoroa`, `Grade`, `Barreira`, `Presas`, `Cinzas` e `Duvida`; em `PlanosLembra.tsx`, lembrança de tela cheia que se apaga (`Casa`), rosto partido ao meio (`Meio`), disfarce (`Disfarce`) e vitral com silhuetas (`Vitral`).
 - Desde o EP04 o Nilo usa a coroa (`ComCoroa`): ela não sai da cabeça dele até a história tirar.
 - Personagens só pelo rig: `src/personagens/elenco.tsx` + poses com `atuar()`. A marca fica na palma DIREITA do Nilo (braço N). Proteja a identidade: não mude rosto, cabelo ou cores.
 - Origem: os três são do mundo real e foram puxados pelo D20 no aniversário do Nilo. Só voltam zerando o jogo; quem morre lá morre de verdade. Roupas de casa (`niloCasa`, `liaCasa`, `ivoCasa`) só em cenas do mundo real.
@@ -63,8 +63,8 @@ Duas lições. No EP01 o gancho funcionou e a maior perda veio na volta "1 hora 
 ## Entrega
 Só três coisas: vídeo completo com música, capa e legenda do post com hashtags. Não enviar prévia nem versão sem música.
 - O pedido de voto é só a letra, na fala, no menu e no post. Nunca pedir o motivo.
-- Legenda, hashtags e comentário fixado seguem o molde do EP03.
-- Junto do post vai `comentario-fixado.txt`: o próprio perfil vota primeiro, em uma frase.
+- Legenda, hashtags e comentário fixado seguem o molde do EP04.
+- Junto do post vai `comentario-fixado.txt`: "A ou B? 👇". O perfil não vota.
 
 ## Limites
 - Não publicar, agendar, criar contas nem responder seguidores sem autorização.

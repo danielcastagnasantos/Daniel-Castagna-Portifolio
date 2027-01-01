@@ -1,16 +1,39 @@
 {
   "codigo": "EP04",
   "titulo": "Ela me esqueceu",
-  "vida": {"atual": 4, "max": 100},
-  "exercito": {"disponiveis": 3472, "sobComando": 0},
-  "escolheram": {"letra": "C", "texto": "Encostar no rei"},
+  "vida": {
+    "atual": 4,
+    "max": 100
+  },
+  "exercito": {
+    "disponiveis": 3472,
+    "sobComando": 0
+  },
+  "escolheram": {
+    "letra": "C",
+    "texto": "Encostar no rei"
+  },
   "pergunta": "QUAL É A ORDEM?",
-  "chamada": "COMENTA SÓ A LETRA",
-  "regras": ["SÓ VALE VOTO DE QUEM ME SEGUE", "A MAIS VOTADA VIRA O EP05"],
-  "opcoes": [
-    {"letra": "A", "texto": "Quebrar o portão", "custo": "Viro mais um morto", "icone": "soldado"},
-    {"letra": "B", "texto": "Puxar a Lia de volta", "custo": "Ela nunca mais sai", "icone": "grade"},
-    {"letra": "C", "texto": "Deixar a Lia ir", "custo": "Ela me esquece", "icone": "coracao"}
+  "chamada": "COMENTA A OU B",
+  "regras": [
+    "A MAIS VOTADA VIRA O EP05"
   ],
-  "capa": {"titulo": "ELA ME ESQUECEU", "selo": "EP04"}
+  "opcoes": [
+    {
+      "letra": "A",
+      "texto": "Puxar a Lia de volta",
+      "custo": "Ela nunca mais sai",
+      "icone": "grade"
+    },
+    {
+      "letra": "B",
+      "texto": "Deixar a Lia ir",
+      "custo": "Me esquece pra sempre",
+      "icone": "coracao"
+    }
+  ],
+  "capa": {
+    "titulo": "ELA ME ESQUECEU",
+    "selo": "EP04"
+  }
 }

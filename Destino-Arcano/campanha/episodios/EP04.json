@@ -1,5 +1,5 @@
 {
-  "versao": 1,
+  "versao": 2,
   "episodio": "EP04",
   "titulo": "Ela me esqueceu",
   "decisao": {
@@ -94,7 +94,7 @@
       "tipo": "morte",
       "quem": "rei",
       "valor": "fim do reinado",
-      "nota": "Morreu sorrindo e agradecendo: era o único jeito de sair do trono."
+      "nota": "Morreu sorrindo e disse: \"Não faz o que eu fiz.\" Era o único jeito de sair do trono. Ninguém sabe o que ele fez."
     },
     {
       "id": "ep04-03",
@@ -115,14 +115,14 @@
       "tipo": "esquecimento",
       "quem": "lia",
       "valor": "esqueceu o Nilo",
-      "nota": "Quem sai do castelo esquece o rei. Ela chamou pelo irmão e, na frase seguinte, perguntou quem ele era."
+      "nota": "Quem sai do castelo esquece o rei aos poucos: primeiro o aniversário, depois a casa, depois o nome. Quando a mão dela entrou no castelo, ela lembrou. Quando escorregou, esqueceu de novo."
     },
     {
       "id": "ep04-06",
       "tipo": "ameaca",
       "quem": "ivo",
       "valor": "grade caindo",
-      "nota": "O Ivo segura a grade do portão. Dá tempo de uma ordem só."
+      "nota": "O portão só abre quando um rei morre e está fechando. O Ivo segura a grade nas costas. Dá tempo de uma ordem só."
     }
   ],
   "estadoFinal": {
@@ -186,7 +186,9 @@
       "O rei não passa do portão do castelo",
       "Quem sai do castelo esquece o rei",
       "Dentro do castelo a memória volta",
-      "O rei sorriu ao morrer porque ficou livre"
+      "O rei sorriu ao morrer porque ficou livre",
+      "O portão só abre quando um rei morre",
+      "O rei antigo disse \"não faz o que eu fiz\" e não explicou se puxou alguém ou se soltou"
     ],
     "consequencias": [
       "Ivo se opôs à ordem do rei",
@@ -214,14 +216,12 @@
       "fuso": "America/Sao_Paulo"
     },
     "opcoes": {
-      "A": "Quebrar o portão",
-      "B": "Puxar a Lia de volta",
-      "C": "Deixar a Lia ir"
+      "A": "Puxar a Lia de volta",
+      "B": "Deixar a Lia ir"
     },
     "custos": {
-      "A": "Viro mais um morto",
-      "B": "Ela nunca mais sai",
-      "C": "Ela me esquece"
+      "A": "Ela nunca mais sai",
+      "B": "Me esquece pra sempre"
     },
     "resultado": null
   }
