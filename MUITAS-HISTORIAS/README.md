@@ -87,6 +87,7 @@ O EP13 tem cenários em `src/environments/Garantia.tsx`, objetos em `src/props/G
 O EP14 tem cenários em `src/environments/Portas.tsx`, objetos em `src/props/MicroOndas.tsx`, e `npm run audio:ep14`, `render:ep14`, `capa:ep14`.
 
 O EP15 tem elenco em `src/characters/ElencoFiado.tsx`, cenários em `src/environments/Fiado.tsx`, objetos em `src/props/Fiado.tsx`, e `npm run audio:ep15`, `render:ep15`, `capa:ep15`.
+O EP16 tem objetos em `src/props/Procurado.tsx`, cenários em `src/environments/Procurado.tsx`, e `npm run audio:ep16`, `render:ep16`, `capa:ep16`. O áudio precisa de `assets/audio/musica/macarena.mp3`, que é de terceiros e não está no repositório.
 
 ## Criar o próximo episódio
 Veja `episodes/_MODELO/COMO-CRIAR.md`. As próximas histórias estão em `episodes/PROXIMOS.md`.

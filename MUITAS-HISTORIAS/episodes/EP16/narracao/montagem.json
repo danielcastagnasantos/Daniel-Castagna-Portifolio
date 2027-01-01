@@ -1,0 +1,328 @@
+{
+ "_leia": "Gerado por gera_montagem.py; montado por scripts/montar_sequencia.py",
+ "vel": 1.2,
+ "inicio": 0.06,
+ "fim": 0.1,
+ "falas": true,
+ "sequencia": [
+  {
+   "t": "Eu fui comprar PÃO… e voltei PROCURADO pela polícia.",
+   "f": "n",
+   "p": 0.3,
+   "v": 1.22,
+   "si": 0.2,
+   "pitch": 0.97
+  },
+  {
+   "t": "E o pior: eu não lembrava de NADA.",
+   "f": "n",
+   "p": 0.35,
+   "si": 0.2,
+   "v": 1.24,
+   "pitch": 0.97
+  },
+  {
+   "t": "Eu acordei chapado, com uma ideia só na CABEÇA.",
+   "f": "n",
+   "p": 0.3,
+   "v": 1.28,
+   "pitch": 0.97
+  },
+  {
+   "t": "Pão.",
+   "f": "d",
+   "p": 0.5,
+   "v": 1.0,
+   "pitch": 0.97
+  },
+  {
+   "t": "Desci de chinelo e CUECA.",
+   "f": "n",
+   "p": 0.5,
+   "v": 1.24,
+   "pitch": 0.97
+  },
+  {
+   "t": "Bom dia! Me vê um…",
+   "f": "d",
+   "p": 0.3,
+   "g": 1,
+   "v": 1.18,
+   "pitch": 0.97
+  },
+  {
+   "t": "Você teve CORAGEM… de voltar AQUI?",
+   "f": "b",
+   "p": 0.35,
+   "si": 0.3,
+   "g": 1.5,
+   "v": 1.14,
+   "pitch": 1.03
+  },
+  {
+   "t": "Tá tão ruim assim o PÃO?",
+   "f": "d",
+   "p": 0.45,
+   "v": 1.18,
+   "pitch": 0.97
+  },
+  {
+   "t": "Aí ele apertou um BOTÃO.",
+   "f": "n",
+   "p": 0.55,
+   "v": 1.24,
+   "pitch": 0.97
+  },
+  {
+   "t": "É no DÉBITO.",
+   "f": "d",
+   "p": 0.75,
+   "v": 1.18,
+   "pitch": 0.97
+  },
+  {
+   "t": "Três VIATURAS. E um HELICÓPTERO.",
+   "f": "n",
+   "p": 0.45,
+   "si": 0.5,
+   "v": 1.24,
+   "pitch": 0.97
+  },
+  {
+   "t": "Eita. Alguém se FERROU.",
+   "f": "d",
+   "p": 0.7,
+   "v": 1.14,
+   "si": 0.3,
+   "g": 1.5,
+   "pitch": 0.97
+  },
+  {
+   "t": "LARGA o pão de queijo… e ninguém se MACHUCA!",
+   "f": "h",
+   "p": 0.35,
+   "si": 0.25,
+   "af": "highpass=f=420,lowpass=f=3400,volume=5dB,acompressor=threshold=-22dB:ratio=6:makeup=4,aecho=0.9:0.35:130|260:0.28|0.14",
+   "v": 1.16
+  },
+  {
+   "t": "Que pão de QUEIJO?",
+   "f": "d",
+   "p": 1.35,
+   "v": 1.18,
+   "pitch": 0.97
+  },
+  {
+   "t": "Ué.",
+   "f": "d",
+   "p": 0.55,
+   "v": 1.0,
+   "g": 2,
+   "pitch": 0.97
+  },
+  {
+   "t": "Eu vou contar até TRÊS! Um… DOIS…",
+   "f": "h",
+   "p": 12.918000000000001,
+   "si": 0.4,
+   "af": "highpass=f=420,lowpass=f=3400,volume=5dB,acompressor=threshold=-22dB:ratio=6:makeup=4,aecho=0.9:0.35:130|260:0.28|0.14",
+   "v": 1.16
+  },
+  {
+   "t": "Onde a gente TAVA? Ah, sim.",
+   "f": "h",
+   "p": 0.35,
+   "v": 1.1,
+   "si": 0.45,
+   "g": 1.5
+  },
+  {
+   "t": "LARGA O PÃO DE QUEIJO!",
+   "f": "h",
+   "p": 0.6,
+   "af": "highpass=f=420,lowpass=f=3400,volume=5dB,acompressor=threshold=-22dB:ratio=6:makeup=4,aecho=0.9:0.35:130|260:0.28|0.14",
+   "g": 1,
+   "v": 1.16
+  },
+  {
+   "t": "Por isso, eu COMI a prova.",
+   "f": "n",
+   "p": 0.4,
+   "v": 1.24,
+   "pitch": 0.97
+  },
+  {
+   "t": "E CORRI!",
+   "f": "n",
+   "p": 0.3,
+   "v": 1.24,
+   "pitch": 0.97
+  },
+  {
+   "t": "Só que a cidade inteira me AJUDOU.",
+   "f": "n",
+   "p": 0.3,
+   "v": 1.24,
+   "pitch": 0.97
+  },
+  {
+   "t": "Leva a minha BICICLETA, meu filho!",
+   "f": "v",
+   "p": 0.3,
+   "v": 1.2,
+   "pitch": 1.05
+  },
+  {
+   "t": "VAI, LENDA!",
+   "f": "m",
+   "p": 0.4,
+   "v": 1.12
+  },
+  {
+   "t": "Me dá um AUTÓGRAFO?",
+   "f": "c",
+   "p": 0.5,
+   "v": 1.1,
+   "pitch": 1.24
+  },
+  {
+   "t": "Gente, o que foi que eu FIZ?",
+   "f": "d",
+   "p": 0.5,
+   "v": 1.2,
+   "pitch": 0.97
+  },
+  {
+   "t": "Eu me escondi num beco.",
+   "f": "n",
+   "p": 0.2,
+   "v": 1.24,
+   "pitch": 0.97
+  },
+  {
+   "t": "E dei de cara… COMIGO.",
+   "f": "n",
+   "p": 0.5,
+   "si": 0.3,
+   "g": 1,
+   "v": 1.24,
+   "pitch": 0.97
+  },
+  {
+   "t": "Procurado. Crime… ROUBOU a LUA.",
+   "f": "n",
+   "p": 0.55,
+   "si": 0.3,
+   "g": 1,
+   "v": 1.24,
+   "pitch": 0.97
+  },
+  {
+   "t": "Eu roubei… a LUA?",
+   "f": "d",
+   "p": 0.6,
+   "v": 1.1,
+   "si": 0.35,
+   "pitch": 0.97
+  },
+  {
+   "t": "Aí eu LEMBREI.",
+   "f": "n",
+   "p": 0.6,
+   "v": 1.16,
+   "g": 1,
+   "pitch": 0.97
+  },
+  {
+   "t": "Vem cá, sua LINDA.",
+   "f": "d",
+   "p": 1.0,
+   "v": 1.08,
+   "g": 2,
+   "pitch": 0.97
+  },
+  {
+   "t": "Só que não era a lua.",
+   "f": "n",
+   "p": 0.3,
+   "v": 1.2,
+   "pitch": 0.97
+  },
+  {
+   "t": "Era a LUMINÁRIA do vizinho.",
+   "f": "n",
+   "p": 0.5,
+   "v": 1.24,
+   "pitch": 0.97
+  },
+  {
+   "t": "E o interruptor do CÉU…",
+   "f": "n",
+   "p": 0.35,
+   "v": 1.24,
+   "pitch": 0.97
+  },
+  {
+   "t": "Boa noite, CÉU.",
+   "f": "d",
+   "p": 0.8,
+   "v": 1.08,
+   "g": 1,
+   "pitch": 0.97
+  },
+  {
+   "t": "era o POSTE da rua.",
+   "f": "n",
+   "p": 0.3,
+   "v": 1.24,
+   "pitch": 0.97
+  },
+  {
+   "t": "Eu apaguei o BAIRRO inteiro.",
+   "f": "n",
+   "p": 0.8,
+   "v": 1.24,
+   "pitch": 0.97
+  },
+  {
+   "t": "Por isso, eu fui me ENTREGAR.",
+   "f": "n",
+   "p": 0.45,
+   "v": 1.2,
+   "pitch": 0.97
+  },
+  {
+   "t": "Fui eu. Eu roubei a LUA.",
+   "f": "d",
+   "p": 0.7,
+   "v": 1.14,
+   "si": 0.3,
+   "pitch": 0.97
+  },
+  {
+   "t": "A gente não quer VOCÊ.",
+   "f": "l",
+   "p": 0.5,
+   "g": 2,
+   "v": 1.14,
+   "pitch": 0.96
+  },
+  {
+   "t": "A gente quer… o que você ESCONDEU.",
+   "f": "l",
+   "p": 2.75,
+   "si": 0.3,
+   "g": 2,
+   "v": 1.14,
+   "pitch": 0.96
+  },
+  {
+   "t": "Eu só queria um PÃO, mano.",
+   "f": "d",
+   "p": 0.3,
+   "v": 1.04,
+   "g": 1,
+   "pitch": 0.97
+  }
+ ]
+}

@@ -127,9 +127,13 @@ const Mao: React.FC<{ x: number; y: number; rot: number; forma: FormaMao; pele: 
   );
 };
 
-const Pe: React.FC<{ x: number; y: number; rot: number; cor: string; lado: boolean; s: number; esp: number }> = ({ x, y, rot, cor, lado, s, esp }) => (
+const Pe: React.FC<{ x: number; y: number; rot: number; cor: string; lado: boolean; s: number; esp: number; chinelo?: string }> = ({ x, y, rot, cor, lado, s, esp, chinelo }) => (
   <g transform={`translate(${x} ${y}) scale(${s * esp} ${s}) rotate(${rot} ${lado ? (rot > 0 ? 58 : -32) : 0} 0)`}>
-    {lado ? (
+    {chinelo ? (lado ? (
+      <g stroke={COR.linha} strokeWidth={TRACO} strokeLinejoin="round" strokeLinecap="round"><path d="M-34 -12 C-40 -40 -24 -58 -4 -54 C16 -48 40 -36 66 -32 Q82 -24 74 -12 Z" fill={cor} /><path d="M-26 -18 q8 -12 18 -4 M34 -20 q10 -6 18 0" stroke="#7A4A2A" strokeWidth={9} /><path d="M52 -14 v-12 M64 -14 v-10" strokeWidth={4} /><rect x={-46} y={-14} width={130} height={17} rx={8} fill={chinelo} /><path d="M40 -14 Q30 -50 -2 -52" fill="none" strokeWidth={17} /><path d="M40 -14 Q30 -50 -2 -52" fill="none" stroke={chinelo} strokeWidth={8} /></g>
+    ) : (
+      <g stroke={COR.linha} strokeWidth={TRACO} strokeLinejoin="round" strokeLinecap="round"><path d="M-46 -6 C-50 -34 -28 -56 0 -56 C28 -56 50 -34 46 -6 Z" fill={cor} /><path d="M-32 -14 q10 -12 20 0 M12 -40 q12 -4 16 8 M22 -12 q8 -8 14 0" stroke="#7A4A2A" strokeWidth={9} fill="none" /><path d="M-26 -6 v-11 M-9 -6 v-13 M9 -6 v-13 M26 -6 v-11" strokeWidth={4} /><rect x={-56} y={-9} width={112} height={18} rx={9} fill={chinelo} /><path d="M0 -12 Q-8 -40 -38 -40 M0 -12 Q8 -40 38 -40" fill="none" strokeWidth={17} /><path d="M0 -12 Q-8 -40 -38 -40 M0 -12 Q8 -40 38 -40" fill="none" stroke={chinelo} strokeWidth={8} /></g>
+    )) : lado ? (
       <><path d="M-38 0 C-44 -34 -34 -52 -6 -52 C16 -52 26 -44 40 -34 C66 -28 80 -20 78 0 Z" fill={cor} stroke={COR.linha} strokeWidth={TRACO} strokeLinejoin="round" /><path d="M-40 -9 L78 -9" stroke={COR.linha} strokeOpacity={0.35} strokeWidth={5} /><path d="M10 -44 l12 -8 M22 -38 l12 -8" stroke={COR.linha} strokeOpacity={0.5} strokeWidth={5} strokeLinecap="round" /></>
     ) : (
       <><path d="M-52 0 C-58 -34 -30 -54 0 -54 C30 -54 58 -34 52 0 Z" fill={cor} stroke={COR.linha} strokeWidth={TRACO} strokeLinejoin="round" /><path d="M-52 -10 L52 -10" stroke={COR.linha} strokeOpacity={0.35} strokeWidth={5} /><path d="M-16 -36 L16 -36 M-14 -25 L14 -25" stroke={COR.linha} strokeOpacity={0.4} strokeWidth={5} strokeLinecap="round" /></>
@@ -222,7 +226,7 @@ export const Personagem: React.FC<PropsPers> = (q) => {
     return (
       <g key={k}>
         <Membro a={a} b={b} compr={d.pernas * 0.93} dobra={lado ? -1 : base > 0 ? -0.16 : 0.16} w={d.saia ? wPerna * 0.62 : wPerna} cor={d.saia ? skin! : cal} />
-        <Pe x={base + pe[0] + (lado ? -4 : 0)} y={pe[1]} rot={pe[2]} cor={d.sapato} lado={lado} s={esp} esp={lado ? 1 : wPerna / 82} />
+        <Pe x={base + pe[0] + (lado ? -4 : 0)} y={pe[1]} rot={pe[2]} cor={d.chinelo ? d.pele : d.sapato} chinelo={d.chinelo} lado={lado} s={esp} esp={lado ? 1 : wPerna / 82} />
       </g>
     );
   };

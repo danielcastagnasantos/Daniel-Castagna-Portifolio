@@ -5,3 +5,6 @@ out
 __pycache__
 assets/audio/*_mix*.wav
 videos-finalizados/*_SEM_MUSICA.mp4
+
+# música de terceiros enviada pelo dono do projeto; não vai para o repositório público
+assets/audio/musica/macarena.mp3

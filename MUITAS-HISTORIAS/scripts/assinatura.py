@@ -23,4 +23,11 @@ for ini,k,n,lufs,*o in A['trechos']:
     s*=10**((lufs-M.integrated_loudness(s))/20)
     e=int(.004*R); s[:e]*=np.linspace(0,1,e)[:,None]; f=min(len(s),int(fim*R)); s[-f:]*=np.cos(np.linspace(0,np.pi/2,f))[:,None]
     j=int(ini*P*R); m=min(len(s),N-j); out[j:j+m]+=s[:m]
+# música de dentro da história: [arquivo, início no episódio s, início no arquivo s, duração s, LUFS, fade final s]
+for arq,ini,de,dur,lufs,fim in A.get('extra',[]):
+    if not os.path.exists(arq): sys.exit(f'ERRO: falta {arq}. Música de terceiros, fora do repositório: peça o arquivo ao dono do projeto.')
+    r=subprocess.run(['ffmpeg','-v','error','-ss',str(de),'-t',str(dur),'-i',arq,'-ar',str(R),'-ac','2','-f','f32le','-'],stdout=subprocess.PIPE,check=True).stdout
+    s=np.frombuffer(r,np.float32).reshape(-1,2).astype(float); s*=10**((lufs-M.integrated_loudness(s))/20)
+    e=int(.004*R); s[:e]*=np.linspace(0,1,e)[:,None]; f=int(fim*R); s[-f:]*=np.cos(np.linspace(0,np.pi/2,f))[:,None]
+    j=int(ini*R); m=min(len(s),N-j); out[j:j+m]+=s[:m]
 sf.write(f'assets/audio/{EP}_mix_assinatura.wav',out,R,subtype='PCM_24'); print('ok',EP,f'{VEL}x',f'{len(A["trechos"])} trechos')

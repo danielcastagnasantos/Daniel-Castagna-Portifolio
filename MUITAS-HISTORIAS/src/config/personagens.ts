@@ -26,6 +26,8 @@ export interface Def {
   mochila?: string;
   /** cueca samba-canção de coração (com saia: true, que deixa as pernas de fora) */
   cueca?: boolean;
+  /** chinelo de dedo nesta cor; o pé aparece (e está sujo de terra) */
+  chinelo?: string;
   /** olho pesado e avermelhado o tempo todo */
   chapado?: boolean;
   seed: number;
@@ -152,3 +154,15 @@ export const LELECO = d({ id: 'leleco', seed: 122, estilo: 'cacheado', pele: '#D
 /** O mesmo Leleco, virado juiz: beca por cima, cueca por baixo. */
 export const LELECO_JUIZ = d({ ...LELECO, id: 'leleco-juiz', roupa: 'blazer', cor: '#2A2044', cor2: '#FF8A2B', mangaCurta: false });
 export const GUARDA15 = d({ id: 'guarda15', seed: 123, estilo: 'curto', pele: '#B97F56', cabelo: '#2B1E1A', iris: '#4B3420', roupa: 'camisa', cor: '#5B8FD6', cor2: '#fff', calca: '#22335F', sapato: '#17142C', pernas: 214, tronco: 262, larg: 262, bigode: '#2B1E1A', gravata: '#22335F' });
+// EP16
+export const LELECO16 = d({ ...LELECO, id: 'leleco16', chinelo: '#3FC1C9' });
+export const GUARDA16A = d({ ...GUARDA15, id: 'guarda16a', seed: 131, estilo: 'coque', pele: '#E9B48C', cabelo: '#7A3B22', bigode: undefined, larg: 232, tronco: 248, brinco: true });
+export const GUARDA16B = d({ ...GUARDA15, id: 'guarda16b', seed: 132, estilo: 'careca', pele: '#8A5638', cabelo: '#2B1E1A', bigode: undefined, barba: '#2B1E1A', larg: 306, pernas: 190 });
+export const PADEIRO16 = d({ ...PADEIRO, id: 'padeiro16', seed: 133 });
+export const PADEIRO16B = d({ ...PADEIRO, id: 'padeiro16b', seed: 133, pele: '#F6F4FB' });
+export const VELHINHA16 = d({ ...VOCIDA, id: 'velhinha16', seed: 134, estilo: 'coqueTia', pele: '#F0C39E', cabelo: '#C9B6F2', cor: '#FF7FA8', cor2: '#FFF3D9', calca: '#4FA79E', sapato: '#7A4A2A', pernas: 118, tronco: 210, larg: 250 });
+export const MOTOBOY16 = d({ ...ENTREGADOR, id: 'motoboy16', seed: 135, estilo: 'curto', pele: '#9C6440', cabelo: '#1E1620', cor: '#FFC933', calca: '#3B3560', sapato: '#F0483E' });
+export const CRIANCA16 = d({ ...CRIANCA, id: 'crianca16', seed: 136, cor: '#4FBF67' });
+export const DELEGADO16 = d({ ...GUARDA15, id: 'delegado16', seed: 137, estilo: 'topete', pele: '#C98B5E', cabelo: '#8C8798', bigode: '#8C8798', roupa: 'blazer', cor: '#4A3B5E', cor2: '#F4EFFF', gravata: '#F0483E', larg: 326, tronco: 284 });
+export const VIZINHO16 = d({ ...PADEIRO, id: 'vizinho16', seed: 138, estilo: 'careca', cabelo: '#6B4A2A', bigode: '#6B4A2A', cor: '#8FB8FF', cor2: '#fff', calca: '#8FB8FF' });
+export const PILOTO16 = d({ ...GUARDA15, id: 'piloto16', seed: 139, pele: '#F0C39E', cabelo: '#C9762E', bigode: '#C9762E', gravata: undefined, cor: '#3E4E8C' });
