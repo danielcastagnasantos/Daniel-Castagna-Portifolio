@@ -27,19 +27,42 @@ def acha(f,toks):
     raise SystemExit(f'não achei {toks} em {f}')
 BAT=C.get('batida')  # [período, fase]: item com "bat": 1 (ou .5) começa na batida da música mais próxima
 def batida(T,m): q=BAT[0]*m; k=-(-(T-.08-BAT[1])//q); return BAT[1]+k*q
+# corte 'silencio' (usar em todo episódio novo): a fronteira entre duas falas é o silêncio real entre elas, não a hora escrita na transcrição,
+# que erra até 0,3 s e deixava o começo da fala seguinte grudado no fim desta
+SIL=C.get('corte')=='silencio'; env={}
+def nivel(f):
+    if f not in env: y=fonte(f); c=np.cumsum(np.r_[0,y**2]); k=np.arange(0,len(y)-480,120); env[f]=10*np.log10((c[k+480]-c[k])/480+1e-12); env[f]-=np.percentile(env[f],98)
+    return env[f]
+def fronteira(f,i):
+    """fim audível da palavra i-1 e começo audível da palavra i, em segundos"""
+    ws=W0[f]; d=nivel(f); t=lambda k:k*120/R; n=len(d)
+    if i==0: k=np.where(d>-45)[0][0]; return 0,t(k)
+    if i==len(ws): k=np.where(d>-45)[0][-1]; return t(k)+.01,len(fonte(f))/R
+    a=int(max(ws[i-1][1]+.05,ws[i-1][2]-.4)*R/120); b=int(min(ws[i][2]-.03,ws[i][1]+.06)*R/120); q=d[a:b]<-40; m=(0,0); k=0
+    while k<len(q):
+        e=k
+        while e<len(q) and q[e]: e+=1
+        if e-k>m[1]-m[0]: m=(k,e)
+        k=max(e,k+1)
+    if m[1]-m[0]<6: k=int(np.argmin(d[a:b])); m=(k,k+1); print(f'  AVISO: sem silêncio antes de "{ws[i][0]}" em {f}, {t(a+k):.2f} s ({d[a+k]:.0f} dB)')
+    return t(a+m[0])+.01,t(a+m[1])
 REF=None; T=C.get('inicio',0.0); clips=[]; pal=[]; li=-1
 for c in C['sequencia']:
     toks=c['t'].split(); 
     if not c.get('junta'): li+=1
+    if 'em' in c: T=c['em']
     if BAT and c.get('bat'): T=max(0,batida(T,c['bat']))
     y=fonte(c['f']); ws=W0[c['f']]; i,j=acha(c['f'],[t for t in toks])
     a0=max(ws[i][1]-.18,ws[i-1][2]-.02 if i else 0); b0=min(ws[j][2]+.45,ws[j+1][1]-.02 if j+1<len(ws) else 1e9,len(y)/R)
+    if SIL: z,e=fronteira(c['f'],i); a0=max((z+e)/2,e-.05); z,e=fronteira(c['f'],j+1); b0=min((z+e)/2,z+.12)
     if 'de' in c: a0=c['de']
     if 'ate' in c: b0=c['ate']
     s=y[int(a0*R):int(b0*R)].copy(); h=240; r=np.array([np.sqrt((s[k:k+h*2]**2).mean()) for k in range(0,len(s)-h*2,h)]); on=np.where(r>r.max()*.035)[0]
-    k0=max(0,on[0]*h-int(.03*R)); k1=min(len(s),on[-1]*h+int(.07*R)); s=s[k0:k1]
+    k0=max(0,on[0]*h-int(.03*R)); k1=min(len(s),on[-1]*h+int(.07*R))
+    if SIL: k0,k1=0,len(s)
+    s=s[k0:k1]
     # silêncios internos: no máximo c['si'] (padrão .13 s)
-    r=np.array([np.sqrt((s[k:k+h*2]**2).mean()) for k in range(0,len(s)-h*2,h)]); q=r<r.max()*.03; mx=int(c.get('si',.13)*R); keep=np.ones(len(s),bool); k=0
+    r=np.array([np.sqrt((s[k:k+h*2]**2).mean()) for k in range(0,len(s)-h*2,h)]); q=r<r.max()*(.008 if SIL else .03); mx=int(c.get('si',.13)*R); keep=np.ones(len(s),bool); k=0
     while k<len(q):
         if q[k]:
             e=k
@@ -47,8 +70,15 @@ for c in C['sequencia']:
             if (e-k)*h>mx+960: keep[k*h+mx//2:e*h-mx//2]=False
             k=e
         else: k+=1
-    cum=np.concatenate([[0],np.cumsum(keep)]); s=s[keep]; m=min(240,len(s)); s[:m]*=np.linspace(0,1,m); s[-960:]*=np.linspace(1,0,960)
-    v=c.get('v',C['vel']); L=len(s)/v
+    cum=np.concatenate([[0],np.cumsum(keep)]); em=np.where(np.diff(cum)[1:]>np.diff(cum)[:-1])[0] if SIL else []
+    for k in em: # emenda macia onde um silêncio foi encurtado
+        k+=1; u=min(240,k); ini=max(0,k-1)
+        while ini>0 and not keep[ini]: ini-=1
+        g=min(240,ini+1,len(s)-k); s[ini+1-g:ini+1]*=np.linspace(1,0,g); s[k:k+g]*=np.linspace(0,1,g)
+    s=s[keep]; m=min(240,len(s)); s[:m]*=np.linspace(0,1,m); s[-960:]*=np.linspace(1,0,960)
+    v=c.get('v',C['vel'])
+    if 'cabe' in c: v=max(c.get('vmin',1.0),min(v,len(s)/R/c['cabe'])) # tempo disponível: só acelera o necessário
+    L=len(s)/v
     s=ff(s,f"rubberband=tempo={v}:formant=preserved"+(f":pitch={c['pitch']}" if 'pitch' in c else ''))[:int(L)+480]
     lu=20*np.log10(np.sqrt((s**2).mean())+1e-9); s*=10**((-20+(lu+20)*.35-lu+c.get('g',0))/20) if False else 10**((-(lu+20)*.7+c.get('g',0))/20)
     if 'graves' in c: g=ff(s,'rubberband=pitch=0.55'); n=min(len(g),len(s)); s[:n]+=g[:n]*10**(c['graves']/20)
@@ -68,7 +98,7 @@ for c in C['sequencia']:
         if q==0 : a=T+.02
         if q==len(toks)-1: b=T+L/R-.05
         pal.append(dict(t=t,l=li,a=round(a,3),b=round(max(b,a+.07),3)))
-    print(f"[{li}] {T:6.2f}–{T+L/R:6.2f} {c['t']}")
+    print(f"[{li}] v{v:.2f} {T:6.2f}–{T+L/R:6.2f} {c['t']}")
     T+=L/R+c.get('p',.25)
 fim=T; o=np.zeros(int((fim+C.get('fim',0))*R))
 def poe(t,s): i=int(t*R); n=min(len(s),len(o)-i); o[i:i+n]+=s[:n]

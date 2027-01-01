@@ -79,6 +79,8 @@ Pedido do dono do projeto em 27/12/2026: "nos proximos melhore gancho, roteiro e
 - `brilhoOlhos` é exclusivo de quem está usando poder (Gravitus).
 - Nunca rode dois scripts que empacotam (`render.mjs`, `quadros.mjs`) no mesmo instante com o cache vazio: o webpack disputa o arquivo.
 - Irmãos com a mesma `key` deixam o desenho antigo por baixo no render contínuo, e isso **não aparece** nas folhas de `quadros.mjs`. Rode `npm run chaves -- EPxx` antes do render final e confira quadros tirados do MP4.
+- **Voz: use sempre `corte: 'silencio'` em `montagem.json`.** Sem isso `montar_sequencia.py` corta pela hora da transcrição, que erra até 0,3 s: o fim de uma fala leva um pedaço da próxima e a próxima perde a primeira sílaba. O dono do projeto ouviu isso no EP16 ("pão de quê?"). `em` fixa o começo da fala e `cabe` diz o tempo disponível, para acelerar só o necessário. Transcreva **cada arquivo de `falas/` sozinho** antes do render: na mixagem inteira o contexto esconde a sílaba cortada.
+- Eco de megafone repetido borra a palavra: um só, a 110 ms e fraco.
 - Vídeo de 60 quadros reais. Não interpole de 30.
 
 ## Decisões do EP01
@@ -231,13 +233,13 @@ Pedido do dono do projeto em 27/12/2026: "nos proximos melhore gancho, roteiro e
 - **Rebolada**: pés plantados e quadril saindo do lugar (`requebra`), com a cara séria. Balançar o corpo inteiro não tinha graça.
 - **Macarena**: `macarena(k)` e `Danca`, em `src/episodes/EP16/cenas/comum.tsx`, dão a pose do passo contínuo `k` para qualquer personagem. A grade da música (`MAC`, `M0`, `M1`) está em `voz.ts`, e os cortes entram 0,3 batida antes do tempo forte. O quadro do cerco (`Sitio`) é o mesmo antes e depois.
 - **A música é de terceiros** e foi enviada pelo dono do projeto. Fica em `assets/audio/musica/macarena.mp3`, **fora do repositório** (`.gitignore`). Sem ela `scripts/assinatura.py` para e pede o arquivo.
-- **Música de dentro da história**: campo `assinatura.extra` em `som.json`, lido por `scripts/assinatura.py`. A assinatura cala enquanto ela toca.
+- **Música de dentro da história**: campo `assinatura.extra` em `som.json`, lido por `scripts/assinatura.py`. A trilha cala enquanto ela toca.
 - **Cartaz** (`CartazLua`): `vis` controla as linhas. −1 é a versão da abertura ("VIVO OU COM PÃO"); o crime só aparece quando a voz lê.
 - **Luz por cima de personagem**: use `Luz` (soft-light), não `Foco`. `Foco` depois do personagem lava o rosto.
 - **Mãos para cima** com cabeça grande: ±236 na horizontal e −70 na vertical. Mais para dentro, somem atrás da cabeça.
 - **Objetos** em `src/props/Procurado.tsx`; cenários em `src/environments/Procurado.tsx`; quadros reaproveitados em `cenas/lugares.tsx`.
 - **Efeitos novos**: `helicoptero`, `viaturas`, `megafone`, `sineta`, `moto`, `cava`.
-- **Áudio-assinatura** a 1,25x, com 0,85x a 0,95x abafado na fala do padeiro, na contagem, no beco, no telhado e na delegacia. Frase cantada: "I don't know what to do" (cartela final). Silêncio quando ele olha a mão, depois da dança, em "COMIGO", no clique do poste e na última frase.
+- **Trilha**: neste episódio a música inteira é a Macarena, a pedido do dono do projeto em 01/01/2027 ("seja a Macarena, não a musiquinha lá"). É exceção só do EP16: a regra do áudio-assinatura segue valendo para os outros. Campo `assinatura.musica` em `som.json`. A 1,138x a batida dela cai na mesma grade dos cortes (0,5108 s); na dança, velocidade original. Base sem canto (batidas 167–191) sob a fala, refrão na fuga e na delegacia, "Hey Macarena" na cartela final.
 - **Vozes** (ElevenLabs, nenhuma clonada): Leleco e narração = "Gabriel – Casual"; policial = "Wallace"; padeiro = "Pedro"; velhinha = "Edna"; motoboy = "João"; criança = "Mayla"; delegado = "Davi".
 
 ## Segurança

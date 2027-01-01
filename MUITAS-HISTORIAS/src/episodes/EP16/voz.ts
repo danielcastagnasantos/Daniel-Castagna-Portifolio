@@ -14,7 +14,7 @@ export const pulso = (T: number, passo = 1) => Math.exp((-7 * (((T / (BAT * pass
 export const b = (n: number) => n * BAT;
 /** Macarena: uma batida (103,2 BPM), entrada da música e primeiro passo. Na cena da dança os cortes seguem esta grade. */
 export const MAC = 0.5814;
-export const M0 = fim(15) + 0.05 + 0.14;
+export const M0 = 36.806;
 export const M1 = M0 + 4 * MAC;
 /** tempo, em segundos do episódio, do passo `n` (0 a 16) */
 export const m = (n: number) => M1 + n * MAC;

@@ -1,13 +1,15 @@
 """Edita o áudio-assinatura para um episódio: muda a velocidade sem mudar o tom, recorta nas batidas e monta a trilha.
 uso: python3 scripts/assinatura.py EP05   (lê "assinatura" em episodes/EPxx/som.json)
 trecho: [batida do episódio, batida da música, batidas de duração, volume em LUFS, velocidade opcional, abafado 0..1 opcional, fade final em s opcional, telefone 0..1 opcional]
+"musica": {"arquivo":…, "batida": s, "fase": s} troca a música fixa por outra, só quando o dono do projeto pedir para aquele episódio.
 telefone: faixa estreita e mono, como música de espera; em 1 sai só do aparelho, em 0 é o som inteiro."""
 import json, os, subprocess, sys, numpy as np, soundfile as sf, pyloudnorm as pyln
 from scipy.signal import butter, sosfiltfilt
-EP=sys.argv[1]; R=48000; ARQ='assets/audio/assinatura.m4a'
-if not os.path.exists(ARQ): sys.exit('ERRO: falta assets/audio/assinatura.m4a. Peça o arquivo ao dono do projeto; não substitua.')
-C=json.load(open(f'episodes/{EP}/som.json')); A=C['assinatura']; N=int(C['duracao']*R); VEL=A['velocidade']
-BAT,FASE=.6385,.02 # segundos por batida e primeira batida, no arquivo original
+EP=sys.argv[1]; R=48000
+C=json.load(open(f'episodes/{EP}/som.json')); A=C['assinatura']; MU=A.get('musica',{}); ARQ=MU.get('arquivo','assets/audio/assinatura.m4a')
+if not os.path.exists(ARQ): sys.exit(f'ERRO: falta {ARQ}. Peça o arquivo ao dono do projeto; não substitua.')
+N=int(C['duracao']*R); VEL=A['velocidade']
+BAT,FASE=MU.get('batida',.6385),MU.get('fase',.02) # segundos por batida e primeira batida, no arquivo original
 fontes={}
 def fonte(v):
     if v not in fontes:
