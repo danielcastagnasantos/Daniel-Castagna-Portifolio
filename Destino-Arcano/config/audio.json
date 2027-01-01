@@ -121,5 +121,28 @@
       "congela": "5xTYWPMd3xvjCyXoLoqI",
       "nota": "os outros vieram do EP01 e do EP02 (origem, no linha.json)"
     }
+  },
+  "ep04": {
+    "flow": "dMdia82Ugr8cYCMyX6rr",
+    "voz": {
+      "geracao": "U2al0efLRyH4YMxDKR2S",
+      "letraA": "0GCagLckRrMynB8zgCMz",
+      "alternativa": "Zd6pFDHQwHD2rlhqo8cs",
+      "nota": "voz.mp3 é a geração inteira com o trecho da letra A regravado e emendado"
+    },
+    "trilha": {
+      "modelo": "eleven_music_v2_5",
+      "heranca": "KM7An2N64S5ksQATUQC5",
+      "adeus": "qeyYw0cShluG8jYMJTwa",
+      "votacao": "a mesma do EP01"
+    },
+    "efeitos": {
+      "barreira": "3pvaWX5QU4QVvEY78tkO",
+      "reverencia": "d43LdrOUAJdHuHtrfcu0",
+      "coroa": "XU2fbqOiUgwIdpDhbrS9",
+      "portao": "ONsK5GLnkcicxPipRNYz",
+      "amanhecer": "eWYuNQ4CFtUqIJqr83MC",
+      "nota": "os outros vieram dos episódios anteriores (origem, no linha.json)"
+    }
   }
 }

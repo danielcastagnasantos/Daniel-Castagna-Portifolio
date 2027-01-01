@@ -1,5 +1,5 @@
 {
-  "versao": 2,
+  "versao": 3,
   "episodio": "EP03",
   "titulo": "Nem doeu",
   "decisao": {
@@ -196,7 +196,7 @@
     }
   ],
   "votacao": {
-    "status": "aberta",
+    "status": "encerrada",
     "prazo": {
       "publicacao": null,
       "regra": "até as 15h do dia seguinte à publicação",
@@ -212,6 +212,16 @@
       "B": "Talvez ele não aguente",
       "C": "Fico no lugar dele"
     },
-    "resultado": null
+    "resultado": {
+      "vencedora": "C",
+      "texto": "Encostar no rei",
+      "fonte": "informado",
+      "registradoEm": "2027-01-01T15:44:12.666Z",
+      "votos": {
+        "A": 0,
+        "B": 1,
+        "C": 11
+      }
+    }
   }
 }
