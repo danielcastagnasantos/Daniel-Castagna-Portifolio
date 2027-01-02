@@ -43,7 +43,7 @@ static V corCenario(V p,int m,float*e,float*b){ *e=.02f;*b=6; float f=fbm(mul(p,
   case FERRO:{float fe=ss(.45f,.65f,fbm(mul(p,3.3f),4));*e=.22f;*b=16;return mix(v3(.030f,.022f,.020f),v3(.20f,.065f,.022f),fe*.8f);}
   case CHAO: if(GUA){*e=.5f;*b=30;return v3(.02f,.008f,.004f);} *e=.3f;*b=14;return mul(v3(.075f,.042f,.032f),.4f+1.1f*h);
   case MESA:{float v=ns(v3(p.x*1.2f,p.y*9,p.z*12));*e=.16f;*b=14;return mul(v3(.20f,.085f,.040f),.45f+.5f*v+.5f*f);}
-  case LAMPADA:return v3(1,.7f,.4f);
+  case LAMPADA:return GUA&&p.y<1?v3(.055f,.006f,.005f):v3(1,.7f,.4f); /* led do interfone: apagado é vermelho escuro */
   case TELA:*e=.15f;*b=14; if(CENA==4){ /* placa 1204, em sete traços */ static const unsigned char S[4]={6,91,63,102}; V c=mul(v3(.46f,.34f,.18f),.6f+.7f*f); for(int k=0;k<4;k++){ V q=v3(p.x+.1f-(-.42f+.28f*k),p.y-1.35f,0); float w=.075f,h=.15f; V P_[6]={v3(-w,h,0),v3(w,h,0),v3(w,0,0),v3(w,-h,0),v3(-w,-h,0),v3(-w,0,0)}; int A_[7]={0,1,2,3,4,5,5},B_[7]={1,2,3,4,5,0,2}; for(int s=0;s<7;s++)if((S[k]>>s&1)&&caps(q,P_[A_[s]],P_[B_[s]],.036f,.036f)<0)c=v3(.012f,.005f,.004f);} return c; }{float gx=p.x-2.20f,gy=p.y+.35f; if(fabsf(gx)<.13f&&fabsf(gy)<.30f){gx-=.1f*roundf(gx/.1f);gy-=.13f*roundf(gy/.13f);if(fabsf(gx)<.03f&&fabsf(gy)<.035f)return v3(.05f,.03f,.025f);}}return mul(v3(.30f,.24f,.17f),.5f+.8f*f);
   case VIDRO:*e=.35f;*b=34;return mul(v3(.42f,.34f,.25f),.6f+.6f*f);
   case CAIXA: if(CENA==1){ /* papelão com etiqueta riscada à mão */ float x=p.x+.25f,y=p.y+2.55f; V c=mul(v3(.26f,.135f,.062f),.6f+.8f*f); if(fabsf(x)<.055f||0)c=mul(v3(.40f,.27f,.14f),.7f+.5f*f); if(p.z>1.55f&&fabsf(x-.08f)<.50f&&fabsf(y+.02f)<.30f){c=mul(v3(.56f,.47f,.33f),.75f+.4f*f); for(int k=0;k<3;k++){float yy=.17f-.16f*k-.02f; if(fabsf(y-yy+.03f*sinf(x*34+k*2))<.024f&&x>-.34f&&x<.48f-.16f*k&&ns(v3(x*15,k*9,3))>.28f)c=k==2?v3(.30f,.025f,.018f):v3(.035f,.018f,.016f);}} return c; } { /* bilhete da síndica: só riscos, sem palavra */ float y=p.y-2.0f,x=p.x-1.98f; V c=mul(v3(.46f,.35f,.20f),.7f+.6f*f); for(int k=0;k<3;k++){float yy=.33f-.33f*k; if(fabsf(y-yy)<.035f&&x>-.38f&&x<.34f-.12f*(k==1)&&ns(v3(x*26,k*9,1))>.33f)c=v3(.06f,.03f,.025f); if(fabsf(y-yy+.09f)<.028f&&x>-.38f&&x<.12f+.14f*(k==2)&&ns(v3(x*26,k*9+4,1))>.36f)c=v3(.06f,.03f,.025f);} return c; }
@@ -55,7 +55,7 @@ static V corCenario(V p,int m,float*e,float*b){ *e=.02f;*b=6; float f=fbm(mul(p,
     if(CENA==4){ V c=mix(v3(.15f,.085f,.050f),v3(.10f,.028f,.02f),ss(.05f,-.05f,p.y+2.2f)); return mul(c,.3f+1.2f*f); }
     if(CENA==1){ float jx=p.x+13,jy=p.y-.5f; if(p.z<-34&&p.z>-37.f&&0)return v3(0,0,0); (void)jx;(void)jy; return mul(v3(.11f,.055f,.038f),.35f+1.2f*h); }
     return mul(v3(.105f,.045f,.028f),.25f+1.3f*f); } }
-static V emissao(V p,int m){ if(m==LAMPADA&&GUA&&p.y<1)return mul(v3(.75f,.012f,.008f),.05f+g->vulto*(CENA==2)); if(m==LAMPADA)return CENA==1?mul(v3(7,3.4f,1.1f),g->tempo):mul(v3(9,5.2f,2.2f),g->tempo);
+static V emissao(V p,int m){ if(m==LAMPADA&&GUA&&p.y<1)return mul(v3(2.6f,.05f,.03f),.01f+g->vulto*(CENA==2)); if(m==LAMPADA)return CENA==1?mul(v3(7,3.4f,1.1f),g->tempo):mul(v3(9,5.2f,2.2f),g->tempo);
   if(CENA==1&&m==PAREDE&&p.z<-35.9f&&fabsf(p.x+6.6f)<1.3f&&fabsf(p.y-1.6f)<1.7f&&fabsf(fabsf(p.x+6.6f)-.65f)<.55f) return v3(.85f,.20f,.045f);
   if(CENA==1&&m==CHAO){ float x=(p.x-POSTE.x*(1-.0f))*.16f; return mul(v3(.20f,.08f,.022f),g->tempo*expf(-x*x*3)*(.3f+1.4f*fbm(v3(p.x*.7f,0,p.z*.16f),4))*ss(0,-20,p.z)); }
   return v3(0,0,0); }
