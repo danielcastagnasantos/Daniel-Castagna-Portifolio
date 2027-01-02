@@ -1,4 +1,4 @@
-"""Som do T01: falas cortadas no silêncio, ambiente e efeitos sintetizados, áudio-assinatura lento só no final."""
+"""Som do T01: falas cortadas no silêncio, ambiente e efeitos sintetizados, sem música: o final é só a guarita e o relógio."""
 import subprocess,numpy as np
 from scipy.signal import butter,sosfilt,sosfiltfilt; from scipy.io import wavfile
 from episodio import FALAS,TOQUES,QUEDA,T,A,RZ,DUR,pulso
@@ -28,6 +28,7 @@ def faz():
     zum=np.sin(2*np.pi*60*t)+.6*np.sin(2*np.pi*120*t+.4)+.3*np.sin(2*np.pi*180*t); amb=cam*(zum*.014+bp(ru(),2600,7000)*.008+bp(ru(),90,420)*.030*(1+.5*np.sin(t*1.1)))+gu*(zum*.007+bp(ru(),70,300)*.016)
     tic=np.zeros(N); tk=bp(ru(int(.03*sr)),1900,5200)*np.exp(-np.arange(int(.03*sr))/sr*230)
     for s in np.arange(6.5,41.5,.5): bota(tic,tk,s,.20 if round(s*2)%2 else .13)
+    for s in np.arange(62.8,DUR-.2,.5): bota(tic,tk,s,.95 if round(s*2)%2 else .62)   # relógio sozinho enquanto se escolhe A ou B
     tic*=gu; tic*=1-.0*t
     # interfone
     it=np.zeros(N)
@@ -50,14 +51,12 @@ def faz():
     dr=(np.sin(2*np.pi*41*t)+.8*np.sin(2*np.pi*43.3*t)+.4*np.sin(2*np.pi*61.7*t))*(.62)*rampa((0,0),(1.2,0),(3.8,.09),(3.86,0),(12,0),(19,.05),(25,.07),(25.05,0),(28.4,0),(36.5,.06),(39,.10),(39.1,.03),(46,.06),(51.7,.11),(57.3,.15),(57.38,0),(58.5,.02),(62.3,.05),(64,.03),(DUR,0))
     # alarme distante: sirene de dois tons pela escada, com muito eco
     L=N; f=np.where(((t-57.9)%1.15)<.55,960,760); al=np.sign(np.sin(2*np.pi*np.cumsum(f)/sr))*(t>57.9); al=bp(al,500,1700)*rampa((0,0),(58.19,0),(58.35,.032),(61.5,.050),(62.25,.055),(62.34,0),(DUR,0)); al=(al*.6+eco(al,1.8,.9,1500))*(.95-.58*np.clip((t-58.1)/.15,0,1)*np.clip((62.2-t)/.1,0,1))
-    # áudio-assinatura: só no final, lento (0,85x), por baixo da pergunta
-    ass=ler(f'{RZ}/../MUITAS-HISTORIAS/assets/audio/assinatura.m4a','-ss','30.10','-t','7','-af','rubberband=tempo=0.85:pitch=0.94'); i0=62.3; L=min(len(ass),N-int(i0*sr)); au=np.zeros(N); au[int(i0*sr):int(i0*sr)+L]=ass[:L]; rr=np.sqrt((ass[:L]**2).mean()); au*=.10/rr*rampa((0,0),(62.3,0),(62.7,.10),(63.9,.12),(64.6,1.),(67.6,1.),(DUR,0))
     est=lambda x,ms:(x,np.concatenate([np.zeros(int(ms/1000*sr)),x])[:N]); amb=amb+tic+ch+por; Lc,Rc=est(amb,11); ef=it+fx+gui+br+cor+dr+al; e1,e2=est(eco(fx+gui+al,1.1,.18),17)
     buraco=rampa((0,1),(25.02,1),(25.08,.0),(25.75,.0),(25.95,1),(DUR,1))   # meio segundo sem nada antes de "ele morreu"
     pr=np.sqrt(lp(falas**2,5).clip(0)); buraco=buraco*(1-.55*np.clip(pr/.07,0,1))                          # o fundo abaixa quando alguém fala
-    M=np.stack([falas+(Lc+ef+e1)*buraco+au,falas+(Rc+ef+e2)*buraco+au],1); M*=rampa((0,1),(57.44,1),(57.50,0),(58.17,0),(58.21,1),(DUR,1))[:,None]   # silêncio total: a luz vermelha pulsa muda antes do alarme
+    M=np.stack([falas+(Lc+ef+e1)*buraco,falas+(Rc+ef+e2)*buraco],1); M*=rampa((0,1),(57.44,1),(57.50,0),(58.17,0),(58.21,1),(DUR,1))[:,None]   # silêncio total: a luz vermelha pulsa muda antes do alarme
     M=np.tanh(M*1.15)/1.15; M*=np.clip((DUR-t)/.25,0,1)[:,None]
     cr=f'{T}/cru.wav'; wavfile.write(cr,sr,(np.clip(M*.8,-1,1)*32767).astype(np.int16)); wavfile.write(f'{T}/voz.wav',sr,(np.clip(falas*.8,-1,1)*32767).astype(np.int16))
     o=subprocess.run(['ffmpeg','-i',cr,'-af','loudnorm=I=-14:TP=-1.5:LRA=14:print_format=json','-f','null','-'],capture_output=True,text=True).stderr; import json; j=json.loads(o[o.rindex('{'):o.rindex('}')+1]); g=min(-14-float(j['input_i']),12)
     subprocess.run(['ffmpeg','-v','error','-y','-i',cr,'-af',f'volume={g}dB,aresample=192000,alimiter=limit=0.72:attack=1:release=60:level=false','-ar',str(sr),f'{T}/som.wav'],check=True); print('ganho',round(g,1))
-    for nm,x in (('voz',falas),('resto',(Lc+ef)*buraco),('assinatura',au)): print(nm,round(20*np.log10(np.sqrt((x[np.abs(falas)>.01]**2).mean())+1e-9),1),'dB durante a fala')
+    for nm,x in (('voz',falas),('resto',(Lc+ef)*buraco)): print(nm,round(20*np.log10(np.sqrt((x[np.abs(falas)>.01]**2).mean())+1e-9),1),'dB durante a fala')

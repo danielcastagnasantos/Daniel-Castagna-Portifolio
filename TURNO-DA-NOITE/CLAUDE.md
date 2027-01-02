@@ -26,7 +26,10 @@ Precisa de gcc, ffmpeg, numpy, scipy e pillow. `desenhos` pula o que já existe:
 - `planos.py`: planos, poses e tempos. `episodio.py`: falas, textos, montagem. `som.py`: mixagem.
 - Fala só se corta no silêncio medido, nunca no meio da palavra.
 - `adereco`: 1 mão na grade, 2 fone no ouvido, 3 caixa. `cena`: 1 portão, 2 guarita, 3 sombra da síndica, 4 porta do 1204.
-- O áudio-assinatura entra só na pergunta final, a 0,85x, para não cobrir a tensão.
+- T01 termina sem música nenhuma, a pedido do dono do projeto: só a guarita e o relógio.
+- **Créditos do ElevenLabs são escassos** (renovam por volta do dia 11). Fechar o texto inteiro antes, gravar tudo numa tomada só e informar o custo. Regravar só com autorização. Ajuste de tempo, volume e efeito se faz aqui, sem gastar.
+- Palavra que a voz enrolou no T01: "abre", com etiqueta de sussurro. Saiu limpa com [softly] [slowly].
+- Foto do perfil: `python3 episodios/T01/perfil.py 1080` gera `assets/Perfil_Turno_da_Noite.png`.
 
 ## Situação
 T01 produzido. T02 e T03 só depois do retorno do dono do projeto.
