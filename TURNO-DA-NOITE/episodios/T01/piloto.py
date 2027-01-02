@@ -1,4 +1,4 @@
-"""Piloto da cena 1 (5 s). uso: piloto.py desenhos|som|video
+"""Piloto da cena 1 (5 s). uso: piloto.py som | desenhos k n | video k n | juntar
 Os desenhos são repintados 8 vezes por segundo; câmera, tremida, luz e texto andam a 60 quadros reais."""
 import sys,os,subprocess,numpy as np
 A=os.path.dirname(os.path.abspath(__file__)); RZ=f'{A}/../..'; sys.path.insert(0,f'{RZ}/motor')
@@ -31,12 +31,14 @@ def texto(linhas,y,tam):
         y+=int(tam*1.16)
     return np.asarray(im,np.float32)/255
 AZ,AM=(150,214,255,255),(255,214,48,255)
-def video(sai):
+def video(k,n_):
+    """monta a parte k de n_; juntar() cola as partes e põe o som"""
+    sai=f'{T}/p{k}.mp4'; F=int(DUR*FPS); ini,fim=F*k//n_,F*(k+1)//n_
     D=[np.asarray(Image.open(f'{T}/d{i:03d}.png')) for i in range(int(DUR*DPS))]; TX=texto([[('EU VI ',AZ),('EU MESMO',AM)]],318,158)
     yy,xx=np.mgrid[0:H,0:W].astype(np.float32); vin=np.clip(1.10-.78*(((xx/W-.5)/.66)**2+((yy/H-.47)/.66)**2),.10,1)[...,None]; linhas=(1-.05*((np.arange(H)//3)%2))[:,None,None].astype(np.float32)
     f0=ImageFont.truetype(f'{RZ}/assets/fonts/Anton.ttf',40); R=np.random.default_rng(3); gr=[(R.random((H//2,W//2,1),np.float32)-.5).repeat(2,0).repeat(2,1)*.035 for _ in range(8)]
-    ff=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r','60','-i','-','-i',f'{T}/som.wav','-c:v','libx264','-crf','17','-preset','medium','-pix_fmt','yuv420p','-color_primaries','bt709','-color_trc','bt709','-colorspace','bt709','-vf','scale=out_color_matrix=bt709','-c:a','aac','-b:a','256k','-movflags','+faststart','-shortest',sai],stdin=subprocess.PIPE)
-    for n in range(int(DUR*FPS)):
+    ff=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r','60','-i','-','-c:v','libx264','-crf','20','-threads','1','-preset','medium','-pix_fmt','yuv420p','-color_primaries','bt709','-color_trc','bt709','-colorspace','bt709','-vf','scale=out_color_matrix=bt709',sai],stdin=subprocess.PIPE)
+    for n in range(ini,fim):
         t=n/FPS; i=min(int(t*DPS),len(D)-1); perto=t>=CORTE; u=t-CORTE if perto else t
         z=1.0+(.030*u/3 if not perto else .012+.030*u/1.75+.03*np.exp(-u*9)); imp=np.exp(-u*7)*(1 if perto else 0)   # zoom lento, soco no corte
         sx=5*np.sin(t*2.1)+3*np.sin(t*5.3+1)+imp*26*np.sin(u*71); sy=6*np.sin(t*1.7+2)+3*np.sin(t*4.4)+imp*30*np.cos(u*63); a=np.deg2rad(.28*np.sin(t*1.3)+imp*1.2*np.sin(u*50))
@@ -54,6 +56,9 @@ def video(sai):
         if n==FPS: Image.fromarray((np.clip(x,0,1)*255).astype(np.uint8)).save(f'{T}/q1.png')
         ff.stdin.write((np.clip(x,0,1)*255).astype(np.uint8).tobytes())
     ff.stdin.close(); assert ff.wait()==0; print('pronto',sai)
+def juntar(n_=4):
+    sai=f'{A}/T01_Piloto_Cena1.mp4'; open(f'{T}/l.txt','w').write(''.join(f"file 'p{k}.mp4'\n" for k in range(n_)))
+    subprocess.run(['ffmpeg','-v','error','-y','-f','concat','-i',f'{T}/l.txt','-i',f'{T}/som.wav','-map','0:v','-map','1:a','-c:v','copy','-c:a','aac','-b:a','256k','-t',str(DUR),'-movflags','+faststart',sai],check=True); print('pronto',sai)
 def som():
     """tudo sintetizado: interfone, zumbido de monitor, rua vazia, relé, respiração"""
     from scipy.signal import butter,sosfilt; from scipy.io import wavfile
@@ -71,4 +76,4 @@ def som():
     rs=np.clip(np.sin(np.pi*np.clip((t-3.86)/.62,0,1)),0,1)**1.4*.9+np.clip(np.sin(np.pi*np.clip((t-4.50)/.46,0,1)),0,1)**1.2*.6; resp=(f(R.standard_normal(N),380,1500)+.5*f(R.standard_normal(N),2200,5200))*rs*.20
     L=zum+ch+rua+it+sub+uiv+est+golpe+resp; k=int(.011*sr); Rr=L.copy(); Rr[k:]+=(rua+est)[:-k]*.4; L[k:]+=(ch*.8)[:-k]; x=np.stack([L,Rr],1); x=np.tanh(x*1.25); x*=np.clip((DUR-t)/.06,0,1)[:,None]; x*=10**(-2/20)/np.abs(x).max(); wavfile.write(f'{T}/som.wav',sr,(x*32767).astype(np.int16)); print('som ok')
 if __name__=='__main__':
-    m=sys.argv[1]; {'desenhos':lambda:desenhos(*map(int,sys.argv[2:])),'som':som,'video':lambda:video(f'{A}/T01_Piloto_Cena1.mp4')}[m]()
+    m=sys.argv[1]; {'desenhos':lambda:desenhos(*map(int,sys.argv[2:])),'som':som,'video':lambda:video(*map(int,sys.argv[2:])),'juntar':juntar}[m]()

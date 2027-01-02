@@ -16,7 +16,8 @@ Projeto separado do Muitas Histórias: nada do visual, das vozes ou do humor de 
 python3 episodios/T01/aprovacao.py
 python3 episodios/T01/piloto.py som
 for k in 0 1 2 3; do OMP_NUM_THREADS=1 python3 episodios/T01/piloto.py desenhos $k 4 & done; wait
-python3 episodios/T01/piloto.py video
+for k in 0 1 2 3; do python3 episodios/T01/piloto.py video $k 4 & done; wait
+python3 episodios/T01/piloto.py juntar
 ```
 Precisa de gcc, ffmpeg, numpy, scipy e pillow.
 
