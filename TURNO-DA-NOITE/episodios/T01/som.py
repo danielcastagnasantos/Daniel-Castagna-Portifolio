@@ -37,7 +37,7 @@ def faz():
     fx=np.zeros(N)
     for a,_,vv in QUEDA: L=int(.05*sr); bota(fx,bp(ru(L),900,6500)*np.exp(-np.arange(L)/sr*110),a,.9 if vv==0 else .22)
     def golpe(i,g=1,f=46): L=int(1.6*sr); u=np.arange(L)/sr; bota(fx,(np.sin(2*np.pi*(f*u+9*(1-np.exp(-u*9))))*np.exp(-u*3.2)*.55+bp(ru(L),160,1300)*np.exp(-u*15)*.35),i,g)
-    for i,g in ((4.30,1.),(12.05,.35),(15.3,.35),(19.4,.35),(41.9,.45),(46.0,.40),(51.78,.95),(52.72,.6),(57.62,.30),(62.3,.8)): golpe(i,g)
+    for i,g in ((4.30,1.),(12.05,.35),(15.3,.35),(19.4,.35),(41.9,.45),(46.0,.40),(51.78,.95),(52.72,.6),(62.3,.8)): golpe(i,g)
     clk=bp(ru(int(.06*sr)),500,3000)*np.exp(-np.arange(int(.06*sr))/sr*70); bota(fx,clk,32.72,.55); bota(fx,clk,32.86,.35); bota(fx,clk,39.0,.5)   # tira e põe no gancho
     ch=bp(ru(),500,3200)*.020*(1+.6*np.sign(np.sin(t*37)*np.sin(t*23)))*np.clip((t-32.9)/.05,0,1)*np.clip((39.0-t)/.02,0,1)
     # guincho de porta do 1204, olhos virando (agudo de trás para a frente), respiração, coração
@@ -49,13 +49,14 @@ def faz():
     while s<57.2: bota(cor,bt,s,.15+.20*(s-34.4)/23); bota(cor,bt,s+.17,.10+.12*(s-34.4)/23); s+=1.05-.42*(s-34.4)/23
     dr=(np.sin(2*np.pi*41*t)+.8*np.sin(2*np.pi*43.3*t)+.4*np.sin(2*np.pi*61.7*t))*(.62)*rampa((0,0),(1.2,0),(3.8,.09),(3.86,0),(12,0),(19,.05),(25,.07),(25.05,0),(28.4,0),(36.5,.06),(39,.10),(39.1,.03),(46,.06),(51.7,.11),(57.3,.15),(57.38,0),(58.5,.02),(62.3,.05),(64,.03),(DUR,0))
     # alarme distante: sirene de dois tons pela escada, com muito eco
-    L=N; f=np.where(((t-57.9)%1.15)<.55,960,760); al=np.sign(np.sin(2*np.pi*np.cumsum(f)/sr))*(t>57.9); al=bp(al,500,1700)*rampa((0,0),(57.89,0),(58.2,.030),(61.5,.050),(62.25,.055),(62.34,0),(DUR,0)); al=(al*.6+eco(al,1.8,.9,1500))*(.95-.58*np.clip((t-58.1)/.15,0,1)*np.clip((62.2-t)/.1,0,1))
+    L=N; f=np.where(((t-57.9)%1.15)<.55,960,760); al=np.sign(np.sin(2*np.pi*np.cumsum(f)/sr))*(t>57.9); al=bp(al,500,1700)*rampa((0,0),(58.19,0),(58.35,.032),(61.5,.050),(62.25,.055),(62.34,0),(DUR,0)); al=(al*.6+eco(al,1.8,.9,1500))*(.95-.58*np.clip((t-58.1)/.15,0,1)*np.clip((62.2-t)/.1,0,1))
     # áudio-assinatura: só no final, lento (0,85x), por baixo da pergunta
     ass=ler(f'{RZ}/../MUITAS-HISTORIAS/assets/audio/assinatura.m4a','-ss','30.10','-t','7','-af','rubberband=tempo=0.85:pitch=0.94'); i0=62.3; L=min(len(ass),N-int(i0*sr)); au=np.zeros(N); au[int(i0*sr):int(i0*sr)+L]=ass[:L]; rr=np.sqrt((ass[:L]**2).mean()); au*=.10/rr*rampa((0,0),(62.3,0),(62.7,.10),(63.9,.12),(64.6,1.),(67.6,1.),(DUR,0))
     est=lambda x,ms:(x,np.concatenate([np.zeros(int(ms/1000*sr)),x])[:N]); amb=amb+tic+ch+por; Lc,Rc=est(amb,11); ef=it+fx+gui+br+cor+dr+al; e1,e2=est(eco(fx+gui+al,1.1,.18),17)
     buraco=rampa((0,1),(25.02,1),(25.08,.0),(25.75,.0),(25.95,1),(DUR,1))   # meio segundo sem nada antes de "ele morreu"
     pr=np.sqrt(lp(falas**2,5).clip(0)); buraco=buraco*(1-.55*np.clip(pr/.07,0,1))                          # o fundo abaixa quando alguém fala
-    M=np.stack([falas+(Lc+ef+e1)*buraco+au,falas+(Rc+ef+e2)*buraco+au],1); M=np.tanh(M*1.15)/1.15; M*=np.clip((DUR-t)/.25,0,1)[:,None]
+    M=np.stack([falas+(Lc+ef+e1)*buraco+au,falas+(Rc+ef+e2)*buraco+au],1); M*=rampa((0,1),(57.44,1),(57.50,0),(58.17,0),(58.21,1),(DUR,1))[:,None]   # silêncio total: a luz vermelha pulsa muda antes do alarme
+    M=np.tanh(M*1.15)/1.15; M*=np.clip((DUR-t)/.25,0,1)[:,None]
     cr=f'{T}/cru.wav'; wavfile.write(cr,sr,(np.clip(M*.8,-1,1)*32767).astype(np.int16)); wavfile.write(f'{T}/voz.wav',sr,(np.clip(falas*.8,-1,1)*32767).astype(np.int16))
     o=subprocess.run(['ffmpeg','-i',cr,'-af','loudnorm=I=-14:TP=-1.5:LRA=14:print_format=json','-f','null','-'],capture_output=True,text=True).stderr; import json; j=json.loads(o[o.rindex('{'):o.rindex('}')+1]); g=min(-14-float(j['input_i']),12)
     subprocess.run(['ffmpeg','-v','error','-y','-i',cr,'-af',f'volume={g}dB,alimiter=limit=0.80:attack=2:release=60:level=false','-ar',str(sr),f'{T}/som.wav'],check=True); print('ganho',round(g,1))
