@@ -36,7 +36,7 @@ typedef struct {
   float amb[3];
   float yaw,pitch,roll,pescoco;              /* cabeça */
   float olho,iris,olhar[2],sorriso,boca,medo,mancha,magro; /* expressão */
-  float cena,nevoa,tempo,corpo;
+  float cena,nevoa,tempo,corpo,adereco,vulto; /* adereco: 1 mão na grade, 2 interfone no ouvido, 3 caixa */
 } P;
 static const P*g; static float CY,SY,CX,SX,CZ,SZ; static V PIV;
 enum {FUNDO,PELE,CABELO,OLHO,LABIO,CAMISA,CRACHA,DENTE,PAREDE,FERRO,CHAO,MESA,TELA,METAL,PAPEL,CAIXA,LAMPADA,VIDRO,ESCURO,GOLA};
@@ -118,13 +118,26 @@ static float corpo(V p,int*mat,int fino){
 
 #include "cenarios.h"
 
+static float fone(V q,V p,int*m){ /* interfone no ouvido: no espaço da cabeça, para acompanhar o giro */
+  float d=1e3f; V a=v3(1.08f,.10f,.02f),b=v3(.72f,-.96f,.80f),c=v3(1.08f,-.40f,.42f);
+  if(len(sub(q,c))<1.9f){ UNE(smin(smin(caps(q,a,c,.10f,.085f),caps(q,c,b,.085f,.10f),.08f),fminf(elip(q,v3(1.0f,.08f,-.02f),v3(.16f,.21f,.20f)),elip(q,v3(.70f,-.93f,.84f),v3(.17f,.17f,.17f))),.06f),ESCURO)
+    V u=norm(sub(b,a)); for(int k=0;k<4;k++){ V o=add(c,mul(u,-.30f+.20f*k)); float f=fminf(caps(q,add(o,v3(.17f,-.02f,-.10f)),add(o,v3(.13f,.0f,.13f)),.090f,.092f),caps(q,add(o,v3(.13f,.0f,.13f)),add(o,v3(-.10f,.0f,.12f)),.092f,.070f)); UNE(f,PELE) }
+    d=smin(d,elip(q,add(c,v3(.20f,-.05f,-.10f)),v3(.17f,.42f,.22f)),.12f); }
+  else d=len(sub(q,c))-1.4f;
+  V h=v3(1.52f,-1.95f,.20f),co=v3(1.72f,-4.2f,.20f); UNE(caps(p,v3(1.34f,-.72f,.24f),h,.165f,.21f),PELE) UNE(caps(p,h,co,.27f,.44f),CAMISA) return d; }
+static float caixaMao(V p,int*m){ /* caixa de papelão segura com as duas mãos */
+  float d=1e3f; V c=v3(-.25f,-2.55f,1.18f); if(len(sub(p,c))>2.6f)return len(sub(p,c))-2.f;
+  UNE(caixa(p,c,v3(.92f,.62f,.45f),.04f)+.01f*(ns(mul(p,5))-.5f),CAIXA)
+  for(int l=-1;l<2;l+=2)for(int k=0;k<4;k++){ float y=c.y-.02f-.19f*k+.25f; V a=v3(c.x+l*1.04f,y-.03f,c.z+.18f),b=v3(c.x+l*.97f,y,c.z+.53f),e=v3(c.x+l*.66f,y+.02f,c.z+.53f); UNE(fminf(caps(p,a,b,.095f,.098f),caps(p,b,e,.098f,.075f)),PELE) UNE(elip(p,add(e,v3(l*.03f,0,.065f)),v3(.055f,.05f,.025f)),DENTE) }
+  for(int l=-1;l<2;l+=2){ UNE(elip(p,v3(c.x+l*1.10f,c.y-.05f,c.z-.02f),v3(.16f,.44f,.28f)),PELE) UNE(caps(p,v3(c.x+l*1.18f,c.y-.25f,c.z-.25f),v3(l*1.55f,-4.5f-g->pescoco,-.1f),.30f,.40f),CAMISA) }
+  return d; }
 static float mapa(V p,int*mat,int fino){
   int m=FUNDO,mm; float d=1e3f;
   if(g->corpo>.5f){
     V c=add(PIV,v3(0,1.1f,0)); float lim=len(sub(p,c))-1.75f, x;
     if(lim>.5f) x=lim; else x=cabeca(paraCabeca(p),&mm,fino)*.86f; if(x<d){d=x;m=lim>.5f?FUNDO:mm;}
     float lb=caixa(p,v3(0,-3.4f-g->pescoco,-.2f),v3(2.3f,2.4f,1.3f),.1f); if(lb>.5f)x=lb; else x=corpo(p,&mm,fino)*.85f; if(x<d){d=x;m=lb>.5f?FUNDO:mm;}
-    /* mancha escura de transição não: o pescoço some dentro da cabeça */
+    if(g->adereco==2){x=fone(paraCabeca(p),p,&mm)*.9f;if(x<d){d=x;m=mm;}} if(g->adereco==3){x=caixaMao(p,&mm);if(x<d){d=x;m=mm;}}
   }
   float x=cenario(p,&mm); if(x<d){d=x;m=mm;}
   if(mat)*mat=m; return d; }
