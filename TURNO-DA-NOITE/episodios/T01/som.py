@@ -59,5 +59,5 @@ def faz():
     M=np.tanh(M*1.15)/1.15; M*=np.clip((DUR-t)/.25,0,1)[:,None]
     cr=f'{T}/cru.wav'; wavfile.write(cr,sr,(np.clip(M*.8,-1,1)*32767).astype(np.int16)); wavfile.write(f'{T}/voz.wav',sr,(np.clip(falas*.8,-1,1)*32767).astype(np.int16))
     o=subprocess.run(['ffmpeg','-i',cr,'-af','loudnorm=I=-14:TP=-1.5:LRA=14:print_format=json','-f','null','-'],capture_output=True,text=True).stderr; import json; j=json.loads(o[o.rindex('{'):o.rindex('}')+1]); g=min(-14-float(j['input_i']),12)
-    subprocess.run(['ffmpeg','-v','error','-y','-i',cr,'-af',f'volume={g}dB,alimiter=limit=0.80:attack=2:release=60:level=false','-ar',str(sr),f'{T}/som.wav'],check=True); print('ganho',round(g,1))
+    subprocess.run(['ffmpeg','-v','error','-y','-i',cr,'-af',f'volume={g}dB,aresample=192000,alimiter=limit=0.72:attack=1:release=60:level=false','-ar',str(sr),f'{T}/som.wav'],check=True); print('ganho',round(g,1))
     for nm,x in (('voz',falas),('resto',(Lc+ef)*buraco),('assinatura',au)): print(nm,round(20*np.log10(np.sqrt((x[np.abs(falas)>.01]**2).mean())+1e-9),1),'dB durante a fala')
